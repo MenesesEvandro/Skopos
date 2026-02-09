@@ -1,22 +1,29 @@
 {
-  "name": "skopos",
+  "name": "@menesesevandro/skopos",
   "version": "1.0.0",
   "description": "An intent-driven design system generator with physics-based motion, material-aware atmosphere, and automatic dark mode.",
   "keywords": [
+		"front-end",
+    "build-tool",
     "css",
-    "framework",
-    "design-system",
-    "physics",
-    "motion",
     "dark-mode",
+    "design-system",
+    "framework",
     "generator",
-    "build-tool"
+    "motion",
+    "physics",
+    "responsive",
+    "web"
   ],
   "license": "MIT",
   "main": "lib/cli.js",
   "bin": {
-    "skopos": "./lib/cli.js"
+    "skopos": "lib/cli.js"
   },
+  "repository": {
+		"type": "git",
+		"url": "https://github.com/MenesesEvandro/Skopos.git"
+	},
   "exports": {
     ".": "./lib/cli.js",
     "./config": "./lib/config/types.js"
