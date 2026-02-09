@@ -1,0 +1,1181 @@
+{
+	"Skopos Config Init": {
+		"prefix": "init",
+		"body": [
+			"module.exports = {",
+			"\tseeds: {",
+			"\t\tbrand: '${1:#007AFF}',",
+			"\t\tneutral: '${2:auto}'",
+			"\t},",
+			"\tcontent: ['./src/**/*.html']",
+			"};"
+		],
+		"description": "Scaffold a basic skopos.config.js"
+	},
+	"Skopos Button": {
+		"prefix": "btn",
+		"body": [
+			"<button class=\"btn bg-${1|brand,success,danger,warning,info|} text-on-${1} ${2:shadow-1}\">",
+			"\t${3:Click Me}",
+			"</button>"
+		],
+		"description": "SkoposCSS Button with Intent Picker"
+	},
+	"Skopos Card": {
+		"prefix": "card",
+		"body": [
+			"<div class=\"card shadow-${1|1,2,3,4,5|} p-${2:6} rounded-${3:medium}\">",
+			"\t<h3 class=\"${prefix}text-lg ${prefix}font-bold\">${4:Title}</h3>",
+			"\t<p class=\"${prefix}text-muted\">${5:Content}</p>",
+			"</div>"
+		],
+		"description": "SkoposCSS Card with Elevation"
+	},
+	"Skopos Grid (Responsive)": {
+		"prefix": "grid",
+		"body": [
+			"<div class=\"grid gap-${1:4} grid-cols-${2:1} md:grid-cols-${3:2} lg:grid-cols-${4:4}\">",
+			"\t${5:}",
+			"</div>"
+		],
+		"description": "SkoposCSS Responsive Grid Container"
+	},
+	"Skopos Input": {
+		"prefix": "input",
+		"body": [
+			"<input type=\"text\" class=\"input p-2 rounded-subtle border-dim\" placeholder=\"${1:Placeholder...}\" />"
+		],
+		"description": "SkoposCSS Input Field"
+	},
+	"Skopos Dark Container": {
+		"prefix": "dark",
+		"body": [
+			"<div class=\"dark bg-canvas text-main p-${1:4}\">",
+			"\t${2:}",
+			"</div>"
+		],
+		"description": "Forces Dark Mode context (Aurora Physics)"
+	},
+	"Skopos Badge": {
+		"prefix": "badge",
+		"body": [
+			"<span class=\"badge bg-${1|brand,neutral,success,danger|} text-on-${1}\">",
+			"\t${2:Label}",
+			"</span>"
+		],
+		"description": "Small status indicator"
+	},
+	"Skopos Alert": {
+		"prefix": "alert",
+		"body": [
+			"<div class=\"alert\">",
+			"\t<div class=\"alert-content\">",
+			"\t\t<h4 class=\"alert-title\">${1:Attention}</h4>",
+			"\t\t<p>${2:Message goes here...}</p>",
+			"\t</div>",
+			"</div>"
+		],
+		"description": "Feedback message box"
+	},
+	"Skopos Avatar": {
+		"prefix": "avatar",
+		"body": [
+			"<div class=\"avatar ${1|avatar-sm,avatar-lg|}\">",
+			"\t${2:AB}",
+			"</div>"
+		],
+		"description": "User avatar with initials or image"
+	},
+	"Skopos Flex Container": {
+		"prefix": "flex",
+		"body": [
+			"<div class=\"flex items-${1|center,start,end|} justify-${2|between,center,start,end|} gap-${3:4}\">",
+			"\t${4:}",
+			"</div>"
+		],
+		"description": "Flexbox container with common utilities"
+	},
+	"Skopos Switch": {
+		"prefix": "switch",
+		"body": [
+			"<label class=\"switch\">",
+			"\t<input type=\"checkbox\" class=\"switch-input\">",
+			"\t<span class=\"switch-track\">",
+			"\t\t<span class=\"switch-thumb\"></span>",
+			"\t</span>",
+			"</label>"
+		],
+		"description": "Toggle switch component"
+	},
+	"Skopos Progress": {
+		"prefix": "progress",
+		"body": [
+			"<div class=\"progress ${1|,progress-sm,progress-lg,progress-xl|} ${2|,progress-fill,progress-striped,progress-striped progress-animated|}\">",
+			"\t<div class=\"progress-bar ${3|,progress-bar-success,progress-bar-warning,progress-bar-danger|}\" style=\"width: ${4:50}%\"></div>",
+			"</div>"
+		],
+		"description": "Progress bar with size and animation options"
+	},
+	"Skopos Modal Structure": {
+		"prefix": "modal",
+		"body": [
+			"<div id=\"${1:myModal}\" class=\"modal-overlay\">",
+			"\t<div class=\"modal\">",
+			"\t\t<div class=\"modal-header\">",
+			"\t\t\t<h3 class=\"text-lg font-bold\">${2:Modal Title}</h3>",
+			"\t\t</div>",
+			"\t\t<div class=\"modal-body\">",
+			"\t\t\t<p>${3:Content...}</p>",
+			"\t\t</div>",
+			"\t\t<div class=\"modal-footer\">",
+			"\t\t\t<button class=\"btn btn-ghost\" onclick=\"closeModal()\">Cancel</button>",
+			"\t\t\t<button class=\"btn bg-brand text-on-brand\">Confirm</button>",
+			"\t\t</div>",
+			"\t</div>",
+			"</div>"
+		],
+		"description": "Modal overlay structure"
+	},
+	"Skopos Accordion Item": {
+		"prefix": "accordion",
+		"body": [
+			"<div class=\"accordion-item\">",
+			"\t<button class=\"accordion-header\" onclick=\"this.parentElement.classList.toggle('accordion-open')\">",
+			"\t\t<span>${1:Title}</span>",
+			"\t\t<span class=\"accordion-icon\">▼</span>",
+			"\t</button>",
+			"\t<div class=\"accordion-content\">",
+			"\t\t<div class=\"accordion-inner\">",
+			"\t\t\t${2:Content goes here...}",
+			"\t\t</div>",
+			"\t</div>",
+			"</div>"
+		],
+		"description": "Collapsible accordion item"
+	},
+	"Skopos Tabs Structure": {
+		"prefix": "tabs",
+		"body": [
+			"<div class=\"tabs-list\">",
+			"\t<button class=\"tab tab-active\" onclick=\"openTab(event, '${1:tab1}')\">${2:Tab 1}</button>",
+			"\t<button class=\"tab\" onclick=\"openTab(event, '${3:tab2}')\">${4:Tab 2}</button>",
+			"</div>",
+			"<div id=\"${1:tab1}\" class=\"tab-panel tab-panel-active\">",
+			"\t${5:Content 1}",
+			"</div>",
+			"<div id=\"${3:tab2}\" class=\"tab-panel\">",
+			"\t${6:Content 2}",
+			"</div>"
+		],
+		"description": "Tabbed interface structure"
+	},
+	"Skopos Toast Container": {
+		"prefix": "toast-container",
+		"body": [
+			"<div id=\"toast-container\" class=\"toast-container toast-${1|top-right,top-left,top-center,bottom-right,bottom-left,bottom-center|}\"></div>"
+		],
+		"description": "Fixed container for positioning toasts"
+	},
+	"Skopos Toast": {
+		"prefix": "toast",
+		"body": [
+			"<div class=\"toast toast-${1|success,danger,warning,info|}\">",
+			"\t<div>",
+			"\t\t<h4 class=\"font-bold\">${2:Title}</h4>",
+			"\t\t<p class=\"text-sm text-muted\">${3:Message}</p>",
+			"\t</div>",
+			"</div>"
+		],
+		"description": "Toast notification"
+	},
+	"Skopos Tooltip": {
+		"prefix": "tooltip",
+		"body": [
+			"<span class=\"tooltip\">",
+			"\t${1:Hover Me}",
+			"\t<span class=\"tooltip-content\">${2:Tooltip Text}</span>",
+			"</span>"
+		],
+		"description": "Hoverable tooltip"
+	},
+	"Skopos Breadcrumb": {
+		"prefix": "breadcrumb",
+		"body": [
+			"<nav aria-label=\"breadcrumb\">",
+			"\t<ol class=\"breadcrumb\">",
+			"\t\t<li class=\"breadcrumb-item\"><a href=\"#\">Home</a></li>",
+			"\t\t<li class=\"breadcrumb-item\"><a href=\"#\">Library</a></li>",
+			"\t\t<li class=\"breadcrumb-item\" aria-current=\"page\">Data</li>",
+			"\t</ol>",
+			"</nav>"
+		],
+		"description": "Navigation hierarchy"
+	},
+	"Skopos Skeleton Card": {
+		"prefix": "skeleton-card",
+		"body": [
+			"<div class=\"card p-4 flex gap-4\">",
+			"\t<div class=\"skeleton skeleton-circle\" style=\"width: 3rem; height: 3rem;\"></div>",
+			"\t<div style=\"flex: 1;\">",
+			"\t\t<div class=\"skeleton skeleton-text\" style=\"width: 75%;\"></div>",
+			"\t\t<div class=\"skeleton skeleton-text\" style=\"width: 50%;\"></div>",
+			"\t</div>",
+			"</div>"
+		],
+		"description": "Loading state placeholder"
+	},
+	"Skopos Table": {
+		"prefix": "table",
+		"body": [
+			"<div class=\"table-container\">",
+			"\t<table class=\"table table-hover\">",
+			"\t\t<thead>",
+			"\t\t\t<tr>",
+			"\t\t\t\t<th>Name</th>",
+			"\t\t\t\t<th>Status</th>",
+			"\t\t\t\t<th>Action</th>",
+			"\t\t\t</tr>",
+			"\t\t</thead>",
+			"\t\t<tbody>",
+			"\t\t\t<tr>",
+			"\t\t\t\t<td>Item 1</td>",
+			"\t\t\t\t<td><span class=\"badge bg-success text-on-success\">Active</span></td>",
+			"\t\t\t\t<td><button class=\"btn btn-ghost p-1\">Edit</button></td>",
+			"\t\t\t</tr>",
+			"\t\t</tbody>",
+			"\t</table>",
+			"</div>"
+		],
+		"description": "Responsive data table"
+	},
+	"Skopos Dropdown": {
+		"prefix": "dropdown",
+		"body": [
+			"<div class=\"dropdown\">",
+			"\t<button class=\"btn bg-surface-elevated shadow-1\" onclick=\"this.parentElement.classList.toggle('dropdown-open')\">",
+			"\t\tOptions ▼",
+			"\t</button>",
+			"\t<div class=\"dropdown-menu\">",
+			"\t\t<a href=\"#\" class=\"dropdown-item\">Edit Profile</a>",
+			"\t\t<a href=\"#\" class=\"dropdown-item\">Settings</a>",
+			"\t\t<div class=\"dropdown-divider\"></div>",
+			"\t\t<a href=\"#\" class=\"dropdown-item text-danger\">Delete</a>",
+			"\t</div>",
+			"</div>"
+		],
+		"description": "Toggleable dropdown menu"
+	},
+	"Skopos Pagination": {
+		"prefix": "pagination",
+		"body": [
+			"<ul class=\"pagination\">",
+			"\t<li class=\"page-item page-item-disabled\"><a class=\"page-link\" href=\"#\">«</a></li>",
+			"\t<li class=\"page-item page-item-active\"><a class=\"page-link\" href=\"#\">1</a></li>",
+			"\t<li class=\"page-item\"><a class=\"page-link\" href=\"#\">2</a></li>",
+			"\t<li class=\"page-item\"><a class=\"page-link\" href=\"#\">3</a></li>",
+			"\t<li class=\"page-item\"><a class=\"page-link\" href=\"#\">»</a></li>",
+			"</ul>"
+		],
+		"description": "Page navigation"
+	},
+	"Skopos Navbar": {
+		"prefix": "navbar",
+		"body": [
+			"<nav class=\"navbar navbar-fixed\">",
+			"\t<a href=\"#\" class=\"navbar-brand\">",
+			"\t\t<span class=\"font-bold\">Brand</span>",
+			"\t</a>",
+			"\t<ul class=\"navbar-nav\">",
+			"\t\t<li><a href=\"#\" class=\"btn btn-ghost\">Home</a></li>",
+			"\t\t<li><a href=\"#\" class=\"btn btn-ghost\">About</a></li>",
+			"\t</ul>",
+			"</nav>"
+		],
+		"description": "Responsive navigation bar"
+	},
+	"Skopos Drawer": {
+		"prefix": "drawer",
+		"body": [
+			"<div id=\"myDrawer\" class=\"drawer-overlay\">",
+			"\t<aside class=\"drawer\">",
+			"\t\t<div class=\"drawer-header\">",
+			"\t\t\t<h3 class=\"font-bold\">Menu</h3>",
+			"\t\t\t<button class=\"btn btn-ghost p-1\" onclick=\"closeDrawer()\">✕</button>",
+			"\t\t</div>",
+			"\t\t<div class=\"drawer-body\">",
+			"\t\t\t${1:Content}",
+			"\t\t</div>",
+			"\t</aside>",
+			"</div>"
+		],
+		"description": "Off-canvas sidebar"
+	},
+	"Skopos Loader Spinner": {
+		"prefix": "loader-spinner",
+		"body": [
+			"<div class=\"loader loader-spinner\"></div>"
+		],
+		"description": "Spinning circle loader"
+	},
+	"Skopos Loader Dots": {
+		"prefix": "loader-dots",
+		"body": [
+			"<div class=\"loader loader-dots\"><span></span></div>"
+		],
+		"description": "Bouncing dots loader"
+	},
+	"Skopos Loader Bars": {
+		"prefix": "loader-bars",
+		"body": [
+			"<div class=\"loader loader-bars\">",
+			"\t<span></span><span></span><span></span><span></span><span></span>",
+			"</div>"
+		],
+		"description": "Wave bars loader"
+	},
+	"Skopos Loader Pulse": {
+		"prefix": "loader-pulse",
+		"body": [
+			"<div class=\"loader loader-pulse\"></div>"
+		],
+		"description": "Pulsing circle loader"
+	},
+	"Skopos Loader Orbit": {
+		"prefix": "loader-orbit",
+		"body": [
+			"<div class=\"loader loader-orbit\"></div>"
+		],
+		"description": "Orbiting dot loader"
+	},
+	"Skopos Loader Flip": {
+		"prefix": "loader-flip",
+		"body": [
+			"<div class=\"loader loader-flip\"></div>"
+		],
+		"description": "Flipping square loader"
+	},
+	"Skopos Loader Squares": {
+		"prefix": "loader-squares",
+		"body": [
+			"<div class=\"loader loader-squares\">",
+			"\t<span></span><span></span><span></span><span></span>",
+			"</div>"
+		],
+		"description": "Alternating squares loader"
+	},
+	"Skopos Loader Ripple": {
+		"prefix": "loader-ripple",
+		"body": [
+			"<div class=\"loader loader-ripple\"></div>"
+		],
+		"description": "Ripple effect loader"
+	},
+	"Skopos Loader Bounce": {
+		"prefix": "loader-bounce",
+		"body": [
+			"<div class=\"loader loader-bounce\"></div>"
+		],
+		"description": "Bouncing ball loader"
+	},
+	"Skopos Steps": {
+		"prefix": "steps",
+		"body": [
+			"<div class=\"steps\">",
+			"\t<div class=\"step-item step-completed\">",
+			"\t\t<div class=\"step-marker\">✓</div>",
+			"\t\t<div class=\"step-content\">",
+			"\t\t\t<div class=\"step-title\">Step 1</div>",
+			"\t\t</div>",
+			"\t</div>",
+			"\t<div class=\"step-item step-active\">",
+			"\t\t<div class=\"step-marker\">2</div>",
+			"\t\t<div class=\"step-content\">",
+			"\t\t\t<div class=\"step-title\">Step 2</div>",
+			"\t\t</div>",
+			"\t</div>",
+			"\t<div class=\"step-item\">",
+			"\t\t<div class=\"step-marker\">3</div>",
+			"\t\t<div class=\"step-content\">",
+			"\t\t\t<div class=\"step-title\">Step 3</div>",
+			"\t\t</div>",
+			"\t</div>",
+			"</div>"
+		],
+		"description": "Progress steps"
+	},
+	"Skopos Timeline": {
+		"prefix": "timeline",
+		"body": [
+			"<ul class=\"timeline\">",
+			"\t<li class=\"timeline-item\">",
+			"\t\t<div class=\"timeline-marker\"></div>",
+			"\t\t<div class=\"timeline-content\">",
+			"\t\t\t<span class=\"timeline-date\">${1:2 hours ago}</span>",
+			"\t\t\t<h4 class=\"font-bold\">${2:Event Title}</h4>",
+			"\t\t\t<p class=\"text-sm\">${3:Description...}</p>",
+			"\t\t</div>",
+			"\t</li>",
+			"</ul>"
+		],
+		"description": "Activity timeline"
+	},
+	"Skopos Statistic": {
+		"prefix": "stat",
+		"body": [
+			"<div class=\"stat\">",
+			"\t<div class=\"stat-label\">${1:Total Views}</div>",
+			"\t<div class=\"stat-value\">${2:89,400}</div>",
+			"\t<div class=\"stat-desc stat-trend-up\">↗︎ ${3:12%} more than last month</div>",
+			"</div>"
+		],
+		"description": "KPI Statistic block"
+	},
+	"Skopos Select": {
+		"prefix": "select",
+		"body": [
+			"<select class=\"select\">",
+			"\t<option selected disabled>${1:Select an option}</option>",
+			"\t<option value=\"1\">Option 1</option>",
+			"\t<option value=\"2\">Option 2</option>",
+			"</select>"
+		],
+		"description": "Native styled select"
+	},
+	"Skopos Checkbox": {
+		"prefix": "checkbox",
+		"body": [
+			"<label class=\"checkbox-label\">",
+			"\t<input type=\"checkbox\" class=\"checkbox\">",
+			"\t<span>${1:Label}</span>",
+			"</label>"
+		],
+		"description": "Custom checkbox"
+	},
+	"Skopos Empty State": {
+		"prefix": "empty",
+		"body": [
+			"<div class=\"empty\">",
+			"\t<div class=\"empty-icon\">📂</div>",
+			"\t<h3 class=\"empty-title\">${1:No data found}</h3>",
+			"\t<p class=\"empty-description\">${2:Get started by creating a new item.}</p>",
+			"\t<div class=\"empty-actions\">",
+			"\t\t<button class=\"btn bg-brand text-on-brand\">${3:Create Item}</button>",
+			"\t</div>",
+			"</div>"
+		],
+		"description": "Placeholder for empty data"
+	},
+	"Skopos Textarea": {
+		"prefix": "textarea",
+		"body": [
+			"<textarea class=\"textarea\" rows=\"${1:4}\" placeholder=\"${2:Type here...}\"></textarea>"
+		],
+		"description": "Resizable textarea"
+	},
+	"Skopos Radio Group": {
+		"prefix": "radio",
+		"body": [
+			"<div class=\"flex flex-col gap-2\">",
+			"\t<label class=\"radio-label\">",
+			"\t\t<input type=\"radio\" name=\"${1:group1}\" class=\"radio\" checked>",
+			"\t\t<span>${2:Option A}</span>",
+			"\t</label>",
+			"\t<label class=\"radio-label\">",
+			"\t\t<input type=\"radio\" name=\"${1:group1}\" class=\"radio\">",
+			"\t\t<span>${3:Option B}</span>",
+			"\t</label>",
+			"</div>"
+		],
+		"description": "Radio button group"
+	},
+	"Skopos Chip": {
+		"prefix": "chip",
+		"body": [
+			"<span class=\"chip\">",
+			"\t${1:Label}",
+			"\t<button class=\"chip-close\">×</button>",
+			"</span>"
+		],
+		"description": "Interactive tag/chip"
+	},
+	"Skopos Slider": {
+		"prefix": "slider",
+		"body": [
+			"<label class=\"block text-sm font-bold mb-2\">${1:Volume}</label>",
+			"<input type=\"range\" class=\"slider\" min=\"0\" max=\"100\" value=\"50\">"
+		],
+		"description": "Custom range slider"
+	},
+	"Skopos File Upload": {
+		"prefix": "file",
+		"body": [
+			"<div class=\"file-dropzone\">",
+			"\t<input type=\"file\" class=\"file-input\">",
+			"\t<div class=\"file-icon\">☁️</div>",
+			"\t<div class=\"file-text\">${1:Click to upload or drag and drop}</div>",
+			"\t<div class=\"file-hint\">${2:SVG, PNG, JPG or GIF (max. 800x400px)}</div>",
+			"</div>"
+		],
+		"description": "Drag and drop file area"
+	},
+	"Skopos Divider": {
+		"prefix": "divider",
+		"body": [
+			"<div class=\"divider\">${1:OR}</div>"
+		],
+		"description": "Horizontal separator with optional text"
+	},
+	"Skopos Carousel": {
+		"prefix": "carousel",
+		"body": [
+			"<div class=\"carousel\">",
+			"\t<div class=\"carousel-item carousel-item-sm\">",
+			"\t\t<div class=\"card p-6\">Item 1</div>",
+			"\t</div>",
+			"\t<div class=\"carousel-item carousel-item-sm\">",
+			"\t\t<div class=\"card p-6\">Item 2</div>",
+			"\t</div>",
+			"\t<div class=\"carousel-item carousel-item-sm\">",
+			"\t\t<div class=\"card p-6\">Item 3</div>",
+			"\t</div>",
+			"</div>"
+		],
+		"description": "Horizontal scrolling container"
+	},
+	"Skopos Rating": {
+		"prefix": "rating",
+		"body": [
+			"<div class=\"rating\">",
+			"\t",
+			"\t<input type=\"radio\" name=\"rate\" id=\"star5\" class=\"rating-input\" value=\"5\"><label for=\"star5\" class=\"rating-star\">★</label>",
+			"\t<input type=\"radio\" name=\"rate\" id=\"star4\" class=\"rating-input\" value=\"4\"><label for=\"star4\" class=\"rating-star\">★</label>",
+			"\t<input type=\"radio\" name=\"rate\" id=\"star3\" class=\"rating-input\" value=\"3\"><label for=\"star3\" class=\"rating-star\">★</label>",
+			"\t<input type=\"radio\" name=\"rate\" id=\"star2\" class=\"rating-input\" value=\"2\"><label for=\"star2\" class=\"rating-star\">★</label>",
+			"\t<input type=\"radio\" name=\"rate\" id=\"star1\" class=\"rating-input\" value=\"1\"><label for=\"star1\" class=\"rating-star\">★</label>",
+			"</div>"
+		],
+		"description": "5-star rating input"
+	},
+	"Skopos Kbd": {
+		"prefix": "kbd",
+		"body": [
+			"<span class=\"kbd-group\">",
+			"\t<kbd class=\"kbd\">Ctrl</kbd>",
+			"\t<span>+</span>",
+			"\t<kbd class=\"kbd\">K</kbd>",
+			"</span>"
+		],
+		"description": "Keyboard shortcut visual"
+	},
+	"Skopos List Group": {
+		"prefix": "list-group",
+		"body": [
+			"<div class=\"list-group\">",
+			"\t<a href=\"#\" class=\"list-group-item list-group-item-active\">Profile</a>",
+			"\t<a href=\"#\" class=\"list-group-item\">Messages</a>",
+			"\t<a href=\"#\" class=\"list-group-item\">Settings</a>",
+			"</div>"
+		],
+		"description": "Vertical list of items"
+	},
+	"Skopos Popover": {
+		"prefix": "popover",
+		"body": [
+			"<div class=\"popover-wrapper\">",
+			"\t<button class=\"btn btn-outline\" onclick=\"event.stopPropagation(); this.parentElement.classList.toggle('popover-open')\">Click Me</button>",
+			"\t<div class=\"popover\">",
+			"\t\t<h3 class=\"popover-header\">${1:Title}</h3>",
+			"\t\t<div class=\"popover-body\">",
+			"\t\t\t${2:Content goes here...}",
+			"\t\t</div>",
+			"\t</div>",
+			"</div>"
+		],
+		"description": "Click-triggered context box"
+	},
+	"Skopos Hero": {
+		"prefix": "hero",
+		"body": [
+			"<section class=\"hero hero-lg\">",
+			"\t<h1 class=\"hero-title\">${1:Build Faster}</h1>",
+			"\t<p class=\"hero-subtitle\">${2:Create stunning apps with SkoposCSS.}</p>",
+			"\t<div class=\"hero-actions\">",
+			"\t\t<button class=\"btn bg-brand text-on-brand\">${3:Get Started}</button>",
+			"\t\t<button class=\"btn btn-outline\">${4:Documentation}</button>",
+			"\t</div>",
+			"</section>"
+		],
+		"description": "Large marketing banner"
+	},
+	"Skopos Code Block": {
+		"prefix": "code",
+		"body": [
+			"<pre class=\"code-block\">",
+			"<code><span class=\"code-keyword\">const</span> <span class=\"code-function\">init</span> = () => {",
+			"  <span class=\"code-keyword\">return</span> <span class=\"code-string\">\"Hello World\"</span>;",
+			"};</code>",
+			"</pre>"
+		],
+		"description": "Syntax highlighted code block"
+	},
+	"Skopos Ribbon": {
+		"prefix": "ribbon",
+		"body": [
+			"<div class=\"ribbon ${1|ribbon-danger,ribbon-success,ribbon-warning|} ${2|,ribbon-left,ribbon-bottom|}\">${3:SALE}</div>"
+		],
+		"description": "Corner ribbon label with position variants"
+	},
+	"Skopos Avatar Group": {
+		"prefix": "avatar-group",
+		"body": [
+			"<div class=\"avatar-group\">",
+			"\t<div class=\"avatar\"><img src=\"https://i.pravatar.cc/100?img=1\"></div>",
+			"\t<div class=\"avatar\"><img src=\"https://i.pravatar.cc/100?img=2\"></div>",
+			"\t<div class=\"avatar\"><img src=\"https://i.pravatar.cc/100?img=3\"></div>",
+			"\t<div class=\"avatar avatar-counter\">+3</div>",
+			"</div>"
+		],
+		"description": "Stacked avatars with counter"
+	},
+	"Skopos Input Group": {
+		"prefix": "input-group",
+		"body": [
+			"<div class=\"input-group\">",
+			"\t<span class=\"input-addon\">https://</span>",
+			"\t<input type=\"text\" class=\"input\" placeholder=\"example.com\">",
+			"\t<button class=\"btn bg-brand text-on-brand\">Go</button>",
+			"</div>"
+		],
+		"description": "Input with attached buttons/labels"
+	},
+	"Skopos Chat Message": {
+		"prefix": "chat",
+		"body": [
+			"<div class=\"chat-message chat-start\">",
+			"\t<div class=\"avatar avatar-sm\"><img src=\"https://i.pravatar.cc/100\"></div>",
+			"\t<div>",
+			"\t\t<div class=\"chat-bubble\">${1:Hello there!}</div>",
+			"\t\t<div class=\"chat-footer\">${2:10:00 AM}</div>",
+			"\t</div>",
+			"</div>"
+		],
+		"description": "Chat bubble layout"
+	},
+	"Skopos Calendar": {
+		"prefix": "calendar",
+		"body": [
+			"<div class=\"calendar\">",
+			"\t<div class=\"calendar-header\">",
+			"\t\t<span>${1:October 2024}</span>",
+			"\t\t<div class=\"flex gap-2\">",
+			"\t\t\t<button class=\"btn btn-ghost p-0 h-6 w-6\">&lt;</button>",
+			"\t\t\t<button class=\"btn btn-ghost p-0 h-6 w-6\">&gt;</button>",
+			"\t\t</div>",
+			"\t</div>",
+			"\t<div class=\"calendar-grid\">",
+			"\t\t<span class=\"calendar-day-label\">S</span>",
+			"\t\t<span class=\"calendar-day-label\">M</span>",
+			"\t\t<span class=\"calendar-day\">1</span>",
+			"\t\t<span class=\"calendar-day calendar-selected\">2</span>",
+			"\t</div>",
+			"</div>"
+		],
+		"description": "Date picker calendar widget"
+	},
+	"Skopos Bottom Sheet": {
+		"prefix": "sheet",
+		"body": [
+			"<div class=\"drawer-overlay\" id=\"sheet-overlay\" onclick=\"this.classList.remove('drawer-open'); document.getElementById('sheet').classList.remove('sheet-open')\">",
+			"\t<div class=\"sheet\" id=\"sheet\">",
+			"\t\t<div class=\"sheet-handle\"></div>",
+			"\t\t<div class=\"sheet-body\">",
+			"\t\t\t<h3 class=\"font-bold text-lg mb-4\">${1:Options}</h3>",
+			"\t\t\t${2:Content...}",
+			"\t\t</div>",
+			"\t</div>",
+			"</div>"
+		],
+		"description": "Mobile bottom sheet panel"
+	},
+	"Skopos Radio": {
+		"prefix": "radio",
+		"body": [
+			"<label class=\"radio-label\">",
+			"\t<input type=\"radio\" name=\"${1:group}\" class=\"radio\">",
+			"\t<span>${2:Option}</span>",
+			"</label>"
+		],
+		"description": "Custom radio button"
+	},
+	"Skopos Stepper": {
+		"prefix": "stepper",
+		"body": [
+			"<div class=\"stepper\">",
+			"\t<button class=\"stepper-btn\" onclick=\"this.nextElementSibling.stepDown()\">-</button>",
+			"\t<input type=\"number\" class=\"stepper-input\" value=\"1\" min=\"0\">",
+			"\t<button class=\"stepper-btn\" onclick=\"this.previousElementSibling.stepUp()\">+</button>",
+			"</div>"
+		],
+		"description": "Numeric quantity input"
+	},
+	"Skopos Tree View": {
+		"prefix": "tree",
+		"body": [
+			"<ul class=\"tree\">",
+			"\t<li class=\"tree-item tree-open\">",
+			"\t\t<div class=\"tree-content\" onclick=\"this.parentElement.classList.toggle('tree-open')\">",
+			"\t\t\t<span class=\"tree-toggle\">▶</span>",
+			"\t\t\t<span>📁 ${1:Folder}</span>",
+			"\t\t</div>",
+			"\t\t<ul class=\"tree-children\">",
+			"\t\t\t<li class=\"tree-item tree-file\">",
+			"\t\t\t\t<div class=\"tree-content\">",
+			"\t\t\t\t\t<span class=\"tree-toggle\"></span>",
+			"\t\t\t\t\t<span>📄 ${2:File.txt}</span>",
+			"\t\t\t\t</div>",
+			"\t\t\t</li>",
+			"\t\t</ul>",
+			"\t</li>",
+			"</ul>"
+		],
+		"description": "Hierarchical tree list"
+	},
+	"Skopos Description List": {
+		"prefix": "dl",
+		"body": [
+			"<dl class=\"dl dl-bordered\">",
+			"\t<dt class=\"dt\">${1:Label}</dt>",
+			"\t<dd class=\"dd\">${2:Value}</dd>",
+			"\t<dt class=\"dt\">${3:Label}</dt>",
+			"\t<dd class=\"dd\">${4:Value}</dd>",
+			"</dl>"
+		],
+		"description": "Key-value data list"
+	},
+	"Skopos Result": {
+		"prefix": "result",
+		"body": [
+			"<div class=\"result\">",
+			"\t<div class=\"result-icon result-success\">🎉</div>",
+			"\t<h2 class=\"result-title\">${1:Success!}</h2>",
+			"\t<p class=\"result-desc\">${2:Operation completed successfully.}</p>",
+			"\t<div class=\"result-actions\">",
+			"\t\t<button class=\"btn bg-brand text-on-brand\">Continue</button>",
+			"\t</div>",
+			"</div>"
+		],
+		"description": "Feedback status screen"
+	},
+	"Skopos Ratio": {
+		"prefix": "ratio",
+		"body": [
+			"<div class=\"ratio ratio-16x9\">",
+			"\t<iframe src=\"${1:https://www.youtube.com/embed/...}\" frameborder=\"0\" allowfullscreen></iframe>",
+			"</div>"
+		],
+		"description": "Aspect ratio container"
+	},
+	"Skopos Blockquote": {
+		"prefix": "blockquote",
+		"body": [
+			"<blockquote class=\"blockquote\">",
+			"\t<p class=\"mb-2\">${1:Design is not just what it looks like and feels like. Design is how it works.}</p>",
+			"\t<footer class=\"blockquote-footer\">${2:Steve Jobs}</footer>",
+			"</blockquote>"
+		],
+		"description": "Styled quote block"
+	},
+	"Skopos Highlight": {
+		"prefix": "highlight",
+		"body": [
+			"<span class=\"highlight\">${1:highlighted text}</span>"
+		],
+		"description": "Marked text"
+	},
+	"Skopos Masonry Grid": {
+		"prefix": "masonry",
+		"body": [
+			"<div class=\"masonry\">",
+			"\t<div class=\"masonry-item card p-4\">Item 1</div>",
+			"\t<div class=\"masonry-item card p-4\">Item 2</div>",
+			"\t<div class=\"masonry-item card p-4\">Item 3</div>",
+			"</div>"
+		],
+		"description": "Pinterest-style layout"
+	},
+	"Skopos Tag Input": {
+		"prefix": "tag-input",
+		"body": [
+			"<div class=\"tag-input-container\" onclick=\"this.querySelector('input').focus()\">",
+			"\t<span class=\"chip\">React <button class=\"chip-close\">×</button></span>",
+			"\t<span class=\"chip\">Vue <button class=\"chip-close\">×</button></span>",
+			"\t<input type=\"text\" class=\"tag-input\" placeholder=\"Add tag...\">",
+			"</div>"
+		],
+		"description": "Input for multiple tags"
+	},
+	"Skopos Upload Item": {
+		"prefix": "upload-item",
+		"body": [
+			"<div class=\"upload-item\">",
+			"\t<div class=\"upload-icon\">📄</div>",
+			"\t<div class=\"upload-info\">",
+			"\t\t<div class=\"upload-name\">${1:document.pdf}</div>",
+			"\t\t<div class=\"upload-meta\">${2:2.4 MB} • ${3:Uploading...}</div>",
+			"\t</div>",
+			"\t<button class=\"upload-action\">✕</button>",
+			"\t<div class=\"upload-progress-bar\" style=\"width: ${4:45}%\"></div>",
+			"</div>"
+		],
+		"description": "File upload status item"
+	},
+	"Skopos Pin Input": {
+		"prefix": "pin",
+		"body": [
+			"<div class=\"pin-container\">",
+			"\t<input type=\"text\" class=\"pin-input\" maxlength=\"1\">",
+			"\t<input type=\"text\" class=\"pin-input\" maxlength=\"1\">",
+			"\t<input type=\"text\" class=\"pin-input\" maxlength=\"1\">",
+			"\t<input type=\"text\" class=\"pin-input\" maxlength=\"1\">",
+			"</div>"
+		],
+		"description": "OTP/2FA code inputs"
+	},
+	"Skopos Scroll Area": {
+		"prefix": "scroll-area",
+		"body": [
+			"<div class=\"scroll-area\" style=\"height: 200px;\">",
+			"\t${1:Long content goes here...}",
+			"</div>"
+		],
+		"description": "Custom scrollbar container"
+	},
+	"Skopos Status Dot": {
+		"prefix": "status-dot",
+		"body": [
+			"<span class=\"status-dot status-dot-success status-pulse\"></span>"
+		],
+		"description": "Status indicator with pulse"
+	},
+	"Skopos Browser Mockup (macOS)": {
+		"prefix": "mockup-browser-mac",
+		"body": [
+			"<div class=\"mockup mockup-browser\">",
+			"\t<div class=\"mockup-browser-toolbar\">",
+			"\t\t<div class=\"mockup-dot mockup-dot-red\"></div>",
+			"\t\t<div class=\"mockup-dot mockup-dot-yellow\"></div>",
+			"\t\t<div class=\"mockup-dot mockup-dot-green\"></div>",
+			"\t\t<div class=\"mockup-url\"></div>",
+			"\t</div>",
+			"\t<div class=\"mockup-content p-4\">",
+			"\t\t${1:Content}",
+			"\t</div>",
+			"</div>"
+		],
+		"description": "macOS browser window mockup with traffic lights"
+	},
+	"Skopos Browser Mockup (Windows)": {
+		"prefix": "mockup-browser-win",
+		"body": [
+			"<div class=\"mockup mockup-browser mockup-browser-windows\">",
+			"\t<div class=\"mockup-browser-toolbar\">",
+			"\t\t<div class=\"mockup-url\"></div>",
+			"\t\t<button class=\"mockup-button\">_</button>",
+			"\t\t<button class=\"mockup-button\">□</button>",
+			"\t\t<button class=\"mockup-button close\">✕</button>",
+			"\t</div>",
+			"\t<div class=\"mockup-content p-4\">",
+			"\t\t${1:Content}",
+			"\t</div>",
+			"</div>"
+		],
+		"description": "Windows browser window mockup"
+	},
+	"Skopos Phone Mockup (iPhone Dynamic Island)": {
+		"prefix": "mockup-iphone",
+		"body": [
+			"<div class=\"mockup mockup-phone\">",
+			"\t<div class=\"mockup-phone-dynamic-island\"></div>",
+			"\t<div class=\"mockup-content\" style=\"height: 500px;\">",
+			"\t\t${1:iPhone content}",
+			"\t</div>",
+			"</div>"
+		],
+		"description": "iPhone mockup with Dynamic Island notch"
+	},
+	"Skopos Phone Mockup (Android Punch Hole)": {
+		"prefix": "mockup-android",
+		"body": [
+			"<div class=\"mockup mockup-phone\">",
+			"\t<div class=\"mockup-phone-punch-hole\"></div>",
+			"\t<div class=\"mockup-content\" style=\"height: 500px;\">",
+			"\t\t${1:Android content}",
+			"\t</div>",
+			"</div>"
+		],
+		"description": "Android mockup with punch hole camera"
+	},
+	"Skopos Command Palette": {
+		"prefix": "palette",
+		"body": [
+			"<div class=\"palette-overlay\" id=\"palette\">",
+			"\t<div class=\"palette\">",
+			"\t\t<div class=\"palette-header\">",
+			"\t\t\t<span>🔍</span>",
+			"\t\t\t<input type=\"text\" class=\"palette-input\" placeholder=\"Search commands...\" autofocus>",
+			"\t\t\t<button class=\"btn btn-ghost btn-sm\" onclick=\"document.getElementById('palette').classList.remove('palette-overlay-open')\">Esc</button>",
+			"\t\t</div>",
+			"\t\t<div class=\"palette-body\">",
+			"\t\t\t<div class=\"palette-group\">",
+			"\t\t\t\t<div class=\"palette-label\">Actions</div>",
+			"\t\t\t\t<a href=\"#\" class=\"palette-item palette-item-active\">",
+			"\t\t\t\t\t<span>Create New Project</span>",
+			"\t\t\t\t\t<span class=\"palette-shortcut\">⌘N</span>",
+			"\t\t\t\t</a>",
+			"\t\t\t</div>",
+			"\t\t</div>",
+			"\t</div>",
+			"</div>"
+		],
+		"description": "Cmd+K search modal"
+	},
+	"Skopos Corner Widget": {
+		"prefix": "widget",
+		"body": [
+			"<div class=\"widget\" id=\"support-widget\">",
+			"\t<div class=\"widget-header\">",
+			"\t\t<span class=\"font-bold\">Support</span>",
+			"\t\t<button class=\"btn btn-ghost text-on-brand\" onclick=\"document.getElementById('support-widget').classList.remove('widget-open')\">✕</button>",
+			"\t</div>",
+			"\t<div class=\"widget-body\">",
+			"\t\t${1:Content}",
+			"\t</div>",
+			"\t<div class=\"widget-footer\">",
+			"\t\t<input class=\"input w-full\" placeholder=\"Type a message...\">",
+			"\t</div>",
+			"</div>"
+		],
+		"description": "Floating bottom-right window"
+	},
+	"Skopos Image Compare": {
+		"prefix": "compare",
+		"body": [
+			"<div class=\"compare\" onmousemove=\"this.style.setProperty('--v-pos', (event.offsetX / this.offsetWidth * 100) + '%')\">",
+			"\t<img src=\"${1:after.jpg}\" class=\"compare-img\">",
+			"\t<div class=\"compare-overlay\" style=\"background-image: url('${2:before.jpg}')\"></div>",
+			"\t<div class=\"compare-handle\"></div>",
+			"</div>"
+		],
+		"description": "Before/After image slider"
+	},
+	"Skopos Transfer List": {
+		"prefix": "transfer",
+		"body": [
+			"<div class=\"transfer\">",
+			"\t<div class=\"transfer-panel\">",
+			"\t\t<div class=\"transfer-header\">Available <span class=\"badge\">3</span></div>",
+			"\t\t<div class=\"transfer-body\">",
+			"\t\t\t<div class=\"transfer-item\">Item 1</div>",
+			"\t\t\t<div class=\"transfer-item\">Item 2</div>",
+			"\t\t</div>",
+			"\t</div>",
+			"\t<div class=\"transfer-actions\">",
+			"\t\t<button class=\"btn btn-sm\">></button>",
+			"\t\t<button class=\"btn btn-sm\"><</button>",
+			"\t</div>",
+			"\t<div class=\"transfer-panel\">",
+			"\t\t<div class=\"transfer-header\">Selected <span class=\"badge\">0</span></div>",
+			"\t\t<div class=\"transfer-body\"></div>",
+			"\t</div>",
+			"</div>"
+		],
+		"description": "Dual list item mover"
+	},
+	"Skopos Lightbox": {
+		"prefix": "lightbox",
+		"body": [
+			"<div class=\"lightbox\" id=\"myLightbox\">",
+			"\t<button class=\"lightbox-close\" onclick=\"this.parentElement.classList.remove('lightbox-open')\">×</button>",
+			"\t<img src=\"${1:image.jpg}\" class=\"lightbox-content\">",
+			"\t<div class=\"lightbox-caption\">${2:Caption}</div>",
+			"</div>"
+		],
+		"description": "Fullscreen media overlay"
+	},
+	"Skopos Color Swatch": {
+		"prefix": "swatch",
+		"body": [
+			"<div class=\"swatch-group\">",
+			"\t<label class=\"swatch-label\" style=\"background-color: #ef4444;\">",
+			"\t\t<input type=\"radio\" name=\"color\" value=\"red\" class=\"swatch-input\">",
+			"\t</label>",
+			"\t<label class=\"swatch-label\" style=\"background-color: #3b82f6;\">",
+			"\t\t<input type=\"radio\" name=\"color\" value=\"blue\" class=\"swatch-input\">",
+			"\t</label>",
+			"</div>"
+		],
+		"description": "Color selection radios"
+	},
+	"Skopos Announcement Bar": {
+		"prefix": "announcement",
+		"body": [
+			"<div class=\"announcement\">",
+			"\t<span>${1:Big news! We are launching version 2.0.}</span>",
+			"\t<a href=\"#\">${2:Learn More} -></a>",
+			"\t<button class=\"announcement-close\">×</button>",
+			"</div>"
+		],
+		"description": "Top banner alert"
+	},
+	"Skopos Countdown": {
+		"prefix": "countdown",
+		"body": [
+			"<div class=\"countdown\">",
+			"\t<div class=\"countdown-item\"><div class=\"countdown-value\">02</div><div class=\"countdown-label\">Days</div></div>",
+			"\t<div class=\"countdown-sep\">:</div>",
+			"\t<div class=\"countdown-item\"><div class=\"countdown-value\">14</div><div class=\"countdown-label\">Hrs</div></div>",
+			"\t<div class=\"countdown-sep\">:</div>",
+			"\t<div class=\"countdown-item\"><div class=\"countdown-value\">45</div><div class=\"countdown-label\">Mins</div></div>",
+			"</div>"
+		],
+		"description": "Timer display"
+	},
+	"Skopos Video Cover": {
+		"prefix": "video-cover",
+		"body": [
+			"<div class=\"video-cover ratio ratio-16x9\">",
+			"\t<img src=\"${1:thumb.jpg}\" class=\"video-cover-img\">",
+			"\t<div class=\"video-play-btn\"></div>",
+			"</div>"
+		],
+		"description": "Click-to-play video placeholder"
+	},
+	"Skopos Feature": {
+		"prefix": "feature",
+		"body": [
+			"<div class=\"feature\">",
+			"\t<div class=\"feature-icon\">🚀</div>",
+			"\t<h3 class=\"feature-title\">${1:Fast Performance}</h3>",
+			"\t<p class=\"feature-text\">${2:Optimized for speed and efficiency.}</p>",
+			"</div>"
+		],
+		"description": "Icon, title and text block"
+	},
+	"Skopos Banner": {
+		"prefix": "banner",
+		"body": [
+			"<div class=\"banner banner-info\">",
+			"\t<div class=\"banner-content\">",
+			"\t\t<span class=\"banner-icon\">ℹ️</span>",
+			"\t\t<span>${1:System maintenance scheduled for tonight.}</span>",
+			"\t</div>",
+			"\t<button class=\"btn btn-ghost btn-sm\">Dismiss</button>",
+			"</div>"
+		],
+		"description": "Full-width alert bar"
+	},
+	"Skopos Command Button": {
+		"prefix": "command-btn",
+		"body": [
+			"<button class=\"command-btn\">",
+			"\t<div class=\"command-icon\">✨</div>",
+			"\t<div class=\"command-info\">",
+			"\t\t<span class=\"command-title\">${1:Create New}</span>",
+			"\t\t<span class=\"command-desc\">${2:Start a fresh project from scratch.}</span>",
+			"\t</div>",
+			"</button>"
+		],
+		"description": "Rich action button"
+	},
+	"Skopos Rating Display": {
+		"prefix": "rating-display",
+		"body": [
+			"<div class=\"rating-display\" style=\"--v-score: ${1:80}%\">",
+			"\t<div class=\"rating-stars\">★★★★★</div>",
+			"\t<span class=\"rating-value\">${2:4.0}</span>",
+			"</div>"
+		],
+		"description": "Static star rating"
+	},
+	"Skopos Audio Player": {
+		"prefix": "audio",
+		"body": [
+			"<div class=\"audio-player\">",
+			"\t<button class=\"audio-btn\">▶</button>",
+			"\t<div class=\"audio-track\">",
+			"\t\t<div class=\"flex justify-between items-center\">",
+			"\t\t\t<span class=\"audio-title\">${1:Episode Title}</span>",
+			"\t\t\t<span class=\"audio-time\">${2:03:45}</span>",
+			"\t\t</div>",
+			"\t\t<div class=\"audio-progress-container\">",
+			"\t\t\t<div class=\"audio-progress-bar\" style=\"width: 25%\"></div>",
+			"\t\t</div>",
+			"\t</div>",
+			"</div>"
+		],
+		"description": "Audio player wrapper"
+	},
+	"Skopos Status Indicator": {
+		"prefix": "status-indicator",
+		"body": [
+			"<div class=\"status-indicator\" style=\"--v-progress: ${1:75}\">",
+			"\t<svg class=\"status-svg\" viewBox=\"0 0 36 36\">",
+			"\t\t<path class=\"status-track\" d=\"M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831\" />",
+			"\t\t<path class=\"status-fill\" d=\"M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831\" />",
+			"\t</svg>",
+			"\t<span class=\"status-content\">${2:3/4}</span>",
+			"</div>"
+		],
+		"description": "Circular progress indicator"
+	},
+	"Skopos Plan Toggle": {
+		"prefix": "plan-toggle",
+		"body": [
+			"<div class=\"plan-toggle\">",
+			"\t<span class=\"plan-label\">Monthly</span>",
+			"\t<label class=\"switch\">",
+			"\t\t<input type=\"checkbox\" class=\"switch-input\">",
+			"\t\t<span class=\"switch-track\"><span class=\"switch-thumb\"></span></span>",
+			"\t</label>",
+			"\t<span class=\"plan-label plan-label-active\">Yearly</span>",
+			"\t<div class=\"plan-badge\">Save 20%</div>",
+			"</div>"
+		],
+		"description": "Billing period toggle"
+	},
+	"Skopos Animated Counter": {
+		"prefix": "counter",
+		"body": [
+			"<div class=\"counter\" data-value=\"${1:100}\" style=\"--v-num: 0\"></div>"
+		],
+		"description": "Animating number display"
+	},
+	"Skopos Sidebar": {
+		"prefix": "sidebar",
+		"body": [
+			"<aside class=\"sidebar\">",
+			"\t<div class=\"sidebar-header\">",
+			"\t\t<a href=\"#\" class=\"sidebar-brand\">",
+			"\t\t\t<span class=\"sidebar-icon\">⚡</span>",
+			"\t\t\t<span>Brand</span>",
+			"\t\t</a>",
+			"\t</div>",
+			"\t<nav class=\"sidebar-content\">",
+			"\t\t<a href=\"#\" class=\"sidebar-link sidebar-link-active\">",
+			"\t\t\t<span class=\"sidebar-icon\">🏠</span>",
+			"\t\t\t<span>Dashboard</span>",
+			"\t\t</a>",
+			"\t\t<a href=\"#\" class=\"sidebar-link\">",
+			"\t\t\t<span class=\"sidebar-icon\">⚙️</span>",
+			"\t\t\t<span>Settings</span>",
+			"\t\t</a>",
+			"\t</nav>",
+			"\t<div class=\"sidebar-footer\">",
+			"\t\t<div class=\"avatar avatar-sm\">U</div>",
+			"\t\t<div class=\"text-sm\">User Profile</div>",
+			"\t</div>",
+			"</aside>"
+		],
+		"description": "Collapsible side navigation"
+	}
+}

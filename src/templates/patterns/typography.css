@@ -1,0 +1,36 @@
+/* Font Family */
+.{{bp}}{{s-}}font-sans { font-family: var(--{{s-}}font-sans); }
+.{{bp}}{{s-}}font-mono { font-family: var(--{{s-}}font-mono); }
+
+/* Font Size */
+.{{bp}}{{s-}}text-xs { font-size: 0.75rem; line-height: 1rem; }
+.{{bp}}{{s-}}text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+.{{bp}}{{s-}}text-base { font-size: 1rem; line-height: 1.5rem; }
+.{{bp}}{{s-}}text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+.{{bp}}{{s-}}text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+.{{bp}}{{s-}}text-2xl { font-size: 1.5rem; line-height: 2rem; }
+.{{bp}}{{s-}}text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+.{{bp}}{{s-}}text-4xl { font-size: 2.25rem; line-height: 2.5rem; }
+.{{bp}}{{s-}}text-5xl { font-size: 3rem; line-height: 1; }
+
+/* Font Weight */
+.{{bp}}{{s-}}font-thin { font-weight: 100; }
+.{{bp}}{{s-}}font-extralight { font-weight: 200; }
+.{{bp}}{{s-}}font-light { font-weight: 300; }
+.{{bp}}{{s-}}font-normal { font-weight: 400; }
+.{{bp}}{{s-}}font-medium { font-weight: 500; }
+.{{bp}}{{s-}}font-semibold { font-weight: 600; }
+.{{bp}}{{s-}}font-bold { font-weight: 700; }
+.{{bp}}{{s-}}font-extrabold { font-weight: 800; }
+.{{bp}}{{s-}}font-black { font-weight: 900; }
+
+/* Text Alignment */
+.{{bp}}{{s-}}text-left { text-align: left; }
+.{{bp}}{{s-}}text-center { text-align: center; }
+.{{bp}}{{s-}}text-right { text-align: right; }
+.{{bp}}{{s-}}text-justify { text-align: justify; }
+
+/* Text Decoration */
+.{{bp}}{{s-}}underline { text-decoration-line: underline; }
+.{{bp}}{{s-}}no-underline { text-decoration-line: none; }
+.{{bp}}{{s-}}antialiased { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }

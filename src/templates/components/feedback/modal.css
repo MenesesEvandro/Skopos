@@ -1,0 +1,54 @@
+/* Fundo escuro/embaciado */
+.{{s-}}modal-overlay {
+  position: fixed;
+  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  min-width: 100vw;
+  min-height: 100vh;
+  background-color: var(--{{s-}}content-faint);
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.2s ease-in-out;
+}
+
+.{{s-}}modal-open-body {
+  overflow: hidden;
+}
+
+/* O Modal em si */
+.{{s-}}modal {
+  background-color: var(--{{s-}}surface-elevated);
+  border-radius: var(--{{s-}}radius);
+  border: 1px solid var(--{{s-}}stroke-dim);
+  box-shadow: var(--{{s-}}elevation-5);
+  width: 100%;
+  max-width: 32rem;
+  padding: 1.5rem;
+  transform: scale(0.95);
+  opacity: 0;
+  transition: all 0.3s var(--{{s-}}ease-spring);
+}
+
+/* Classe para abrir (via JS toggle) */
+.{{s-}}modal-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.{{s-}}modal-open .{{s-}}modal {
+  transform: scale(1);
+  opacity: 1;
+}
+
+.{{s-}}modal-header { margin-bottom: 1rem; }
+.{{s-}}modal-footer { margin-top: 1.5rem; display: flex; justify-content: flex-end; gap: 0.75rem; }

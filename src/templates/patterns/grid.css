@@ -1,0 +1,5 @@
+.{{bp}}{{s-}}grid-cols-{{key}} { grid-template-columns: repeat({{value}}, minmax(0, 1fr)); }
+
+.{{bp}}{{s-}}grid-start-{{key}} { grid-column-start: {{value}}; }
+
+.{{bp}}{{s-}}grid-skip-{{key}} { grid-column: {{value}} / -1; }

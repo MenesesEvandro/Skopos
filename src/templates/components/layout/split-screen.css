@@ -1,0 +1,71 @@
+/* ═══════════════════════════════════════════════════════════
+   SPLIT SCREEN
+   50/50 Layout for Login/Landing
+   ═══════════════════════════════════════════════════════════ */
+
+.{{s-}}split-screen {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+}
+
+.{{s-}}split-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 2rem;
+    background-color: var(--{{s-}}canvas);
+    min-width: 0; /* overflow fix */
+}
+
+.{{s-}}split-visual {
+    flex: 1;
+    position: relative;
+    background-color: var(--{{s-}}surface);
+    overflow: hidden;
+}
+
+/* Inner content constraint */
+.{{s-}}split-content-inner {
+    width: 100%;
+    max-width: 440px;
+    margin: 0 auto;
+}
+
+/* Visual elements */
+.{{s-}}split-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    inset: 0;
+}
+
+.{{s-}}split-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(0,0,0,0.7));
+    display: flex;
+    align-items: flex-end;
+    padding: 3rem;
+    color: white;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .{{s-}}split-screen {
+        flex-direction: column-reverse; /* Content top (or reverse depending on semantic pref) */
+    }
+
+    /* Option: Hide visual on mobile */
+    .{{s-}}split-visual-hidden-mobile {
+        display: none;
+    }
+
+    /* Option: Banner style on mobile */
+    .{{s-}}split-visual {
+        flex: none;
+        height: 200px;
+    }
+}

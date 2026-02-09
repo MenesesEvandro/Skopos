@@ -1,0 +1,45 @@
+/* ═══════════════════════════════════════════════════════════
+   DROPZONE
+   ═══════════════════════════════════════════════════════════ */
+
+.{{s-}}dropzone {
+  border: 2px dashed var(--{{s-}}stroke-dim, #cbd5e1);
+  border-radius: 0.75rem;
+  padding: 3rem 1.5rem;
+  text-align: center;
+  transition: all 0.2s ease;
+  background: var(--{{s-}}surface, #fff); /* Default surface */
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.{{s-}}dropzone:hover,
+.{{s-}}dropzone.{{s-}}drag-over {
+  border-color: var(--{{s-}}brand);
+  background: color-mix(in oklch, var(--{{s-}}brand), transparent 95%);
+}
+
+.{{s-}}dropzone-icon {
+  font-size: 3rem;
+  color: var(--{{s-}}content-muted);
+  margin-bottom: 1rem;
+  transition: color 0.2s ease;
+}
+
+.{{s-}}dropzone:hover .{{s-}}dropzone-icon {
+  color: var(--{{s-}}brand);
+}
+
+.{{s-}}dropzone-text {
+  color: var(--{{s-}}content-main);
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+}
+
+.{{s-}}dropzone-hint {
+  color: var(--{{s-}}content-muted);
+  font-size: 0.875rem;
+}

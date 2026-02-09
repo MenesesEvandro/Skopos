@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="default" data-mode="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Button (btn) - Skopos Docs</title>
+  <link rel="stylesheet" href="../dist/skopos.min.css">
+  <style>
+    body { background: var(--canvas, #f8fafc); }
+    .doc-shell { max-width: 1100px; margin: 0 auto; padding: 2.5rem 1.5rem 4rem; }
+    .doc-hero { display: grid; gap: 1.5rem; }
+    .doc-grid { display: grid; gap: 1.5rem; }
+    .doc-section { padding: 1.5rem; border-radius: var(--radius); background: var(--surface, #fff); border: 1px solid var(--stroke-dim, #e5e7eb); box-shadow: var(--shadow-sm, 0 1px 2px rgba(0,0,0,0.04)); }
+    .doc-row { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+    .doc-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+    .doc-col { display: grid; gap: 0.75rem; }
+    .doc-label { font-size: 0.85rem; color: var(--content-muted, #6b7280); text-transform: uppercase; letter-spacing: 0.08em; }
+    pre { background: #0b1220; color: #e5e7eb; padding: 1rem; border-radius: 0.75rem; overflow-x: auto; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; font-size: 0.9rem; }
+    .doc-note { background: rgba(15, 23, 42, 0.03); border-left: 4px solid var(--brand); padding: 0.75rem 1rem; border-radius: 0.75rem; }
+  </style>
+</head>
+<body class="text-content-main font-sans antialiased">
+  <main class="doc-shell">
+    <header class="doc-hero">
+      <div class="doc-section">
+        <div class="doc-label">Component</div>
+        <h1 class="text-3xl font-extrabold">Button (btn)</h1>
+        <p class="text-content-muted">Action triggers for navigation, form submission, and UI controls. The base class is <strong>btn</strong>, then add intent, variant, size, or modifiers.</p>
+        <div class="doc-actions">
+          <button class="btn btn-outline btn-sm" type="button" id="doc-theme-toggle">Toggle theme</button>
+        </div>
+      </div>
+      <div class="doc-section">
+        <div class="doc-label">Quick Start</div>
+        <div class="doc-row">
+          <button class="btn btn-brand">Primary action</button>
+          <button class="btn btn-secondary">Secondary</button>
+          <button class="btn btn-outline">Outline</button>
+          <button class="btn btn-ghost">Ghost</button>
+          <a class="btn btn-link" href="#">Link action</a>
+        </div>
+        <pre class="mt-2"><code>&lt;button class="btn btn-brand"&gt;Primary action&lt;/button&gt;
+&lt;button class="btn btn-outline"&gt;Secondary&lt;/button&gt;
+&lt;button class="btn btn-ghost"&gt;Ghost&lt;/button&gt;
+&lt;a class="btn btn-link" href="#"&gt;Link action&lt;/a&gt;</code></pre>
+      </div>
+    </header>
+
+    <section class="doc-grid" style="margin-top: 2rem;">
+      <div class="doc-section">
+        <div class="doc-label">Intents</div>
+        <div class="doc-row">
+          <button class="btn btn-brand">Brand</button>
+          <button class="btn btn-neutral">Neutral</button>
+          <button class="btn btn-success">Success</button>
+          <button class="btn btn-warning">Warning</button>
+          <button class="btn btn-danger">Danger</button>
+          <button class="btn btn-info">Info</button>
+        </div>
+        <pre class="mt-2"><code>&lt;button class="btn btn-brand"&gt;Brand&lt;/button&gt;
+&lt;button class="btn btn-neutral"&gt;Neutral&lt;/button&gt;
+&lt;button class="btn btn-success"&gt;Success&lt;/button&gt;
+&lt;button class="btn btn-warning"&gt;Warning&lt;/button&gt;
+&lt;button class="btn btn-danger"&gt;Danger&lt;/button&gt;
+&lt;button class="btn btn-info"&gt;Info&lt;/button&gt;</code></pre>
+      </div>
+
+      <div class="doc-section">
+        <div class="doc-label">Variants</div>
+        <div class="doc-col">
+          <div class="doc-row">
+            <button class="btn btn-brand">Solid</button>
+            <button class="btn btn-outline">Outline</button>
+            <button class="btn btn-ghost">Ghost</button>
+            <button class="btn btn-link">Link</button>
+            <button class="btn btn-soft">Soft</button>
+          </div>
+          <div class="doc-row">
+            <button class="btn btn-outline btn-brand">Outline brand</button>
+            <button class="btn btn-soft btn-success">Soft success</button>
+            <button class="btn btn-ghost btn-danger">Ghost danger</button>
+          </div>
+        </div>
+        <pre class="mt-2"><code>&lt;button class="btn btn-outline"&gt;Outline&lt;/button&gt;
+&lt;button class="btn btn-soft btn-success"&gt;Soft success&lt;/button&gt;
+&lt;button class="btn btn-ghost btn-danger"&gt;Ghost danger&lt;/button&gt;</code></pre>
+      </div>
+
+      <div class="doc-section">
+        <div class="doc-label">Sizes</div>
+        <div class="doc-row">
+          <button class="btn btn-xs btn-brand">XS</button>
+          <button class="btn btn-sm btn-brand">SM</button>
+          <button class="btn btn-brand">MD</button>
+          <button class="btn btn-lg btn-brand">LG</button>
+          <button class="btn btn-xl btn-brand">XL</button>
+        </div>
+        <pre class="mt-2"><code>&lt;button class="btn btn-xs"&gt;XS&lt;/button&gt;
+&lt;button class="btn btn-sm"&gt;SM&lt;/button&gt;
+&lt;button class="btn"&gt;MD&lt;/button&gt;
+&lt;button class="btn btn-lg"&gt;LG&lt;/button&gt;
+&lt;button class="btn btn-xl"&gt;XL&lt;/button&gt;</code></pre>
+      </div>
+
+      <div class="doc-section">
+        <div class="doc-label">Icons</div>
+        <div class="doc-row">
+          <button class="btn btn-brand">
+            <span aria-hidden="true">+</span>
+            New item
+          </button>
+          <button class="btn btn-icon btn-ghost" aria-label="Settings">
+            <span aria-hidden="true">&#9881;</span>
+          </button>
+          <button class="btn btn-icon btn-circle btn-brand" aria-label="Add">
+            <span aria-hidden="true">+</span>
+          </button>
+        </div>
+        <pre class="mt-2"><code>&lt;button class="btn btn-brand"&gt;
+  &lt;span aria-hidden="true"&gt;+&lt;/span&gt; New item
+&lt;/button&gt;
+&lt;button class="btn btn-icon btn-ghost" aria-label="Settings"&gt;...&lt;/button&gt;
+&lt;button class="btn btn-icon btn-circle btn-brand" aria-label="Add"&gt;...&lt;/button&gt;</code></pre>
+      </div>
+
+      <div class="doc-section">
+        <div class="doc-label">States</div>
+        <div class="doc-row">
+          <button class="btn btn-brand" disabled>Disabled</button>
+          <button class="btn btn-brand btn-loading">Loading</button>
+          <button class="btn btn-brand active">Active</button>
+        </div>
+        <div class="doc-note">Use <strong>btn-loading</strong> to display a spinner and block interactions. For links, add <strong>aria-disabled="true"</strong> and remove the href if needed.</div>
+        <pre class="mt-2"><code>&lt;button class="btn btn-brand" disabled&gt;Disabled&lt;/button&gt;
+&lt;button class="btn btn-brand btn-loading"&gt;Loading&lt;/button&gt;</code></pre>
+      </div>
+
+      <div class="doc-section">
+        <div class="doc-label">Block and FAB</div>
+        <div class="doc-row" style="width: 100%;">
+          <button class="btn btn-brand btn-block">Full width button</button>
+        </div>
+        <div class="doc-row" style="margin-top: 1rem;">
+          <button class="btn btn-fab" aria-label="Create">+</button>
+        </div>
+        <pre class="mt-2"><code>&lt;button class="btn btn-brand btn-block"&gt;Full width button&lt;/button&gt;
+&lt;button class="btn btn-fab" aria-label="Create"&gt;+&lt;/button&gt;</code></pre>
+      </div>
+
+      <div class="doc-section">
+        <div class="doc-label">Accessibility</div>
+        <div class="doc-col">
+          <p class="text-content-muted">Use real <strong>&lt;button&gt;</strong> for actions. For links, use <strong>&lt;a&gt;</strong> and add <strong>btn</strong> classes. Provide <strong>aria-label</strong> for icon-only buttons.</p>
+          <pre class="mt-2"><code>&lt;button class="btn btn-icon btn-ghost" aria-label="Open settings"&gt;...&lt;/button&gt;
+&lt;a class="btn btn-outline" href="/docs"&gt;Go to docs&lt;/a&gt;</code></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+    <script src="./theme-toggle.js"></script>
+</body>
+</html>

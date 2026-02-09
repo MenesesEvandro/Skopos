@@ -1,0 +1,101 @@
+.{{s-}}chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  background-color: var(--{{s-}}surface-dim);
+  color: var(--{{s-}}text-main);
+  border: 1px solid var(--{{s-}}stroke-dim);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s var(--{{s-}}ease-spring);
+  user-select: none;
+  text-decoration: none;
+}
+
+.{{s-}}chip:hover {
+  background-color: var(--{{s-}}stroke-dim); /* Escurece um pouco no hover */
+}
+
+/* Variante: Outline */
+.{{s-}}chip-outline {
+  background-color: transparent;
+  border-color: var(--{{s-}}text-muted);
+  color: var(--{{s-}}text-muted);
+}
+.{{s-}}chip-outline:hover {
+  border-color: var(--{{s-}}text-main);
+  color: var(--{{s-}}text-main);
+}
+
+/* Variante: Brand (Ativo) */
+.{{s-}}chip-active {
+  background-color: var(--{{s-}}brand-dim); /* Cor suave da marca */
+  color: var(--{{s-}}brand);
+  border-color: var(--{{s-}}brand);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   COLOR VARIANTS
+   ═══════════════════════════════════════════════════════════ */
+
+.{{s-}}chip.{{s-}}bg-brand {
+  background-color: var(--{{s-}}brand);
+  color: var(--{{s-}}text-on-brand);
+  border-color: var(--{{s-}}brand);
+}
+
+.{{s-}}chip.{{s-}}bg-success {
+  background-color: var(--{{s-}}success);
+  color: var(--{{s-}}text-on-success);
+  border-color: var(--{{s-}}success);
+}
+
+.{{s-}}chip.{{s-}}bg-danger {
+  background-color: var(--{{s-}}danger);
+  color: var(--{{s-}}text-on-danger);
+  border-color: var(--{{s-}}danger);
+}
+
+.{{s-}}chip.{{s-}}bg-warning {
+  background-color: var(--{{s-}}warning);
+  color: var(--{{s-}}text-on-warning);
+  border-color: var(--{{s-}}warning);
+}
+
+.{{s-}}chip.{{s-}}bg-info {
+  background-color: var(--{{s-}}info);
+  color: var(--{{s-}}text-on-info);
+  border-color: var(--{{s-}}info);
+}
+
+.{{s-}}chip.{{s-}}bg-surface-dim {
+  background-color: var(--{{s-}}surface-dim);
+  color: var(--{{s-}}text-main);
+  border-color: var(--{{s-}}stroke-dim);
+}
+
+/* Botão de Fechar dentro do Chip */
+.{{s-}}chip-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  opacity: 0.6;
+  transition: opacity 0.2s;
+  background: none;
+  border: none;
+  padding: 0;
+  margin-right: -0.25rem; /* Ajuste visual */
+  cursor: pointer;
+  color: currentColor;
+}
+
+.{{s-}}chip-close:hover {
+  opacity: 1;
+  background-color: rgba(0,0,0,0.1);
+}

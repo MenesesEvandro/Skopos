@@ -1,0 +1,23 @@
+/* ═══════════════════════════════════════════════════════════
+   CURRENCY INPUT
+   Fixed symbol prefix
+   ═══════════════════════════════════════════════════════════ */
+
+.{{s-}}input-currency-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.{{s-}}input-currency-symbol {
+    position: absolute;
+    left: 1rem;
+    color: var(--{{s-}}content-muted);
+    font-weight: 500;
+    pointer-events: none;
+    z-index: 10;
+}
+
+.{{s-}}input-currency {
+    padding-left: 2.5rem !important; /* Adjust based on symbol width */
+}

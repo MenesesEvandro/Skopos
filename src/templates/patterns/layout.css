@@ -1,0 +1,42 @@
+.{{bp}}{{s-}}relative { position: relative; }
+.{{bp}}{{s-}}absolute { position: absolute; }
+.{{bp}}{{s-}}static { position: static; }
+.{{bp}}{{s-}}fixed { position: fixed; }
+
+/* Display */
+.{{bp}}{{s-}}block { display: block; }
+.{{bp}}{{s-}}inline-block { display: inline-block; }
+.{{bp}}{{s-}}inline { display: inline; }
+.{{bp}}{{s-}}flex { display: flex; }
+.{{bp}}{{s-}}inline-flex { display: inline-flex; }
+.{{bp}}{{s-}}grid { display: grid; }
+.{{bp}}{{s-}}hidden { display: none; }
+.{{bp}}{{s-}}block { display: block; }
+
+.{{bp}}{{s-}}flex-col { flex-direction: column; }
+.{{bp}}{{s-}}flex-row { flex-direction: row; }
+.{{bp}}{{s-}}flex-wrap { flex-wrap: wrap; }
+
+.{{bp}}{{s-}}items-center { align-items: center; }
+.{{bp}}{{s-}}items-start { align-items: flex-start; }
+.{{bp}}{{s-}}items-end { align-items: flex-end; }
+
+.{{bp}}{{s-}}justify-center { justify-content: center; }
+.{{bp}}{{s-}}justify-between { justify-content: space-between; }
+.{{bp}}{{s-}}justify-start { justify-content: flex-start; }
+.{{bp}}{{s-}}justify-end { justify-content: flex-end; }
+
+/* Aspect Ratio */
+.{{bp}}{{s-}}aspect-video { aspect-ratio: 16 / 9; }
+.{{bp}}{{s-}}aspect-square { aspect-ratio: 1 / 1; }
+.{{bp}}{{s-}}aspect-auto { aspect-ratio: auto; }
+
+/* Object Fit */
+.{{bp}}{{s-}}object-cover { object-fit: cover; }
+.{{bp}}{{s-}}object-contain { object-fit: contain; }
+.{{bp}}{{s-}}object-fill { object-fit: fill; }
+
+/* Overflow */
+.{{bp}}{{s-}}overflow-hidden { overflow: hidden; }
+.{{bp}}{{s-}}overflow-visible { overflow: visible; }
+.{{bp}}{{s-}}overflow-auto { overflow: auto; }

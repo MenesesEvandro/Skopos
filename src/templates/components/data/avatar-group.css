@@ -1,0 +1,34 @@
+/* ═══════════════════════════════════════════════════════════
+   AVATAR GROUP - Stacked Avatars Component
+   ═══════════════════════════════════════════════════════════ */
+
+.{{s-}}avatar-group {
+  display: flex;
+  align-items: center;
+  /* Margens negativas para sobreposição */
+}
+
+.{{s-}}avatar-group .{{s-}}avatar {
+  margin-left: -0.75rem;
+  border: 2px solid var(--{{s-}}surface-elevated);
+  transition: transform 0.2s var(--{{s-}}ease-spring), z-index 0s;
+  position: relative;
+}
+
+.{{s-}}avatar-group .{{s-}}avatar:first-child {
+  margin-left: 0;
+}
+
+.{{s-}}avatar-group .{{s-}}avatar:hover {
+  transform: translateY(-4px);
+  z-index: 10;
+}
+
+/* Contador (+3) */
+.{{s-}}avatar-counter {
+  background-color: var(--{{s-}}surface-dim);
+  color: var(--{{s-}}content-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  border: 2px solid var(--{{s-}}surface-elevated);
+}

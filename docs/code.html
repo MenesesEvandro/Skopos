@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Code Views - Skopos Docs</title>
+  <link rel="stylesheet" href="../dist/skopos.min.css">
+  <style>
+    body { background: var(--canvas, #f8fafc); }
+    .doc-shell { max-width: 1100px; margin: 0 auto; padding: 2.5rem 1.5rem 4rem; }
+    .doc-hero { display: grid; gap: 1.5rem; }
+    .doc-grid { display: grid; gap: 1.5rem; }
+    .doc-section { padding: 1.5rem; border-radius: var(--radius); background: var(--surface, #fff); border: 1px solid var(--stroke-dim, #e5e7eb); box-shadow: var(--shadow-sm, 0 1px 2px rgba(0,0,0,0.04)); }
+    .doc-row { display: flex; flex-wrap: wrap; gap: 1.25rem; align-items: flex-start; }
+    .doc-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+    .doc-col { display: grid; gap: 0.75rem; }
+    .doc-label { font-size: 0.85rem; color: var(--content-muted, #6b7280); text-transform: uppercase; letter-spacing: 0.08em; }
+    pre { background: #0b1220; color: #e5e7eb; padding: 1rem; border-radius: 0.75rem; overflow-x: auto; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; font-size: 0.9rem; }
+    .doc-note { background: rgba(15, 23, 42, 0.03); border-left: 4px solid var(--brand); padding: 0.75rem 1rem; border-radius: 0.75rem; }
+  </style>
+</head>
+<body class="text-content-main font-sans antialiased">
+  <main class="doc-shell">
+    <header class="doc-hero">
+      <div class="doc-section">
+        <div class="doc-label">Component</div>
+        <h1 class="text-3xl font-extrabold">Code Views</h1>
+        <p class="text-content-muted">Styles for logs, diffs, and keyboard shortcuts. Use <strong>log-container</strong>, <strong>diff-view</strong>, and <strong>kbd</strong> for consistent code-adjacent UI.</p>
+        <div class="doc-actions">
+          <button class="btn btn-outline btn-sm" type="button" id="doc-theme-toggle">Toggle theme</button>
+        </div>
+      </div>
+      <div class="doc-section">
+        <div class="doc-label">Quick Start</div>
+        <div class="doc-row" style="width: 100%;">
+          <div style="flex: 1 1 320px;">
+            <div class="font-semibold">Log view</div>
+            <div class="log-container">
+              <div class="log-entry"><span class="log-time">12:32</span><span class="log-level log-level-info">INFO</span><span class="log-msg">Sync complete</span></div>
+              <div class="log-entry"><span class="log-time">12:35</span><span class="log-level log-level-warn">WARN</span><span class="log-msg">Latency spike detected</span></div>
+              <div class="log-entry"><span class="log-time">12:40</span><span class="log-level log-level-err">ERR</span><span class="log-msg">Job timeout after 120s</span></div>
+            </div>
+          </div>
+          <div style="flex: 1 1 320px;">
+            <div class="font-semibold">Diff preview</div>
+            <div class="diff-view">
+              <div class="diff-header">Diff preview</div>
+              <div class="diff-line diff-remove"><span class="diff-num">12</span><span class="diff-content">- const theme = 'light'</span></div>
+              <div class="diff-line diff-add"><span class="diff-num">13</span><span class="diff-content">+ const theme = 'dark'</span></div>
+              <div class="diff-line"><span class="diff-num">14</span><span class="diff-content">  applyTheme(theme)</span></div>
+            </div>
+          </div>
+        </div>
+        <pre class="mt-2"><code>&lt;div class="log-container"&gt;...&lt;/div&gt;
+&lt;div class="diff-view"&gt;...&lt;/div&gt;</code></pre>
+      </div>
+    </header>
+
+    <section class="doc-grid" style="margin-top: 2rem;">
+      <div class="doc-section">
+        <div class="doc-label">Logs</div>
+        <div class="doc-col">
+          <p class="text-content-muted">Use <strong>log-entry</strong> with <strong>log-time</strong>, <strong>log-level</strong>, and <strong>log-msg</strong> for consistent spacing.</p>
+          <div class="log-container">
+            <div class="log-entry"><span class="log-time">08:12</span><span class="log-level log-level-info">INFO</span><span class="log-msg">Cache warmed</span></div>
+            <div class="log-entry"><span class="log-time">08:14</span><span class="log-level log-level-warn">WARN</span><span class="log-msg">Retrying request #2</span></div>
+          </div>
+          <pre class="mt-2"><code>&lt;div class="log-entry"&gt;
+  &lt;span class="log-time"&gt;08:12&lt;/span&gt;
+  &lt;span class="log-level log-level-info"&gt;INFO&lt;/span&gt;
+  &lt;span class="log-msg"&gt;Cache warmed&lt;/span&gt;
+&lt;/div&gt;</code></pre>
+        </div>
+      </div>
+
+      <div class="doc-section">
+        <div class="doc-label">Diff Lines</div>
+        <div class="doc-col">
+          <p class="text-content-muted">Wrap each line in <strong>diff-line</strong>. Add <strong>diff-add</strong> or <strong>diff-remove</strong> for colors.</p>
+          <div class="diff-view">
+            <div class="diff-header">settings.js</div>
+            <div class="diff-line diff-remove"><span class="diff-num">21</span><span class="diff-content">- const retries = 2</span></div>
+            <div class="diff-line diff-add"><span class="diff-num">21</span><span class="diff-content">+ const retries = 4</span></div>
+            <div class="diff-line"><span class="diff-num">22</span><span class="diff-content">  export default config</span></div>
+          </div>
+          <pre class="mt-2"><code>&lt;div class="diff-line diff-add"&gt;
+  &lt;span class="diff-num"&gt;21&lt;/span&gt;
+  &lt;span class="diff-content"&gt;+ const retries = 4&lt;/span&gt;
+&lt;/div&gt;</code></pre>
+        </div>
+      </div>
+
+      <div class="doc-section">
+        <div class="doc-label">Keyboard Shortcuts</div>
+        <div class="doc-col">
+          <p class="text-content-muted">Use <strong>kbd</strong> for individual keys and <strong>kbd-group</strong> for combined shortcuts.</p>
+          <div class="kbd-group">
+            <span class="kbd">Cmd</span>
+            <span>+</span>
+            <span class="kbd">K</span>
+            <span>to search</span>
+          </div>
+          <pre class="mt-2"><code>&lt;div class="kbd-group"&gt;
+  &lt;span class="kbd"&gt;Cmd&lt;/span&gt;
+  &lt;span&gt;+&lt;/span&gt;
+  &lt;span class="kbd"&gt;K&lt;/span&gt;
+&lt;/div&gt;</code></pre>
+        </div>
+      </div>
+
+      <div class="doc-section">
+        <div class="doc-label">Accessibility</div>
+        <div class="doc-col">
+          <p class="text-content-muted">Provide descriptive text near logs and diffs since colors alone are not enough. Avoid relying solely on hover tooltips for critical data.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+    <script src="./theme-toggle.js"></script>
+</body>
+</html>

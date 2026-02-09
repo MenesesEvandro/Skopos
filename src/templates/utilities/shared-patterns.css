@@ -1,0 +1,179 @@
+/* ═══════════════════════════════════════════════════════════
+   SHARED PATTERNS - Utility Classes for Common CSS Patterns
+   Reduces duplication across components
+   ═══════════════════════════════════════════════════════════ */
+
+/* Flex Layout Patterns */
+.{{s-}}flex-center {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.{{s-}}flex-center-block {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.{{s-}}flex-center-justify {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+/* Grid Center Pattern */
+.{{s-}}grid-center {
+  display: grid;
+  place-content: center;
+}
+
+/* Base Transition */
+.{{s-}}transition-base {
+  transition: all 0.2s var(--{{s-}}ease-spring);
+}
+
+.{{s-}}transition-fast {
+  transition: all 0.15s var(--{{s-}}ease-spring);
+}
+
+.{{s-}}transition-slow {
+  transition: all 0.3s var(--{{s-}}ease-spring);
+}
+
+/* Focus Ring - Standardized focus state */
+.{{s-}}focus-ring:focus-visible {
+  outline: 2px solid var(--{{s-}}brand);
+  outline-offset: 2px;
+}
+
+.{{s-}}focus-ring-offset-3:focus-visible {
+  outline: 2px solid var(--{{s-}}brand);
+  outline-offset: 3px;
+}
+
+/* Form Control Base - Shared styles for inputs, select, textarea */
+.{{s-}}form-control-base {
+  display: block;
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--{{s-}}radius);
+  background-color: var(--{{s-}}surface-sunken);
+  color: var(--{{s-}}content-main);
+  border: 1px solid var(--{{s-}}stroke-dim);
+  transition: all 0.2s var(--{{s-}}ease-spring);
+}
+
+.{{s-}}form-control-base:focus {
+  outline: none;
+  background-color: var(--{{s-}}surface);
+  border-color: var(--{{s-}}brand);
+  box-shadow: 0 0 0 1px var(--{{s-}}brand);
+}
+
+.{{s-}}form-control-base::placeholder {
+  color: var(--{{s-}}content-faint);
+}
+
+.{{s-}}form-control-base:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  background-color: var(--{{s-}}canvas);
+}
+
+/* Check Control Base - Shared for checkbox, radio */
+.{{s-}}check-control-base {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  background-color: var(--{{s-}}surface-sunken);
+  border: 1px solid var(--{{s-}}stroke-dim);
+  display: grid;
+  place-content: center;
+  margin: 0;
+  transition: all 0.2s var(--{{s-}}ease-spring);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.{{s-}}check-control-base:hover:not(:disabled) {
+  border-color: var(--{{s-}}brand);
+}
+
+.{{s-}}check-control-base:checked {
+  background-color: var(--{{s-}}brand);
+  border-color: var(--{{s-}}brand);
+}
+
+.{{s-}}check-control-base:focus-visible {
+  outline: 2px solid var(--{{s-}}brand);
+  outline-offset: 2px;
+}
+
+.{{s-}}check-control-base:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Check Label Pattern - Shared for checkbox, radio, switch labels */
+.{{s-}}check-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  font-size: 0.875rem;
+  color: var(--{{s-}}content-main);
+  user-select: none;
+}
+
+.{{s-}}check-label:has(> :disabled) {
+  color: var(--{{s-}}content-muted);
+  cursor: not-allowed;
+}
+
+/* Interactive Element Hover Effects */
+.{{s-}}hover-brightness:hover {
+  filter: brightness(0.95);
+}
+
+[data-{{s-}}theme="dark"] .{{s-}}hover-brightness:hover {
+  filter: brightness(1.1);
+}
+
+/* Disabled State Pattern */
+.{{s-}}disabled-state:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  filter: grayscale(1);
+}
+
+/* Border Radius Utilities using CSS variables */
+/* Scale factors for consistent sizing */
+:root {
+  --{{s-}}radius-scale-sm: 0.5;
+  --{{s-}}radius-scale-md: 1;
+  --{{s-}}radius-scale-lg: 1.5;
+  --{{s-}}radius-scale-xl: 2;
+}
+
+.{{s-}}rounded-sm {
+  border-radius: calc(var(--{{s-}}radius) * var(--{{s-}}radius-scale-sm));
+}
+
+.{{s-}}rounded {
+  border-radius: var(--{{s-}}radius);
+}
+
+.{{s-}}rounded-lg {
+  border-radius: calc(var(--{{s-}}radius) * var(--{{s-}}radius-scale-lg));
+}
+
+.{{s-}}rounded-xl {
+  border-radius: calc(var(--{{s-}}radius) * var(--{{s-}}radius-scale-xl));
+}
+
+.{{s-}}rounded-full {
+  border-radius: 9999px;
+}

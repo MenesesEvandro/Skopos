@@ -1,0 +1,29 @@
+/* ═══════════════════════════════════════════════════════════
+   PHONE INPUT
+   Country code prefix selector
+   ═══════════════════════════════════════════════════════════ */
+
+.{{s-}}phone-input {
+    display: flex;
+    width: 100%;
+}
+
+.{{s-}}phone-select {
+    width: auto;
+    max-width: 6rem;
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+    border-right: none;
+    padding-right: 0.5rem; /* Tighter padding for code */
+    background-color: var(--{{s-}}surface-dim);
+}
+
+.{{s-}}phone-select:focus {
+    z-index: 10;
+}
+
+.{{s-}}phone-number {
+    flex: 1;
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+}

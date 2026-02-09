@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Layout - Skopos Docs</title>
+  <link rel="stylesheet" href="../dist/skopos.min.css">
+  <style>
+    body { background: var(--canvas, #f8fafc); }
+    .doc-shell { max-width: 1100px; margin: 0 auto; padding: 2.5rem 1.5rem 4rem; }
+    .doc-hero { display: grid; gap: 1.5rem; }
+    .doc-grid { display: grid; gap: 1.5rem; }
+    .doc-section { padding: 1.5rem; border-radius: var(--radius); background: var(--surface, #fff); border: 1px solid var(--stroke-dim, #e5e7eb); box-shadow: var(--shadow-sm, 0 1px 2px rgba(0,0,0,0.04)); }
+    .doc-row { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
+    .doc-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+    .doc-col { display: grid; gap: 0.75rem; }
+    .doc-label { font-size: 0.85rem; color: var(--content-muted, #6b7280); text-transform: uppercase; letter-spacing: 0.08em; }
+    pre { background: #0b1220; color: #e5e7eb; padding: 1rem; border-radius: 0.75rem; overflow-x: auto; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; font-size: 0.9rem; }
+    .flex-demo { display: flex; gap: 0.75rem; }
+    .flex-demo > div { padding: 0.75rem; background: var(--surface-elevated); border-radius: 0.5rem; border: 1px solid var(--stroke-dim); }
+  </style>
+</head>
+<body class="text-content-main font-sans antialiased">
+  <main class="doc-shell">
+    <header class="doc-hero">
+      <div class="doc-section">
+        <div class="doc-label">Pattern</div>
+        <h1 class="text-3xl font-extrabold">Layout</h1>
+        <p class="text-content-muted">Display, flex, and alignment helpers.</p>
+        <div class="doc-actions">
+          <button class="btn btn-outline btn-sm" type="button" id="doc-theme-toggle">Toggle theme</button>
+        </div>
+      </div>
+      <div class="doc-section">
+        <div class="doc-label">Flex Row</div>
+        <div class="flex-demo flex items-center justify-between">
+          <div>Left</div>
+          <div>Center</div>
+          <div>Right</div>
+        </div>
+        <pre class="mt-2"><code>&lt;div class=&quot;flex items-center justify-between&quot;&gt;...&lt;/div&gt;</code></pre>
+      </div>
+    </header>
+
+    <section class="doc-grid" style="margin-top: 2rem;">
+      <div class="doc-section">
+        <div class="doc-label">Grid + Gap</div>
+        <div class="grid gap-2" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
+          <div class="flex items-center justify-center" style="height: 60px; background: var(--surface-elevated); border: 1px solid var(--stroke-dim);">A</div>
+          <div class="flex items-center justify-center" style="height: 60px; background: var(--surface-elevated); border: 1px solid var(--stroke-dim);">B</div>
+          <div class="flex items-center justify-center" style="height: 60px; background: var(--surface-elevated); border: 1px solid var(--stroke-dim);">C</div>
+        </div>
+        <pre class="mt-2"><code>&lt;div class=&quot;grid gap-2&quot;&gt;...&lt;/div&gt;</code></pre>
+      </div>
+      <div class="doc-section">
+        <div class="doc-label">Usage Tips</div>
+        <div class="doc-col">
+          <p class="text-content-muted">Combine display helpers with spacing utilities.</p>
+          <div class="doc-note">Use inline-flex for small badge rows.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+    <script src="./theme-toggle.js"></script>
+</body>
+</html>

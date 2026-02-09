@@ -1,0 +1,161 @@
+/* =================================
+   Skopos Animation Utilities
+   ================================= */
+
+/* --- Variáveis de Duração --- */
+:root {
+  --v-duration-fast: 0.15s;
+  --v-duration-normal: 0.3s;
+  --v-duration-slow: 0.5s;
+}
+
+/* --- Fade --- */
+.{{s-}}animate-fade-in {
+  animation: v-fade-in var(--v-duration-normal) var(--v-ease-spring) forwards;
+}
+
+.{{s-}}animate-fade-out {
+  animation: v-fade-out var(--v-duration-normal) var(--v-ease-spring) forwards;
+}
+
+@keyframes v-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes v-fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+/* --- Slide Horizontal --- */
+.{{s-}}animate-slide-in-right {
+  animation: v-slide-in-right var(--v-duration-normal) var(--v-ease-spring) forwards;
+}
+
+.{{s-}}animate-slide-out-right {
+  animation: v-slide-out-right var(--v-duration-normal) var(--v-ease-spring) forwards;
+}
+
+.{{s-}}animate-slide-in-left {
+  animation: v-slide-in-left var(--v-duration-normal) var(--v-ease-spring) forwards;
+}
+
+.{{s-}}animate-slide-out-left {
+  animation: v-slide-out-left var(--v-duration-normal) var(--v-ease-spring) forwards;
+}
+
+@keyframes v-slide-in-right {
+  from { opacity: 0; transform: translateX(100%); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes v-slide-out-right {
+  from { opacity: 1; transform: translateX(0); }
+  to { opacity: 0; transform: translateX(100%); }
+}
+
+@keyframes v-slide-in-left {
+  from { opacity: 0; transform: translateX(-100%); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes v-slide-out-left {
+  from { opacity: 1; transform: translateX(0); }
+  to { opacity: 0; transform: translateX(-100%); }
+}
+
+/* --- Slide Vertical --- */
+.{{s-}}animate-slide-in-up {
+  animation: v-slide-in-up var(--v-duration-normal) var(--v-ease-spring) forwards;
+}
+
+.{{s-}}animate-slide-out-up {
+  animation: v-slide-out-up var(--v-duration-normal) var(--v-ease-spring) forwards;
+}
+
+.{{s-}}animate-slide-in-down {
+  animation: v-slide-in-down var(--v-duration-normal) var(--v-ease-spring) forwards;
+}
+
+.{{s-}}animate-slide-out-down {
+  animation: v-slide-out-down var(--v-duration-normal) var(--v-ease-spring) forwards;
+}
+
+@keyframes v-slide-in-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes v-slide-out-up {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(-20px); }
+}
+
+@keyframes v-slide-in-down {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes v-slide-out-down {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(20px); }
+}
+
+/* --- Scale (Pop) --- */
+.{{s-}}animate-pop-in {
+  animation: v-pop-in var(--v-duration-normal) var(--v-ease-spring) forwards;
+}
+
+.{{s-}}animate-pop-out {
+  animation: v-pop-out var(--v-duration-normal) var(--v-ease-spring) forwards;
+}
+
+@keyframes v-pop-in {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes v-pop-out {
+  from { opacity: 1; transform: scale(1); }
+  to { opacity: 0; transform: scale(0.9); }
+}
+
+/* --- Zoom --- */
+.{{s-}}animate-zoom-in {
+  animation: v-zoom-in var(--v-duration-normal) var(--v-ease-spring) forwards;
+}
+
+.{{s-}}animate-zoom-out {
+  animation: v-zoom-out var(--v-duration-normal) var(--v-ease-spring) forwards;
+}
+
+@keyframes v-zoom-in {
+  from { opacity: 0; transform: scale(0.5); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes v-zoom-out {
+  from { opacity: 1; transform: scale(1); }
+  to { opacity: 0; transform: scale(0.5); }
+}
+
+/* --- Modificadores de Duração --- */
+.{{s-}}animate-fast { animation-duration: var(--v-duration-fast) !important; }
+.{{s-}}animate-slow { animation-duration: var(--v-duration-slow) !important; }
+
+/* --- Modificadores de Delay --- */
+.{{s-}}animate-delay-100 { animation-delay: 100ms; }
+.{{s-}}animate-delay-200 { animation-delay: 200ms; }
+.{{s-}}animate-delay-300 { animation-delay: 300ms; }
+.{{s-}}animate-delay-500 { animation-delay: 500ms; }
+
+/* --- Spin --- */
+.{{s-}}animate-spin {
+  animation: v-spin 1s linear infinite;
+}
+
+@keyframes v-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}

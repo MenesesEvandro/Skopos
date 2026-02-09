@@ -1,0 +1,294 @@
+/* ═══════════════════════════════════════════════════════════
+   ATMOSPHERE - Material System
+   ═══════════════════════════════════════════════════════════ */
+
+/* Aurora Background */
+.{{s-}}atmosphere-aurora {
+  position: relative;
+  background: var(--{{s-}}surface);
+}
+
+.{{s-}}atmosphere-aurora::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: 
+    radial-gradient(ellipse 80% 50% at 20% 80%, oklch(0.35 0.12 280 / 0.5), transparent 50%),
+    radial-gradient(ellipse 60% 40% at 80% 30%, oklch(0.30 0.10 200 / 0.4), transparent 50%),
+    radial-gradient(ellipse 50% 60% at 50% 50%, oklch(0.25 0.08 320 / 0.3), transparent 60%);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 1;
+}
+
+/* Light mode adjustments */
+@media (prefers-color-scheme: light) {
+  .{{s-}}atmosphere-aurora::before {
+    opacity: 0.3;
+  }
+}
+
+[data-{{s-}}theme="light"] .{{s-}}atmosphere-aurora::before {
+  opacity: 0.3;
+}
+
+.{{s-}}atmosphere-aurora > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* ─────────────────────────────────────────────────────────── */
+
+/* Noise Texture */
+.{{s-}}texture-noise {
+  position: relative;
+  isolation: isolate;
+}
+
+.{{s-}}texture-noise::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZGVmcz48ZmlsdGVyIGlkPSJub2lzZSI+PGZlVHVyYnVsZW5jZSB0eXBlPSJmcmFjdGFsTm9pc2UiIGJhc2VGcmVxdWVuY3k9IjAuNzUiIG51bU9jdGF2ZXM9IjQiIHNlZWQ9IjIiIHN0aXRjaFRpbGVzPSJzdGl0Y2giLz48ZmVDb2xvck1hdHJpeCB0eXBlPSJzYXR1cmF0ZSIgdmFsdWVzPSIwIi8+PC9maWx0ZXI+PC9kZWZzPjxyZWN0IHdpZHRoPSIyMDAwIiBoZWlnaHQ9IjIwMDAiIGZpbGw9IiMwMDAwMDAiIGZpbHRlcj0idXJsKCNub2lzZSkiIG9wYWNpdHk9IjAuOCIvPjwvc3ZnPg==");
+  opacity: 0.15;
+  pointer-events: none;
+  mix-blend-mode: overlay;
+  z-index: 10;
+  border-radius: inherit;
+}
+
+.{{s-}}texture-noise > * {
+  position: relative;
+  z-index: 20;
+}
+
+@media (prefers-color-scheme: light) {
+  .{{s-}}texture-noise::after {
+    opacity: 0.2;
+    mix-blend-mode: multiply;
+  }
+}
+
+[data-{{s-}}theme="light"] .{{s-}}texture-noise::after {
+  opacity: 0.2;
+  mix-blend-mode: multiply;
+}
+
+/* ─────────────────────────────────────────────────────────── */
+
+/* Border Glow */
+.{{s-}}border-glow,
+.{{s-}}border-glow-brand,
+.{{s-}}border-glow-success,
+.{{s-}}border-glow-danger {
+  position: relative;
+  transition: box-shadow 0.3s ease;
+}
+
+.{{s-}}border-glow {
+  box-shadow: 
+    0 0 8px oklch(0.6 0.18 280 / 0.6),
+    0 0 16px oklch(0.55 0.15 200 / 0.4),
+    0 0 24px oklch(0.5 0.12 160 / 0.3);
+}
+
+.{{s-}}border-glow:hover {
+  box-shadow: 
+    0 0 12px oklch(0.6 0.18 280 / 0.8),
+    0 0 24px oklch(0.55 0.15 200 / 0.6),
+    0 0 36px oklch(0.5 0.12 160 / 0.4);
+}
+
+/* Semantic Color Variants - Shared Pattern */
+.{{s-}}border-glow-brand {
+  box-shadow: 
+    0 0 8px var(--{{s-}}brand),
+    0 0 16px var(--{{s-}}brand),
+    0 0 24px var(--{{s-}}brand);
+}
+
+.{{s-}}border-glow-brand:hover {
+  box-shadow: 
+    0 0 12px var(--{{s-}}brand),
+    0 0 24px var(--{{s-}}brand),
+    0 0 36px var(--{{s-}}brand);
+}
+
+.{{s-}}border-glow-success {
+  box-shadow: 
+    0 0 8px var(--{{s-}}success),
+    0 0 16px var(--{{s-}}success),
+    0 0 24px var(--{{s-}}success);
+}
+
+.{{s-}}border-glow-success:hover {
+  box-shadow: 
+    0 0 12px var(--{{s-}}success),
+    0 0 24px var(--{{s-}}success),
+    0 0 36px var(--{{s-}}success);
+}
+
+.{{s-}}border-glow-danger {
+  box-shadow: 
+    0 0 8px var(--{{s-}}danger),
+    0 0 16px var(--{{s-}}danger),
+    0 0 24px var(--{{s-}}danger);
+}
+
+.{{s-}}border-glow-danger:hover {
+  box-shadow: 
+    0 0 12px var(--{{s-}}danger),
+    0 0 24px var(--{{s-}}danger),
+    0 0 36px var(--{{s-}}danger);
+}
+
+/* Light Mode Overrides - Consolidated */
+@media (prefers-color-scheme: light) {
+  .{{s-}}border-glow {
+    box-shadow: 
+      0 0 4px oklch(0.6 0.18 280 / 0.3),
+      0 0 8px oklch(0.55 0.15 200 / 0.2);
+  }
+  
+  .{{s-}}border-glow:hover {
+    box-shadow: 
+      0 0 6px oklch(0.6 0.18 280 / 0.5),
+      0 0 12px oklch(0.55 0.15 200 / 0.3);
+  }
+
+  .{{s-}}border-glow-brand,
+  .{{s-}}border-glow-success,
+  .{{s-}}border-glow-danger {
+    filter: opacity(0.5);
+  }
+
+  .{{s-}}border-glow-brand:hover,
+  .{{s-}}border-glow-success:hover,
+  .{{s-}}border-glow-danger:hover {
+    filter: opacity(0.7);
+  }
+}
+
+[data-{{s-}}theme="light"] .{{s-}}border-glow {
+  box-shadow: 
+    0 0 4px oklch(0.6 0.18 280 / 0.3),
+    0 0 8px oklch(0.55 0.15 200 / 0.2);
+}
+
+[data-{{s-}}theme="light"] .{{s-}}border-glow-brand,
+[data-{{s-}}theme="light"] .{{s-}}border-glow-success,
+[data-{{s-}}theme="light"] .{{s-}}border-glow-danger {
+  filter: opacity(0.5);
+}
+
+/* ─────────────────────────────────────────────────────────── */
+
+/* Glassmorphism - Using dynamic vars with consolidated selectors */
+/* Note: Each .glass-* class sets its own --glass-blur and --glass-saturate values,
+   which are then consumed by the shared backdrop-filter below. This pattern relies
+   on CSS variable inheritance and is intentional. */
+.{{s-}}glass-1,
+.{{s-}}glass-2,
+.{{s-}}glass-3,
+.{{s-}}glass-4 {
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+}
+
+.{{s-}}glass-1 {
+  --glass-blur: 8px;
+  --glass-saturate: 1.2;
+  background: color-mix(in oklch, var(--{{s-}}surface-dim), transparent 25%);
+  border: 1px solid color-mix(in oklch, var(--{{s-}}stroke-dim), transparent 50%);
+}
+
+.{{s-}}glass-2 {
+  --glass-blur: 16px;
+  --glass-saturate: 1.4;
+  background: color-mix(in oklch, var(--{{s-}}surface-dim), transparent 35%);
+  border: 1px solid color-mix(in oklch, var(--{{s-}}stroke-dim), transparent 40%);
+}
+
+.{{s-}}glass-3 {
+  --glass-blur: 24px;
+  --glass-saturate: 1.6;
+  background: color-mix(in oklch, var(--{{s-}}surface-dim), transparent 45%);
+  border: 1px solid color-mix(in oklch, var(--{{s-}}stroke-dim), transparent 30%);
+}
+
+.{{s-}}glass-4 {
+  --glass-blur: 32px;
+  --glass-saturate: 1.8;
+  background: color-mix(in oklch, var(--{{s-}}surface-dim), transparent 55%);
+  border: 1px solid color-mix(in oklch, var(--{{s-}}stroke-dim), transparent 20%);
+}
+
+@media (prefers-color-scheme: dark) {
+  .{{s-}}glass-1 { background: color-mix(in oklch, var(--{{s-}}surface-dim), transparent 15%); border-color: color-mix(in oklch, white, transparent 90%); }
+  .{{s-}}glass-2 { background: color-mix(in oklch, var(--{{s-}}surface-dim), transparent 25%); border-color: color-mix(in oklch, white, transparent 90%); }
+  .{{s-}}glass-3 { background: color-mix(in oklch, var(--{{s-}}surface-dim), transparent 35%); border-color: color-mix(in oklch, white, transparent 90%); }
+  .{{s-}}glass-4 { background: color-mix(in oklch, var(--{{s-}}surface-dim), transparent 45%); border-color: color-mix(in oklch, white, transparent 90%); }
+}
+
+[data-{{s-}}theme="dark"] .{{s-}}glass-1 { background: color-mix(in oklch, var(--{{s-}}surface-dim), transparent 15%); border-color: color-mix(in oklch, white, transparent 90%); }
+[data-{{s-}}theme="dark"] .{{s-}}glass-2 { background: color-mix(in oklch, var(--{{s-}}surface-dim), transparent 25%); border-color: color-mix(in oklch, white, transparent 90%); }
+[data-{{s-}}theme="dark"] .{{s-}}glass-3 { background: color-mix(in oklch, var(--{{s-}}surface-dim), transparent 35%); border-color: color-mix(in oklch, white, transparent 90%); }
+[data-{{s-}}theme="dark"] .{{s-}}glass-4 { background: color-mix(in oklch, var(--{{s-}}surface-dim), transparent 45%); border-color: color-mix(in oklch, white, transparent 90%); }
+
+/* ─────────────────────────────────────────────────────────── */
+
+/* Gradient Utilities */
+.{{s-}}gradient-brand {
+  background: linear-gradient(135deg, var(--{{s-}}brand), color-mix(in oklch, var(--{{s-}}brand), black 20%));
+}
+
+.{{s-}}gradient-vibrant {
+  background: linear-gradient(135deg, var(--{{s-}}brand), var(--{{s-}}info));
+}
+
+.{{s-}}gradient-subtle {
+  background: linear-gradient(180deg, var(--{{s-}}surface), var(--{{s-}}surface-dim));
+}
+
+.{{s-}}gradient-mesh {
+  background: 
+    radial-gradient(at 40% 20%, var(--{{s-}}brand) 0px, transparent 50%),
+    radial-gradient(at 80% 0%, var(--{{s-}}info) 0px, transparent 50%),
+    radial-gradient(at 0% 50%, var(--{{s-}}success) 0px, transparent 50%),
+    radial-gradient(at 80% 50%, var(--{{s-}}brand) 0px, transparent 50%),
+    radial-gradient(at 0% 100%, var(--{{s-}}info) 0px, transparent 50%);
+  background-color: var(--{{s-}}surface);
+}
+
+.{{s-}}text-gradient {
+  background: linear-gradient(135deg, var(--{{s-}}brand), var(--{{s-}}info));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@media (prefers-color-scheme: dark) {
+  .{{s-}}text-gradient {
+    background: linear-gradient(135deg, color-mix(in oklch, var(--{{s-}}brand), white 30%), color-mix(in oklch, var(--{{s-}}info), white 20%));
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+}
+
+[data-{{s-}}theme="dark"] .{{s-}}text-gradient {
+  background: linear-gradient(135deg, color-mix(in oklch, var(--{{s-}}brand), white 30%), color-mix(in oklch, var(--{{s-}}info), white 20%));
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.{{s-}}overlay-fade-bottom {
+  background: linear-gradient(to bottom, transparent, var(--{{s-}}surface));
+}
+
+.{{s-}}overlay-fade-top {
+  background: linear-gradient(to top, transparent, var(--{{s-}}surface));
+}
+
+.{{s-}}overlay-vignette {
+  background: radial-gradient(ellipse at center, transparent 0%, var(--{{s-}}surface) 100%);
+}

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Atmosphere - Skopos Docs</title>
+  <link rel="stylesheet" href="../dist/skopos.min.css">
+  <style>
+    body { background: var(--canvas, #f8fafc); }
+    .doc-shell { max-width: 1100px; margin: 0 auto; padding: 2.5rem 1.5rem 4rem; }
+    .doc-hero { display: grid; gap: 1.5rem; }
+    .doc-grid { display: grid; gap: 1.5rem; }
+    .doc-section { padding: 1.5rem; border-radius: var(--radius); background: var(--surface, #fff); border: 1px solid var(--stroke-dim, #e5e7eb); box-shadow: var(--shadow-sm, 0 1px 2px rgba(0,0,0,0.04)); }
+    .doc-row { display: grid; gap: 1rem; }
+    .doc-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+    .doc-col { display: grid; gap: 0.75rem; }
+    .doc-label { font-size: 0.85rem; color: var(--content-muted, #6b7280); text-transform: uppercase; letter-spacing: 0.08em; }
+    pre { background: #0b1220; color: #e5e7eb; padding: 1rem; border-radius: 0.75rem; overflow-x: auto; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; font-size: 0.9rem; }
+    .atmo-card { border-radius: 1rem; padding: 2rem; min-height: 160px; border: 1px solid var(--stroke-dim); }
+    .atmo-card .text-content-muted { max-width: 320px; }
+  </style>
+</head>
+<body class="text-content-main font-sans antialiased">
+  <main class="doc-shell">
+    <header class="doc-hero">
+      <div class="doc-section">
+        <div class="doc-label">Utility</div>
+        <h1 class="text-3xl font-extrabold">Atmosphere</h1>
+        <p class="text-content-muted">Background treatments and glow effects.</p>
+        <div class="doc-actions">
+          <button class="btn btn-outline btn-sm" type="button" id="doc-theme-toggle">Toggle theme</button>
+        </div>
+      </div>
+      <div class="doc-section">
+        <div class="doc-label">Aurora</div>
+        <div class="atmo-card atmosphere-aurora">
+          <div class="text-lg font-semibold">Aurora surface</div>
+          <p class="text-content-muted">Adds layered gradients for subtle depth.</p>
+        </div>
+        <pre class="mt-2"><code>&lt;div class=&quot;atmosphere-aurora&quot;&gt;...&lt;/div&gt;</code></pre>
+      </div>
+    </header>
+
+    <section class="doc-grid" style="margin-top: 2rem;">
+      <div class="doc-section">
+        <div class="doc-label">Texture Noise</div>
+        <div class="atmo-card texture-noise">
+          <div class="text-lg font-semibold">Noise texture</div>
+          <p class="text-content-muted">Adds subtle grain over surfaces.</p>
+        </div>
+        <pre class="mt-2"><code>&lt;div class=&quot;texture-noise&quot;&gt;...&lt;/div&gt;</code></pre>
+      </div>
+      <div class="doc-section">
+        <div class="doc-label">Border Glow</div>
+        <div class="doc-row">
+          <div class="atmo-card border-glow" style="min-height: 120px;">Glow</div>
+          <div class="atmo-card border-glow-brand" style="min-height: 120px;">Brand glow</div>
+        </div>
+        <pre class="mt-2"><code>&lt;div class=&quot;border-glow&quot;&gt;...&lt;/div&gt;</code></pre>
+      </div>
+      <div class="doc-section">
+        <div class="doc-label">Glass</div>
+        <div class="doc-row">
+          <div class="atmo-card glass-1">Glass 1</div>
+          <div class="atmo-card glass-2">Glass 2</div>
+        </div>
+        <pre class="mt-2"><code>&lt;div class=&quot;glass-2&quot;&gt;...&lt;/div&gt;</code></pre>
+      </div>
+      <div class="doc-section">
+        <div class="doc-label">Gradients</div>
+        <div class="doc-row">
+          <div class="atmo-card gradient-brand">Brand</div>
+          <div class="atmo-card gradient-vibrant">Vibrant</div>
+        </div>
+        <pre class="mt-2"><code>&lt;div class=&quot;gradient-brand&quot;&gt;...&lt;/div&gt;</code></pre>
+      </div>
+      <div class="doc-section">
+        <div class="doc-label">Usage Tips</div>
+        <div class="doc-col">
+          <p class="text-content-muted">Use texture and glow sparingly for emphasis.</p>
+          <div class="doc-note">Gradients work best with large surfaces.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+    <script src="./theme-toggle.js"></script>
+</body>
+</html>

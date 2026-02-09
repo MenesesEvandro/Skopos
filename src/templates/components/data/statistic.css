@@ -1,0 +1,116 @@
+/* ============================================
+   STATISTIC - KPIs e Métricas
+   ============================================ */
+
+.{{s-}}statistic {
+  display: flex;
+  flex-direction: column;
+}
+
+/* === Base Elements === */
+.{{s-}}stat-label {
+  font-size: 0.875rem;
+  color: var(--{{s-}}content-muted);
+  font-weight: 500;
+  margin-bottom: 0.25rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.{{s-}}stat-value {
+  font-size: 1.875rem;
+  font-weight: 700;
+  color: var(--{{s-}}content-main);
+  line-height: 1.2;
+}
+
+.{{s-}}stat-desc {
+  font-size: 0.875rem;
+  color: var(--{{s-}}content-muted);
+  margin-top: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+/* Trends */
+.{{s-}}stat-trend-up { color: var(--{{s-}}success); }
+.{{s-}}stat-trend-down { color: var(--{{s-}}danger); }
+.{{s-}}stat-trend-neutral { color: var(--{{s-}}content-muted); }
+
+
+/* ============================================
+   VARIANTE: CARD COM ÍCONE (Horizontal)
+   ============================================ */
+.{{s-}}stat-card-icon {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.5rem;
+  background-color: var(--{{s-}}surface-elevated);
+  border-radius: var(--{{s-}}radius);
+  border: 1px solid var(--{{s-}}stroke-dim);
+  box-shadow: var(--{{s-}}elevation-low);
+}
+
+.{{s-}}stat-icon-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  background-color: var(--{{s-}}surface-dim);
+  border-radius: var(--{{s-}}radius);
+  font-size: 1.5rem;
+  color: var(--{{s-}}content-main);
+}
+
+.{{s-}}stat-content {
+  flex: 1;
+}
+
+/* ============================================
+   VARIANTE: PROGRESS (Com barra de progresso)
+   ============================================ */
+.{{s-}}stat-progress-card {
+  padding: 1.5rem;
+  background-color: var(--{{s-}}surface-elevated);
+  border-radius: var(--{{s-}}radius);
+  border: 1px solid var(--{{s-}}stroke-dim);
+  box-shadow: var(--{{s-}}elevation-low);
+}
+
+.{{s-}}stat-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+}
+
+.{{s-}}stat-progress-bar {
+  height: 0.5rem;
+  width: 100%;
+  background-color: var(--{{s-}}surface-dim);
+  border-radius: 9999px;
+  overflow: hidden;
+  margin-top: 1rem;
+  position: relative;
+}
+
+.{{s-}}stat-progress-fill {
+  height: 100%;
+  background-color: var(--{{s-}}brand);
+  border-radius: 9999px;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.{{s-}}stat-progress-info {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  font-weight: 600;
+  margin-top: 0.5rem;
+  color: var(--{{s-}}content-main);
+}

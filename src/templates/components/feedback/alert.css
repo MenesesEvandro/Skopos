@@ -1,0 +1,81 @@
+/* ============================================
+   ALERTS - Notification Intents
+   ============================================ */
+
+.{{s-}}alert {
+  padding: 1rem;
+  border-radius: var(--{{s-}}radius);
+  border-left: 4px solid var(--{{s-}}stroke-strong); /* Default fallback */
+  background-color: var(--{{s-}}surface-elevated);
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.{{s-}}alert-content {
+  flex: 1;
+}
+
+.{{s-}}alert-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-top: 0.125rem;
+  flex-shrink: 0;
+}
+
+.{{s-}}alert-title {
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+
+/* ============================================
+   Role: Feedback > Intent: Info
+   ============================================ */
+.{{s-}}alert-info {
+  border-left-color: var(--{{s-}}info);
+  background-color: color-mix(in srgb, var(--{{s-}}info), transparent 85%);
+  color: var(--{{s-}}content-main);
+}
+.{{s-}}alert-info .{{s-}}alert-title {
+  color: var(--{{s-}}info);
+}
+
+/* ============================================
+   Role: Feedback > Intent: Success
+   ============================================ */
+.{{s-}}alert-success {
+  border-left-color: var(--{{s-}}success);
+  background-color: color-mix(in srgb, var(--{{s-}}success), transparent 85%);
+  color: var(--{{s-}}content-main);
+}
+.{{s-}}alert-success .{{s-}}alert-title {
+  color: var(--{{s-}}success);
+}
+
+/* ============================================
+   Role: Feedback > Intent: Warning
+   ============================================ */
+.{{s-}}alert-warning {
+  border-left-color: var(--{{s-}}warning);
+  background-color: color-mix(in srgb, var(--{{s-}}warning), transparent 85%);
+  color: var(--{{s-}}content-main);
+}
+.{{s-}}alert-warning .{{s-}}alert-title {
+  color: var(--{{s-}}warning);
+}
+
+/* ============================================
+   Role: Feedback > Intent: Danger
+   ============================================ */
+.{{s-}}alert-danger {
+  border-left-color: var(--{{s-}}danger);
+  background-color: color-mix(in srgb, var(--{{s-}}danger), transparent 85%);
+  color: var(--{{s-}}content-main);
+}
+.{{s-}}alert-danger .{{s-}}alert-title {
+  color: var(--{{s-}}danger);
+}

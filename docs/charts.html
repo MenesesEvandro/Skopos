@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Charts - Skopos Docs</title>
+  <link rel="stylesheet" href="../dist/skopos.min.css">
+  <style>
+    body { background: var(--canvas, #f8fafc); }
+    .doc-shell { max-width: 1100px; margin: 0 auto; padding: 2.5rem 1.5rem 4rem; }
+    .doc-hero { display: grid; gap: 1.5rem; }
+    .doc-grid { display: grid; gap: 1.5rem; }
+    .doc-section { padding: 1.5rem; border-radius: var(--radius); background: var(--surface, #fff); border: 1px solid var(--stroke-dim, #e5e7eb); box-shadow: var(--shadow-sm, 0 1px 2px rgba(0,0,0,0.04)); }
+    .doc-row { display: flex; flex-wrap: wrap; gap: 1.25rem; align-items: flex-start; }
+    .doc-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+    .doc-col { display: grid; gap: 0.75rem; }
+    .doc-label { font-size: 0.85rem; color: var(--content-muted, #6b7280); text-transform: uppercase; letter-spacing: 0.08em; }
+    pre { background: #0b1220; color: #e5e7eb; padding: 1rem; border-radius: 0.75rem; overflow-x: auto; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; font-size: 0.9rem; }
+    .doc-note { background: rgba(15, 23, 42, 0.03); border-left: 4px solid var(--brand); padding: 0.75rem 1rem; border-radius: 0.75rem; }
+    .doc-chart-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); width: 100%; }
+  </style>
+</head>
+<body class="text-content-main font-sans antialiased">
+  <main class="doc-shell">
+    <header class="doc-hero">
+      <div class="doc-section">
+        <div class="doc-label">Component</div>
+        <h1 class="text-3xl font-extrabold">Charts</h1>
+        <p class="text-content-muted">CSS-only chart primitives for dashboards: bar charts, donut charts, sparklines, and heatmaps. Compose with utility classes and data attributes.</p>
+        <div class="doc-actions">
+          <button class="btn btn-outline btn-sm" type="button" id="doc-theme-toggle">Toggle theme</button>
+        </div>
+      </div>
+      <div class="doc-section">
+        <div class="doc-label">Quick Start</div>
+        <div class="doc-row" style="width: 100%;">
+          <div style="flex: 1 1 280px;">
+            <div class="font-semibold">Bar chart</div>
+            <div class="bar-chart">
+              <div class="bar-group">
+                <div class="bar" style="height: 40%" data-value="40"></div>
+                <span class="bar-label">Mon</span>
+              </div>
+              <div class="bar-group">
+                <div class="bar" style="height: 65%" data-value="65"></div>
+                <span class="bar-label">Tue</span>
+              </div>
+              <div class="bar-group">
+                <div class="bar" style="height: 52%" data-value="52"></div>
+                <span class="bar-label">Wed</span>
+              </div>
+              <div class="bar-group">
+                <div class="bar" style="height: 80%" data-value="80"></div>
+                <span class="bar-label">Thu</span>
+              </div>
+              <div class="bar-group">
+                <div class="bar" style="height: 58%" data-value="58"></div>
+                <span class="bar-label">Fri</span>
+              </div>
+            </div>
+          </div>
+          <div class="card" style="min-width: 240px;">
+            <div class="card-body space-y-3">
+              <div class="font-semibold">Donut</div>
+              <div class="relative flex items-center justify-center">
+                <div class="donut-chart" style="background: conic-gradient(var(--brand) 70%, var(--surface-dim) 0)"></div>
+                <div class="donut-content">
+                  <span class="donut-value">70%</span>
+                  <span class="donut-label">Completion</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <pre class="mt-2"><code>&lt;div class="bar-chart"&gt;
+  &lt;div class="bar-group"&gt;
+    &lt;div class="bar" style="height: 40%" data-value="40"&gt;&lt;/div&gt;
+    &lt;span class="bar-label"&gt;Mon&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class="donut-chart" style="background: conic-gradient(var(--brand) 70%, var(--surface-dim) 0)"&gt;&lt;/div&gt;
+&lt;div class="donut-content"&gt;
+  &lt;span class="donut-value"&gt;70%&lt;/span&gt;
+  &lt;span class="donut-label"&gt;Completion&lt;/span&gt;
+&lt;/div&gt;</code></pre>
+      </div>
+    </header>
+
+    <section class="doc-grid" style="margin-top: 2rem;">
+      <div class="doc-section">
+        <div class="doc-label">Bar Chart</div>
+        <div class="doc-col">
+          <p class="text-content-muted">Each bar is a div with a height percentage and optional tooltip via <strong>data-value</strong>.</p>
+          <div class="bar-chart">
+            <div class="bar-group">
+              <div class="bar" style="height: 25%" data-value="25"></div>
+              <span class="bar-label">A</span>
+            </div>
+            <div class="bar-group">
+              <div class="bar" style="height: 55%" data-value="55"></div>
+              <span class="bar-label">B</span>
+            </div>
+            <div class="bar-group">
+              <div class="bar" style="height: 75%" data-value="75"></div>
+              <span class="bar-label">C</span>
+            </div>
+            <div class="bar-group">
+              <div class="bar" style="height: 45%" data-value="45"></div>
+              <span class="bar-label">D</span>
+            </div>
+          </div>
+          <pre class="mt-2"><code>&lt;div class="bar" style="height: 75%" data-value="75"&gt;&lt;/div&gt;</code></pre>
+        </div>
+      </div>
+
+      <div class="doc-section">
+        <div class="doc-label">Donut Chart</div>
+        <div class="doc-row">
+          <div class="card">
+            <div class="card-body space-y-3">
+              <div class="font-semibold">Marketing</div>
+              <div class="relative flex items-center justify-center">
+                <div class="donut-chart" style="background: conic-gradient(var(--brand) 42%, var(--surface-dim) 0)"></div>
+                <div class="donut-content">
+                  <span class="donut-value">42%</span>
+                  <span class="donut-label">Spend</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-body space-y-3">
+              <div class="font-semibold">Onboarding</div>
+              <div class="relative flex items-center justify-center">
+                <div class="donut-chart" style="background: conic-gradient(var(--success) 88%, var(--surface-dim) 0)"></div>
+                <div class="donut-content">
+                  <span class="donut-value">88%</span>
+                  <span class="donut-label">Done</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <pre class="mt-2"><code>&lt;div class="donut-chart" style="background: conic-gradient(var(--brand) 42%, var(--surface-dim) 0)"&gt;&lt;/div&gt;</code></pre>
+      </div>
+
+      <div class="doc-section">
+        <div class="doc-label">Sparkline</div>
+        <div class="doc-col">
+          <p class="text-content-muted">Use a small inline SVG for compact trends. Combine with a filled area path for emphasis.</p>
+          <div class="doc-row">
+            <svg class="sparkline" viewBox="0 0 100 30" preserveAspectRatio="none">
+              <path d="M0 22 L15 18 L30 20 L45 12 L60 14 L75 8 L90 10 L100 6"></path>
+              <path class="sparkline-fill" d="M0 22 L15 18 L30 20 L45 12 L60 14 L75 8 L90 10 L100 6 L100 30 L0 30 Z"></path>
+            </svg>
+            <svg class="sparkline" viewBox="0 0 100 30" preserveAspectRatio="none">
+              <path d="M0 10 L12 14 L24 8 L36 16 L48 12 L60 20 L72 18 L84 22 L100 26"></path>
+            </svg>
+          </div>
+          <pre class="mt-2"><code>&lt;svg class="sparkline" viewBox="0 0 100 30" preserveAspectRatio="none"&gt;
+  &lt;path d="M0 22 L15 18 ..."&gt;&lt;/path&gt;
+  &lt;path class="sparkline-fill" d="M0 22 L15 18 ... Z"&gt;&lt;/path&gt;
+&lt;/svg&gt;</code></pre>
+        </div>
+      </div>
+
+      <div class="doc-section">
+        <div class="doc-label">Heatmap</div>
+        <div class="doc-col">
+          <p class="text-content-muted">Use data levels (0-4) to set intensity. Adjust columns with inline grid styles.</p>
+          <div class="heatmap" style="grid-template-columns: repeat(16, minmax(10px, 1fr));">
+            <div class="heatmap-cell" data-level="0"></div>
+            <div class="heatmap-cell" data-level="1"></div>
+            <div class="heatmap-cell" data-level="2"></div>
+            <div class="heatmap-cell" data-level="3"></div>
+            <div class="heatmap-cell" data-level="1"></div>
+            <div class="heatmap-cell" data-level="4"></div>
+            <div class="heatmap-cell" data-level="2"></div>
+            <div class="heatmap-cell" data-level="0"></div>
+            <div class="heatmap-cell" data-level="1"></div>
+            <div class="heatmap-cell" data-level="3"></div>
+            <div class="heatmap-cell" data-level="2"></div>
+            <div class="heatmap-cell" data-level="4"></div>
+            <div class="heatmap-cell" data-level="1"></div>
+            <div class="heatmap-cell" data-level="0"></div>
+            <div class="heatmap-cell" data-level="2"></div>
+            <div class="heatmap-cell" data-level="3"></div>
+          </div>
+          <pre class="mt-2"><code>&lt;div class="heatmap" style="grid-template-columns: repeat(16, minmax(10px, 1fr));"&gt;
+  &lt;div class="heatmap-cell" data-level="4"&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+        </div>
+      </div>
+
+      <div class="doc-section">
+        <div class="doc-label">Accessibility</div>
+        <div class="doc-col">
+          <p class="text-content-muted">Provide text alternatives for key metrics near each chart. Tooltips are hover-only, so include visible labels when data is critical.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+    <script src="./theme-toggle.js"></script>
+</body>
+</html>

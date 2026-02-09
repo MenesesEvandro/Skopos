@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Card - Skopos Docs</title>
+  <link rel="stylesheet" href="../dist/skopos.min.css">
+  <style>
+    body { background: var(--canvas, #f8fafc); }
+    .doc-shell { max-width: 1100px; margin: 0 auto; padding: 2.5rem 1.5rem 4rem; }
+    .doc-hero { display: grid; gap: 1.5rem; }
+    .doc-grid { display: grid; gap: 1.5rem; }
+    .doc-section { padding: 1.5rem; border-radius: var(--radius); background: var(--surface, #fff); border: 1px solid var(--stroke-dim, #e5e7eb); box-shadow: var(--shadow-sm, 0 1px 2px rgba(0,0,0,0.04)); }
+    .doc-row { display: flex; flex-wrap: wrap; gap: 1.25rem; align-items: flex-start; }
+    .doc-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+    .doc-col { display: grid; gap: 0.75rem; }
+    .doc-label { font-size: 0.85rem; color: var(--content-muted, #6b7280); text-transform: uppercase; letter-spacing: 0.08em; }
+    pre { background: #0b1220; color: #e5e7eb; padding: 1rem; border-radius: 0.75rem; overflow-x: auto; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; font-size: 0.9rem; }
+    .doc-note { background: rgba(15, 23, 42, 0.03); border-left: 4px solid var(--brand); padding: 0.75rem 1rem; border-radius: 0.75rem; }
+    .doc-card-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); width: 100%; }
+  </style>
+</head>
+<body class="text-content-main font-sans antialiased">
+  <main class="doc-shell">
+    <header class="doc-hero">
+      <div class="doc-section">
+        <div class="doc-label">Component</div>
+        <h1 class="text-3xl font-extrabold">Card</h1>
+        <p class="text-content-muted">Versatile container for grouping content. Use <strong>card</strong> for the shell and <strong>card-body</strong> for consistent padding.</p>
+        <div class="doc-actions">
+          <button class="btn btn-outline btn-sm" type="button" id="doc-theme-toggle">Toggle theme</button>
+        </div>
+      </div>
+      <div class="doc-section">
+        <div class="doc-label">Quick Start</div>
+        <div class="doc-row">
+          <div class="card" style="min-width: 240px;">
+            <div class="card-body">
+              <div class="text-lg font-semibold">Project overview</div>
+              <p class="text-content-muted">Weekly summary and recent activity.</p>
+              <button class="btn btn-sm btn-brand" type="button">Open</button>
+            </div>
+          </div>
+        </div>
+        <pre class="mt-2"><code>&lt;div class="card"&gt;
+  &lt;div class="card-body"&gt;
+    &lt;div class="text-lg font-semibold"&gt;Project overview&lt;/div&gt;
+    &lt;p class="text-content-muted"&gt;Weekly summary...&lt;/p&gt;
+    &lt;button class="btn btn-sm btn-brand"&gt;Open&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+      </div>
+    </header>
+
+    <section class="doc-grid" style="margin-top: 2rem;">
+      <div class="doc-section">
+        <div class="doc-label">Base Layouts</div>
+        <div class="doc-card-grid">
+          <div class="card">
+            <div class="card-body">
+              <div class="font-semibold">Simple card</div>
+              <p class="text-content-muted">Use card-body for padding.</p>
+            </div>
+          </div>
+          <a class="card hover:border-brand transition-colors" href="#" aria-label="Open insights">
+            <div class="card-body">
+              <div class="font-semibold">Clickable card</div>
+              <p class="text-content-muted">Use an anchor for navigation.</p>
+            </div>
+          </a>
+          <div class="card">
+            <div class="card-body">
+              <div class="font-semibold">Split content</div>
+              <div class="flex items-center justify-between">
+                <span class="text-content-muted">Status</span>
+                <span class="badge">Active</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="doc-section">
+        <div class="doc-label">Product Card</div>
+        <div class="doc-row">
+          <div class="card card-product">
+            <span class="badge card-badge">New</span>
+            <button class="card-action-top" type="button" aria-label="Save">&#9825;</button>
+            <img class="card-image" src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=400&q=80" alt="Watch">
+            <div class="card-body">
+              <div class="font-semibold">Classic watch</div>
+              <p class="text-content-muted">Leather strap, 42mm case.</p>
+              <div class="card-price-row">
+                <span class="font-semibold">$149</span>
+                <button class="btn btn-sm btn-outline" type="button">Add</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <pre class="mt-2"><code>&lt;div class="card card-product"&gt;
+  &lt;span class="badge card-badge"&gt;New&lt;/span&gt;
+  &lt;button class="card-action-top" type="button"&gt;...&lt;/button&gt;
+  &lt;img class="card-image" src="..." alt="Watch"&gt;
+  &lt;div class="card-body"&gt;
+    &lt;div class="font-semibold"&gt;Classic watch&lt;/div&gt;
+    &lt;div class="card-price-row"&gt;...&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+      </div>
+
+      <div class="doc-section">
+        <div class="doc-label">Profile Card</div>
+        <div class="doc-row">
+          <div class="card card-profile" style="max-width: 320px;">
+            <div class="card-profile-header bg-brand-dim">
+              <div class="card-profile-avatar">
+                <img src="https://images.unsplash.com/photo-1544723795-3fb6469f5b39?auto=format&fit=facearea&w=160&h=160&q=80" alt="Profile">
+              </div>
+            </div>
+            <div class="card-profile-body">
+              <div class="font-semibold">Evandro Almeida</div>
+              <p class="text-content-muted">Product design</p>
+            </div>
+            <div class="card-stats">
+              <div class="card-stat-item">
+                <div class="font-semibold">32</div>
+                <div class="text-content-muted">Tasks</div>
+              </div>
+              <div class="card-stat-item">
+                <div class="font-semibold">18</div>
+                <div class="text-content-muted">Notes</div>
+              </div>
+              <div class="card-stat-item">
+                <div class="font-semibold">4</div>
+                <div class="text-content-muted">Teams</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <pre class="mt-2"><code>&lt;div class="card card-profile"&gt;
+  &lt;div class="card-profile-header bg-brand-dim"&gt;
+    &lt;div class="card-profile-avatar"&gt;...&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="card-profile-body"&gt;...&lt;/div&gt;
+  &lt;div class="card-stats"&gt;...&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+      </div>
+
+      <div class="doc-section">
+        <div class="doc-label">Horizontal Card</div>
+        <div class="doc-row">
+          <div class="card card-horizontal" style="max-width: 520px;">
+            <div class="avatar">EA</div>
+            <div>
+              <div class="font-semibold">Quarterly review</div>
+              <p class="text-content-muted">Schedule a review session with the team.</p>
+              <div class="doc-actions">
+                <button class="btn btn-sm btn-outline" type="button">Later</button>
+                <button class="btn btn-sm btn-brand" type="button">Schedule</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <pre class="mt-2"><code>&lt;div class="card card-horizontal"&gt;
+  &lt;div class="avatar"&gt;EA&lt;/div&gt;
+  &lt;div&gt;...&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+      </div>
+
+      <div class="doc-section">
+        <div class="doc-label">Accessibility</div>
+        <div class="doc-col">
+          <p class="text-content-muted">Use buttons or links for interactive cards. Provide <strong>aria-label</strong> for icon-only actions like <strong>card-action-top</strong>.</p>
+          <pre class="mt-2"><code>&lt;a class="card" href="/details" aria-label="Open details"&gt;...&lt;/a&gt;
+&lt;button class="card-action-top" type="button" aria-label="Save"&gt;&#9825;&lt;/button&gt;</code></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+    <script src="./theme-toggle.js"></script>
+</body>
+</html>

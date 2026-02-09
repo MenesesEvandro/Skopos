@@ -1,0 +1,26 @@
+/* ═══════════════════════════════════════════════════════════
+   NEWSLETTER
+   Integrated inline form
+   ═══════════════════════════════════════════════════════════ */
+
+.{{s-}}newsletter {
+    display: flex;
+    width: 100%;
+    max-width: 400px;
+}
+
+.{{s-}}newsletter-input {
+    flex: 1;
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+    border-right: none;
+}
+
+.{{s-}}newsletter-input:focus {
+    z-index: 10;
+}
+
+.{{s-}}newsletter-btn {
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+}

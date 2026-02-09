@@ -1,0 +1,27 @@
+/* ═══════════════════════════════════════════════════════════
+   SKIP LINK
+   Accessibility helper for keyboard users
+   ═══════════════════════════════════════════════════════════ */
+
+.{{s-}}skip-link {
+    position: fixed;
+    top: 1rem;
+    left: 1rem;
+    padding: 0.75rem 1.25rem;
+    background-color: var(--{{s-}}brand);
+    color: white; /* Always white on brand color */
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: var(--{{s-}}radius-md);
+    z-index: 1000; /* Must be extremely high */
+    transform: translateY(-200%); /* Start hidden above viewport */
+    transition: transform 0.2s cubic-bezier(0.165, 0.84, 0.44, 1);
+    box-shadow: var(--{{s-}}shadow-lg);
+}
+
+/* Show when focused */
+.{{s-}}skip-link:focus {
+    transform: translateY(0);
+    outline: 2px solid white;
+    outline-offset: 2px;
+}

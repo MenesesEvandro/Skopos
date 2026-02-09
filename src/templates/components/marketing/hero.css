@@ -1,0 +1,133 @@
+.{{s-}}hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 4rem 1.5rem;
+  position: relative;
+  overflow: visible;
+}
+
+/* Variante: Alinhamento à Esquerda */
+.{{s-}}hero-left {
+  align-items: flex-start;
+  text-align: left;
+}
+
+/* Tamanhos */
+.{{s-}}hero-sm { padding: 3rem 1.5rem; min-height: 15rem; }
+.{{s-}}hero-lg { padding: 6rem 1.5rem; min-height: 30rem; }
+
+/* Variantes de Cor */
+.{{s-}}hero-brand {
+  background: linear-gradient(135deg, var(--{{s-}}brand) 0%, color-mix(in srgb, var(--{{s-}}brand) 70%, black) 100%);
+  color: var(--{{s-}}text-on-brand);
+  border-radius: var(--{{s-}}radius) var(--{{s-}}radius) 0 0;
+}
+
+.{{s-}}hero-brand .{{s-}}hero-title,
+.{{s-}}hero-brand .{{s-}}hero-subtitle {
+  color: var(--{{s-}}text-on-brand);
+  opacity: 1;
+}
+
+.{{s-}}hero-gradient {
+  background: linear-gradient(135deg, var(--{{s-}}brand) 0%, var(--{{s-}}info) 100%);
+  color: var(--{{s-}}text-on-brand);
+  border-radius: var(--{{s-}}radius) var(--{{s-}}radius) 0 0;
+}
+
+.{{s-}}hero-gradient .{{s-}}hero-title,
+.{{s-}}hero-gradient .{{s-}}hero-subtitle {
+  color: var(--{{s-}}text-on-brand);
+  opacity: 1;
+}
+
+.{{s-}}hero-dark {
+  background-color: var(--{{s-}}surface-sunken);
+  color: var(--{{s-}}content-main);
+  border-radius: var(--{{s-}}radius) var(--{{s-}}radius) 0 0;
+}
+
+/* Decorative Wave Patterns */
+.{{s-}}hero-wave {
+  overflow: hidden;
+  padding-bottom: 8rem; /* Extra space for wave */
+}
+
+.{{s-}}hero-wave::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 120px;
+  background: var(--{{s-}}canvas);
+  clip-path: polygon(0 40%, 100% 0, 100% 100%, 0 100%);
+  z-index: 1;
+}
+
+.{{s-}}hero-wave-curve {
+  overflow: hidden;
+  padding-bottom: 8rem;
+}
+
+.{{s-}}hero-wave-curve::after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  height: 120px;
+  background-color: var(--{{s-}}canvas);
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  z-index: 1;
+}
+
+.{{s-}}hero-wave-wavy {
+  overflow: hidden;
+  padding-bottom: 6rem;
+}
+
+.{{s-}}hero-wave-wavy::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 80px;
+  background: var(--{{s-}}canvas);
+  -webkit-mask-image: radial-gradient(circle at 50% 0%, transparent 50%, black 50%);
+  mask-image: radial-gradient(circle at 50% 0%, transparent 50%, black 50%);
+  -webkit-mask-size: 80px 80px;
+  mask-size: 80px 80px;
+  -webkit-mask-repeat: repeat-x;
+  mask-repeat: repeat-x;
+  -webkit-mask-position: 0 0;
+  mask-position: 0 0;
+  z-index: 1;
+}
+
+.{{s-}}hero-title {
+  font-size: 2.5rem;
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 1rem;
+  color: inherit;
+}
+
+.{{s-}}hero-subtitle {
+  font-size: 1.25rem;
+  color: inherit;
+  opacity: 0.9;
+  max-width: 40rem;
+  margin-bottom: 2rem;
+  line-height: 1.5;
+}
+
+.{{s-}}hero-actions {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}

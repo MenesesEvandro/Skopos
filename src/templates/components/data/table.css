@@ -1,0 +1,44 @@
+.{{s-}}table-container {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: var(--{{s-}}radius);
+  border: 1px solid var(--{{s-}}stroke-dim);
+}
+
+.{{s-}}table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.875rem;
+}
+
+.{{s-}}table th,
+.{{s-}}table td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--{{s-}}stroke-dim);
+  color: var(--{{s-}}text-main);
+}
+
+.{{s-}}table th {
+  background-color: var(--{{s-}}surface-dim);
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  color: var(--{{s-}}text-muted);
+}
+
+.{{s-}}table tr:last-child td {
+  border-bottom: none;
+}
+
+/* Variante: Hover - aplica em todos os td */
+.{{s-}}table-hover tbody tr:hover td {
+  background-color: var(--{{s-}}stroke-strong) !important;
+  transition: background-color 0.2s ease;
+}
+
+/* Variante: Striped (Zebrado) - usa rgba para contraste visível */
+.{{s-}}table-striped tbody tr:nth-child(even) td {
+  background-color: rgba(128, 128, 128, 0.08);
+}

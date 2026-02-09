@@ -1,0 +1,29 @@
+/* ═══════════════════════════════════════════════════════════
+   SPACER
+   Utilities for consuming space in flex/grid layouts
+   ═══════════════════════════════════════════════════════════ */
+
+/* Fills available space in a flex container */
+.{{s-}}spacer {
+    flex-grow: 1;
+}
+
+/* Horizontal Spacers (Width) */
+.{{s-}}spacer-x-1 { width: 0.25rem; }
+.{{s-}}spacer-x-2 { width: 0.5rem; }
+.{{s-}}spacer-x-3 { width: 0.75rem; }
+.{{s-}}spacer-x-4 { width: 1rem; }
+.{{s-}}spacer-x-6 { width: 1.5rem; }
+.{{s-}}spacer-x-8 { width: 2rem; }
+.{{s-}}spacer-x-12 { width: 3rem; }
+.{{s-}}spacer-x-16 { width: 4rem; }
+
+/* Vertical Spacers (Height) */
+.{{s-}}spacer-y-1 { height: 0.25rem; }
+.{{s-}}spacer-y-2 { height: 0.5rem; }
+.{{s-}}spacer-y-3 { height: 0.75rem; }
+.{{s-}}spacer-y-4 { height: 1rem; }
+.{{s-}}spacer-y-6 { height: 1.5rem; }
+.{{s-}}spacer-y-8 { height: 2rem; }
+.{{s-}}spacer-y-12 { height: 3rem; }
+.{{s-}}spacer-y-16 { height: 4rem; }

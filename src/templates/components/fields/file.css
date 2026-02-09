@@ -1,0 +1,72 @@
+/* ============================================
+   FILE UPLOAD - Drag & Drop Zone
+   ============================================ */
+
+.{{s-}}file-dropzone {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1.5rem;
+  border: 2px dashed var(--{{s-}}stroke-dim);
+  border-radius: var(--{{s-}}radius);
+  background-color: var(--{{s-}}surface-sunken);
+  transition: all 0.2s var(--{{s-}}ease-spring);
+  text-align: center;
+  cursor: pointer;
+  color: var(--{{s-}}content-muted);
+  min-height: 12rem;
+}
+
+.{{s-}}file-dropzone:hover {
+  border-color: var(--{{s-}}brand);
+  background-color: color-mix(in srgb, var(--{{s-}}brand), transparent 95%);
+  color: var(--{{s-}}brand);
+}
+
+.{{s-}}file-dropzone.dragover {
+  border-color: var(--{{s-}}brand);
+  background-color: color-mix(in srgb, var(--{{s-}}brand), transparent 90%);
+}
+
+.{{s-}}file-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.{{s-}}file-icon {
+  font-size: 2rem;
+  margin-bottom: 0.75rem;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 2.5rem;
+}
+
+.{{s-}}file-icon svg {
+  width: 2rem;
+  height: 2rem;
+}
+
+.{{s-}}file-text {
+  font-size: 0.875rem;
+  font-weight: 500;
+  pointer-events: none;
+  margin: 0;
+  color: inherit;
+}
+
+.{{s-}}file-hint {
+  font-size: 0.75rem;
+  opacity: 0.8;
+  margin-top: 0.25rem;
+  pointer-events: none;
+  margin: 0;
+  color: inherit;
+}

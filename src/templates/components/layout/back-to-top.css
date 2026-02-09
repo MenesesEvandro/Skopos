@@ -1,0 +1,41 @@
+/* ═══════════════════════════════════════════════════════════
+   BACK TO TOP
+   Floating action button to scroll to top
+   ═══════════════════════════════════════════════════════════ */
+
+.{{s-}}back-to-top {
+    position: fixed;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    z-index: 50;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(1rem);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.{{s-}}back-to-top.{{s-}}visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* Usually used with btn-icon-round, but here are defaults if used standalone tag */
+a.{{s-}}back-to-top:not(.{{s-}}btn) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    background-color: var(--{{s-}}brand);
+    color: white;
+    box-shadow: var(--{{s-}}shadow-lg);
+    cursor: pointer;
+    text-decoration: none;
+}
+
+a.{{s-}}back-to-top:not(.{{s-}}btn):hover {
+    transform: translateY(-2px);
+    box-shadow: var(--{{s-}}shadow-xl);
+}

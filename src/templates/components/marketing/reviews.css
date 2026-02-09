@@ -1,0 +1,78 @@
+/* ═══════════════════════════════════════════════════════════
+   REVIEW CARD
+   Testimonials
+   ═══════════════════════════════════════════════════════════ */
+
+.{{s-}}review-card {
+    position: relative;
+    padding: 2rem;
+    background-color: var(--{{s-}}surface);
+    border-radius: var(--{{s-}}radius-lg);
+    border: 1px solid var(--{{s-}}stroke-dim);
+    overflow: hidden;
+}
+
+/* Decorative Quote Mark */
+.{{s-}}review-card::before {
+    content: '“';
+    position: absolute;
+    top: -1rem;
+    right: 1rem;
+    font-size: 10rem;
+    line-height: 1;
+    font-family: serif;
+    color: var(--{{s-}}surface-dim);
+    opacity: 0.5;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.{{s-}}review-content {
+    position: relative;
+    z-index: 1;
+}
+
+.{{s-}}review-rating {
+    display: flex;
+    gap: 0.25rem;
+    color: #fbbf24; /* Amber-400 equivalent */
+    margin-bottom: 1rem;
+    font-size: 1rem;
+}
+
+.{{s-}}review-text {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--{{s-}}content-main);
+    font-style: italic;
+    margin-bottom: 1.5rem;
+}
+
+.{{s-}}review-author {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.{{s-}}review-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 9999px;
+    object-fit: cover;
+}
+
+.{{s-}}review-meta {
+    display: flex;
+    flex-direction: column;
+}
+
+.{{s-}}review-name {
+    font-weight: 700;
+    color: var(--{{s-}}content-main);
+    font-size: 0.875rem;
+}
+
+.{{s-}}review-role {
+    font-size: 0.75rem;
+    color: var(--{{s-}}content-muted);
+}

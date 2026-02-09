@@ -1,0 +1,131 @@
+/* ============================================
+   CARD COMPONENT - Container versátil
+   ============================================ */
+
+.{{s-}}card {
+  position: relative; /* Anchor for absolute children */
+  background-color: var(--{{s-}}surface);
+  border-radius: var(--{{s-}}radius);
+  box-shadow: var(--{{s-}}elevation-1);
+  border: 1px solid var(--{{s-}}stroke-dim);
+  overflow: visible; 
+  display: flex;
+  flex-direction: column;
+}
+
+/* Corpo padrão para padding consistente */
+.{{s-}}card-body {
+  padding: 1.5rem;
+  flex: 1;
+}
+
+/* ============================================
+   VARIANTE: PRODUCT CARD (Vertical rico)
+   ============================================ */
+.{{s-}}card-product {
+  position: relative;
+  max-width: 300px;
+}
+
+.{{s-}}card-badge {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  z-index: 10;
+}
+
+.{{s-}}card-action-top {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  z-index: 10;
+  color: var(--{{s-}}text-muted);
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.{{s-}}card-action-top:hover {
+  color: var(--{{s-}}brand);
+}
+
+.{{s-}}card-image {
+  width: 100%;
+  height: 200px;
+  object-fit: contain;
+  background-color: var(--{{s-}}surface-subtle);
+  padding: 1rem;
+}
+
+.{{s-}}card-price-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto; /* Empurra para o fundo se o card tiver altura fixa */
+  padding-top: 1rem;
+}
+
+/* ============================================
+   VARIANTE: PROFILE CARD (Header + Avatar)
+   ============================================ */
+.{{s-}}card-profile-header {
+  height: 120px;
+  background-color: var(--{{s-}}brand-subtle); 
+  position: relative;
+  width: 100%;
+  border-top-left-radius: var(--{{s-}}radius);
+  border-top-right-radius: var(--{{s-}}radius);
+}
+
+.{{s-}}card-profile-avatar {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  border: 4px solid var(--{{s-}}surface);
+  position: absolute;
+  bottom: -50px; /* Metade da altura para fora */
+  left: 50%;
+  transform: translateX(-50%);
+  overflow: hidden;
+  background-color: var(--{{s-}}surface);
+  box-shadow: var(--{{s-}}elevation-1);
+  z-index: 10;
+}
+
+.{{s-}}card-profile-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.{{s-}}card-profile-body {
+  padding-top: 60px; /* Compensa o avatar sobreposto */
+  text-align: center;
+}
+
+.{{s-}}card-stats {
+  display: flex;
+  border-top: 1px solid var(--{{s-}}stroke-dim);
+}
+
+.{{s-}}card-stat-item {
+  flex: 1;
+  text-align: center;
+  padding: 1rem;
+  border-right: 1px solid var(--{{s-}}stroke-dim);
+}
+.{{s-}}card-stat-item:last-child {
+  border-right: none;
+}
+
+/* ============================================
+   VARIANTE: HORIZONTAL CARD (Row)
+   ============================================ */
+.{{s-}}card-horizontal {
+  flex-direction: row;
+  align-items: center;
+  padding: 1.5rem;
+}
+
+.{{s-}}card-horizontal .{{s-}}avatar {
+  flex-shrink: 0;
+  margin-right: 1.5rem;
+}

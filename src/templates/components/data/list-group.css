@@ -1,0 +1,49 @@
+.{{s-}}list-group {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  margin: 0;
+  border: 1px solid var(--{{s-}}content-faint);
+  border-radius: var(--{{s-}}radius);
+  background-color: var(--{{s-}}surface-elevated);
+  overflow: hidden; /* Garante que os filhos não furem o radius */
+  list-style: none;
+}
+
+.{{s-}}list-group-item {
+  position: relative;
+  display: block;
+  padding: 1rem 1.25rem;
+  color: var(--{{s-}}text-main);
+  text-decoration: none;
+  background-color: transparent;
+  border-bottom: 1px solid var(--{{s-}}content-faint);
+  transition: background-color 0.2s;
+}
+
+/* Remove borda do último item */
+.{{s-}}list-group-item:last-child {
+  border-bottom: none;
+}
+
+/* Hover padrão (inclui li) */
+.{{s-}}list-group-item:hover {
+  background-color: var(--{{s-}}stroke-strong);
+  cursor: pointer;
+  z-index: 1; /* Traz para frente */
+}
+
+/* Variante: Actionable (Link/Botão) */
+a.{{s-}}list-group-item:hover,
+button.{{s-}}list-group-item:hover {
+  background-color: var(--{{s-}}stroke-strong);
+}
+
+/* Variante: Ativo */
+.{{s-}}list-group-item-active {
+  background-color: var(--{{s-}}brand-dim);
+  color: var(--{{s-}}brand);
+  font-weight: 600;
+  border-left: 3px solid var(--{{s-}}brand); /* Indicador visual extra */
+  padding-left: calc(1.25rem - 3px); /* Compensa a borda */
+}

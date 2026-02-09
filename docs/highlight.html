@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Highlight - Skopos Docs</title>
+  <link rel="stylesheet" href="../dist/skopos.min.css">
+  <style>
+    body { background: var(--canvas, #f8fafc); }
+    .doc-shell { max-width: 1100px; margin: 0 auto; padding: 2.5rem 1.5rem 4rem; }
+    .doc-hero { display: grid; gap: 1.5rem; }
+    .doc-grid { display: grid; gap: 1.5rem; }
+    .doc-section { padding: 1.5rem; border-radius: var(--radius); background: var(--surface, #fff); border: 1px solid var(--stroke-dim, #e5e7eb); box-shadow: var(--shadow-sm, 0 1px 2px rgba(0,0,0,0.04)); }
+    .doc-row { display: flex; flex-wrap: wrap; gap: 1.25rem; align-items: flex-start; }
+    .doc-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+    .doc-col { display: grid; gap: 0.75rem; }
+    .doc-label { font-size: 0.85rem; color: var(--content-muted, #6b7280); text-transform: uppercase; letter-spacing: 0.08em; }
+    pre { background: #0b1220; color: #e5e7eb; padding: 1rem; border-radius: 0.75rem; overflow-x: auto; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; font-size: 0.9rem; }
+    .doc-note { background: rgba(15, 23, 42, 0.03); border-left: 4px solid var(--brand); padding: 0.75rem 1rem; border-radius: 0.75rem; }
+  </style>
+</head>
+<body class="text-content-main font-sans antialiased">
+  <main class="doc-shell">
+    <header class="doc-hero">
+      <div class="doc-section">
+        <div class="doc-label">Component</div>
+        <h1 class="text-3xl font-extrabold">Highlight</h1>
+        <p class="text-content-muted">Inline text marker for editorial emphasis. Apply <strong>highlight</strong> to a span inside paragraphs.</p>
+        <div class="doc-actions">
+          <button class="btn btn-outline btn-sm" type="button" id="doc-theme-toggle">Toggle theme</button>
+        </div>
+      </div>
+      <div class="doc-section">
+        <div class="doc-label">Quick Start</div>
+        <div class="doc-row" style="width: 100%;">
+          <p class="dropcap" style="max-width: 520px;">Skopos ships small editorial touches like drop caps, <span class="highlight">inline highlights</span>, and bold links for scannable stories.</p>
+        </div>
+        <pre class="mt-2"><code>&lt;p&gt;Use &lt;span class=&quot;highlight&quot;&gt;inline highlights&lt;/span&gt; for emphasis.&lt;/p&gt;</code></pre>
+      </div>
+    </header>
+
+    <section class="doc-grid" style="margin-top: 2rem;">
+      <div class="doc-section">
+        <div class="doc-label">Variants</div>
+        <div class="doc-col">
+          <p>Default highlight keeps the text color and adds a soft warning tint.</p>
+          <p>Brand highlight swaps to brand tint and brand text color.</p>
+          <div class="doc-row">
+            <p class="text-content-muted" style="max-width: 520px;">Default: <span class="highlight">Narrative emphasis</span> inside body copy.</p>
+            <p class="text-content-muted" style="max-width: 520px;">Brand: <span class="highlight highlight-brand">Announced headline</span> for product messaging.</p>
+          </div>
+          <pre class="mt-2"><code>&lt;span class=&quot;highlight&quot;&gt;Narrative emphasis&lt;/span&gt;
+&lt;span class=&quot;highlight highlight-brand&quot;&gt;Announced headline&lt;/span&gt;</code></pre>
+        </div>
+      </div>
+
+      <div class="doc-section">
+        <div class="doc-label">Usage Tips</div>
+        <div class="doc-col">
+          <p class="text-content-muted">Use highlights sparingly inside longer paragraphs so the marker feels intentional.</p>
+          <div class="doc-note">Highlight is inline-only. Wrap a word or short phrase rather than entire sentences.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+    <script src="./theme-toggle.js"></script>
+</body>
+</html>

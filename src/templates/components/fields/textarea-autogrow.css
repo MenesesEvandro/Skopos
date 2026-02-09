@@ -1,0 +1,20 @@
+/* ═══════════════════════════════════════════════════════════
+   TEXTAREA AUTOGROW
+   Modern field-sizing property
+   ═══════════════════════════════════════════════════════════ */
+
+.{{s-}}textarea-autogrow {
+    min-height: 3rem;
+    resize: none; /* Disable manual resize as we want content driven */
+    
+    /* Modern browser support (Chrome 123+, Firefox 125+, Safari 17.4+) */
+    field-sizing: content;
+}
+
+/* Fallback for older browsers (will be a normal resizing textarea) */
+@supports not (field-sizing: content) {
+    .{{s-}}textarea-autogrow {
+        resize: vertical;
+        height: auto;
+    }
+}

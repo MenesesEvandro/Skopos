@@ -1,0 +1,52 @@
+/* ═══════════════════════════════════════════════════════════
+   CONTEXT MENU - Fixed Position
+   ═══════════════════════════════════════════════════════════ */
+
+.{{s-}}context-menu {
+  position: fixed;
+  z-index: 100;
+  min-width: 10rem;
+  background-color: var(--{{s-}}surface-elevated);
+  border: 1px solid var(--{{s-}}stroke-dim);
+  border-radius: var(--{{s-}}radius);
+  box-shadow: var(--{{s-}}elevation-4);
+  padding: 0.25rem 0;
+  
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(0.95);
+  transition: opacity 0.1s ease, transform 0.1s var(--{{s-}}ease-spring);
+  pointer-events: none;
+}
+
+.{{s-}}context-menu-open {
+  opacity: 1;
+  visibility: visible;
+  transform: scale(1);
+  pointer-events: auto;
+}
+
+.{{s-}}context-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0.5rem 1rem;
+  text-align: left;
+  background: none;
+  border: none;
+  color: var(--{{s-}}text-main);
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.{{s-}}context-item:hover {
+  background-color: var(--{{s-}}brand);
+  color: var(--{{s-}}text-on-brand);
+}
+
+.{{s-}}context-shortcut {
+  margin-left: 1rem;
+  font-size: 0.75rem;
+  opacity: 0.6;
+}

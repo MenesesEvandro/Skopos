@@ -1,0 +1,56 @@
+/* ═══════════════════════════════════════════════════════════
+   TICKET
+   ═══════════════════════════════════════════════════════════ */
+
+.{{s-}}ticket {
+  --{{s-}}notch-size: 1rem;
+  --{{s-}}bg: var(--{{s-}}surface-dim, #f1f5f9);
+  
+  display: flex;
+  background: var(--{{s-}}bg);
+  border-radius: 0.5rem;
+  filter: drop-shadow(var(--{{s-}}shadow-md));
+  mask-image: radial-gradient(
+    circle at var(--{{s-}}notch-size) 50%,
+    transparent calc(var(--{{s-}}notch-size) / 1.5),
+    black calc(var(--{{s-}}notch-size) / 1.5 + 0.5px)
+  ),
+  radial-gradient(
+    circle at calc(100% - var(--{{s-}}notch-size)) 50%,
+    transparent calc(var(--{{s-}}notch-size) / 1.5),
+    black calc(var(--{{s-}}notch-size) / 1.5 + 0.5px)
+  );
+  mask-size: 51% 100%;
+  mask-position: left, right;
+  mask-repeat: no-repeat;
+  -webkit-mask-image: radial-gradient(
+    circle at var(--{{s-}}notch-size) 50%,
+    transparent calc(var(--{{s-}}notch-size) / 1.5),
+    black calc(var(--{{s-}}notch-size) / 1.5 + 0.5px)
+  ),
+  radial-gradient(
+    circle at calc(100% - var(--{{s-}}notch-size)) 50%,
+    transparent calc(var(--{{s-}}notch-size) / 1.5),
+    black calc(var(--{{s-}}notch-size) / 1.5 + 0.5px)
+  );
+  -webkit-mask-size: 51% 100%;
+  -webkit-mask-position: left, right;
+  -webkit-mask-repeat: no-repeat;
+}
+
+.{{s-}}ticket-stub {
+  flex-shrink: 0;
+  width: 30%;
+  padding: 1.5rem;
+  border-right: 2px dashed var(--{{s-}}stroke-dim, #e2e8f0);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.{{s-}}ticket-body {
+  flex-grow: 1;
+  padding: 1.5rem 2rem;
+}

@@ -1,0 +1,70 @@
+/* ═══════════════════════════════════════════════════════════
+   STATUS INDICATORS
+   Offline, Connection Status
+   ═══════════════════════════════════════════════════════════ */
+
+/* --- Offline Badge --- */
+.{{s-}}offline-badge {
+    position: fixed;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: var(--{{s-}}surface-dim);
+    color: var(--{{s-}}content-main);
+    border: 1px solid var(--{{s-}}stroke-dim);
+    padding: 0.5rem 1rem;
+    border-radius: 9999px;
+    box-shadow: var(--{{s-}}shadow-lg);
+    font-size: 0.875rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    z-index: 50;
+    animation: v-slide-up 0.3s var(--{{s-}}ease-spring);
+}
+
+.{{s-}}offline-badge::before {
+    content: '';
+    display: block;
+    width: 8px;
+    height: 8px;
+    background-color: var(--{{s-}}danger);
+    border-radius: 50%;
+}
+
+@keyframes v-slide-up {
+    from { transform: translate(-50%, 100%); opacity: 0; }
+    to { transform: translate(-50%, 0); opacity: 1; }
+}
+
+/* --- Connection Status Bar --- */
+.{{s-}}connection-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    z-index: 100;
+    overflow: hidden;
+}
+
+.{{s-}}connection-bar::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, 
+        transparent 0%, 
+        var(--{{s-}}warning) 50%, 
+        transparent 100%
+    );
+    animation: v-connection-scan 1.5s linear infinite;
+}
+
+@keyframes v-connection-scan {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}

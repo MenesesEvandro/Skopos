@@ -1,0 +1,50 @@
+/* ═══════════════════════════════════════════════════════════
+   TABLE OF CONTENTS (TOC)
+   ═══════════════════════════════════════════════════════════ */
+
+.{{s-}}toc {
+  position: sticky;
+  top: 2rem;
+  padding-left: 1rem;
+  border-left: 2px solid var(--{{s-}}stroke-dim, #e2e8f0);
+  max-height: calc(100vh - 4rem);
+  overflow-y: auto;
+}
+
+.{{s-}}toc-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.{{s-}}toc-list li {
+  margin-bottom: 0.5rem;
+}
+
+.{{s-}}toc-link {
+  display: block;
+  padding: 0.25rem 0 0.25rem 1rem;
+  color: var(--{{s-}}content-muted, #64748b);
+  text-decoration: none;
+  font-size: 0.9rem;
+  border-left: 2px solid transparent;
+  margin-left: -1.125rem; /* Overlap the parent border */
+  transition: all 0.2s;
+  position: relative;
+}
+
+.{{s-}}toc-link:hover {
+  color: var(--{{s-}}content-main, #334155);
+}
+
+.{{s-}}toc-link.active {
+  color: var(--{{s-}}brand, #6366f1);
+  border-left-color: var(--{{s-}}brand, #6366f1);
+  font-weight: 500;
+}
+
+/* Indent levels */
+.{{s-}}toc-list .{{s-}}toc-list {
+  padding-left: 1rem;
+  margin-top: 0.5rem;
+}

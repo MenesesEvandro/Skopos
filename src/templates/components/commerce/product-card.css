@@ -1,0 +1,97 @@
+/* ═══════════════════════════════════════════════════════════
+   PRODUCT CARD
+   E-commerce item display
+   ═══════════════════════════════════════════════════════════ */
+
+.{{s-}}product-card {
+    position: relative;
+    background-color: var(--{{s-}}surface);
+    border: 1px solid var(--{{s-}}stroke-dim);
+    border-radius: var(--{{s-}}radius-lg);
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.{{s-}}product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--{{s-}}shadow-lg);
+    border-color: var(--{{s-}}stroke-light);
+}
+
+.{{s-}}product-image-container {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    background-color: var(--{{s-}}surface-dim);
+}
+
+.{{s-}}product-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.{{s-}}product-card:hover .{{s-}}product-image {
+    transform: scale(1.05);
+}
+
+.{{s-}}product-badge {
+    position: absolute;
+    top: 0.75rem;
+    left: 0.75rem;
+    padding: 0.25rem 0.5rem;
+    background-color: var(--{{s-}}danger);
+    color: white;
+    font-size: 0.75rem;
+    font-weight: 700;
+    border-radius: var(--{{s-}}radius-sm);
+    text-transform: uppercase;
+    z-index: 10;
+}
+
+.{{s-}}product-content {
+    padding: 1rem;
+}
+
+.{{s-}}product-title {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: var(--{{s-}}content-main);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.{{s-}}product-price-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+}
+
+.{{s-}}product-price {
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: var(--{{s-}}content-main);
+}
+
+.{{s-}}product-price-original {
+    font-size: 0.875rem;
+    color: var(--{{s-}}content-muted);
+    text-decoration: line-through;
+}
+
+.{{s-}}product-rating {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-size: 0.875rem;
+    color: var(--{{s-}}warning, #f59e0b);
+    margin-bottom: 1rem;
+}
+
+.{{s-}}product-action {
+    width: 100%;
+}

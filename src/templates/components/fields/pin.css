@@ -1,0 +1,52 @@
+/* ═══════════════════════════════════════════════════════════
+   PIN INPUT - OTP/2FA Code Input
+   ═══════════════════════════════════════════════════════════ */
+
+.{{s-}}pin-container {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  justify-content: center;
+}
+
+.{{s-}}pin-input {
+  width: 3rem;
+  height: 3.5rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-align: center;
+  border: 1px solid var(--{{s-}}stroke-dim);
+  border-radius: var(--{{s-}}radius);
+  background-color: var(--{{s-}}surface-sunken);
+  color: var(--{{s-}}text-main);
+  transition: all 0.2s var(--{{s-}}ease-spring);
+  -moz-appearance: textfield; /* Remove setas em number inputs */
+}
+
+/* Remove setas no Chrome */
+.{{s-}}pin-input::-webkit-outer-spin-button,
+.{{s-}}pin-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.{{s-}}pin-input:focus {
+  outline: none;
+  border-color: var(--{{s-}}brand);
+  background-color: var(--{{s-}}surface);
+  box-shadow: 0 0 0 3px var(--{{s-}}brand-dim);
+  transform: translateY(-2px);
+}
+
+.{{s-}}pin-input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  background-color: var(--{{s-}}surface-dim);
+}
+
+/* Variante: Error */
+.{{s-}}pin-error .{{s-}}pin-input {
+  border-color: var(--{{s-}}danger);
+  color: var(--{{s-}}danger);
+  background-color: var(--{{s-}}danger-dim, rgba(239, 68, 68, 0.05));
+}

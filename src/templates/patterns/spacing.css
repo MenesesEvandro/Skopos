@@ -1,0 +1,21 @@
+.{{bp}}{{s-}}p-{{key}} { padding: {{value}}; }
+.{{bp}}{{s-}}pt-{{key}} { padding-top: {{value}}; }
+.{{bp}}{{s-}}pb-{{key}} { padding-bottom: {{value}}; }
+.{{bp}}{{s-}}pl-{{key}} { padding-left: {{value}}; }
+.{{bp}}{{s-}}pr-{{key}} { padding-right: {{value}}; }
+.{{bp}}{{s-}}px-{{key}} { padding-left: {{value}}; padding-right: {{value}}; }
+.{{bp}}{{s-}}py-{{key}} { padding-top: {{value}}; padding-bottom: {{value}}; }
+
+.{{bp}}{{s-}}m-{{key}} { margin: {{value}}; }
+.{{bp}}{{s-}}mt-{{key}} { margin-top: {{value}}; }
+.{{bp}}{{s-}}mb-{{key}} { margin-bottom: {{value}}; }
+.{{bp}}{{s-}}ml-{{key}} { margin-left: {{value}}; }
+.{{bp}}{{s-}}mr-{{key}} { margin-right: {{value}}; }
+.{{bp}}{{s-}}mx-{{key}} { margin-left: {{value}}; margin-right: {{value}}; }
+.{{bp}}{{s-}}my-{{key}} { margin-top: {{value}}; margin-bottom: {{value}}; }
+
+.{{bp}}{{s-}}gap-{{key}} { gap: {{value}}; }
+
+/* Space Between */
+.{{bp}}{{s-}}space-y-{{key}} > :not([hidden]) ~ :not([hidden]) { --{{s-}}space-y-reverse: 0; margin-top: calc({{value}} * calc(1 - var(--{{s-}}space-y-reverse))); margin-bottom: calc({{value}} * var(--{{s-}}space-y-reverse)); }
+.{{bp}}{{s-}}space-x-{{key}} > :not([hidden]) ~ :not([hidden]) { --{{s-}}space-x-reverse: 0; margin-left: calc({{value}} * calc(1 - var(--{{s-}}space-x-reverse))); margin-right: calc({{value}} * var(--{{s-}}space-x-reverse)); }

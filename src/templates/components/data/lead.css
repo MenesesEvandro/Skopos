@@ -1,0 +1,12 @@
+/* ═══════════════════════════════════════════════════════════
+   LEAD PARAGRAPH
+   Introductory text styling
+   ═══════════════════════════════════════════════════════════ */
+
+.{{s-}}lead {
+    font-size: 1.25rem;
+    line-height: 1.7;
+    font-weight: 400;
+    color: var(--{{s-}}content-2, #475569);
+    margin-bottom: 1.5rem;
+}

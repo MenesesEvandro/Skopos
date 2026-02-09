@@ -1,0 +1,106 @@
+/* ═══════════════════════════════════════════════════════════
+   CODE VIEWS
+   Logs, Diffs
+   ═══════════════════════════════════════════════════════════ */
+
+/* --- Log Entry --- */
+.{{s-}}log-container {
+    background-color: #1e1e1e; /* Dark theme default for logs usually */
+    color: #d4d4d4;
+    font-family: var(--{{s-}}font-mono);
+    padding: 1rem;
+    border-radius: var(--{{s-}}radius);
+    overflow-x: auto;
+    font-size: 0.8125rem;
+    line-height: 1.5;
+}
+
+.{{s-}}log-entry {
+    display: flex;
+    gap: 0.75rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 0.25rem 0;
+}
+
+.{{s-}}log-entry:last-child {
+    border-bottom: none;
+}
+
+.{{s-}}log-time {
+    color: #6a9955; /* Less dominant color for timestamp */
+    flex-shrink: 0;
+}
+
+.{{s-}}log-level {
+    flex-shrink: 0;
+    width: 4ch;
+    text-align: center;
+    font-weight: 700;
+}
+
+.{{s-}}log-level-info { color: #569cd6; }
+.{{s-}}log-level-warn { color: #dcdcaa; }
+.{{s-}}log-level-err { color: #f44747; }
+
+.{{s-}}log-msg {
+    white-space: pre-wrap;
+    word-break: break-all;
+}
+
+/* --- Diff View --- */
+.{{s-}}diff-view {
+    font-family: var(--{{s-}}font-mono);
+    font-size: 0.8125rem;
+    background-color: var(--{{s-}}surface);
+    border: 1px solid var(--{{s-}}stroke-dim);
+    border-radius: var(--{{s-}}radius);
+    overflow: hidden;
+}
+
+.{{s-}}diff-header {
+    background-color: var(--{{s-}}surface-dim);
+    padding: 0.5rem 1rem;
+    border-bottom: 1px solid var(--{{s-}}stroke-dim);
+    font-size: 0.75rem;
+    color: var(--{{s-}}content-muted);
+}
+
+.{{s-}}diff-line {
+    display: flex;
+    line-height: 1.5;
+}
+
+.{{s-}}diff-num {
+    width: 3rem;
+    text-align: right;
+    padding-right: 1rem;
+    color: var(--{{s-}}content-muted);
+    user-select: none;
+    background-color: var(--{{s-}}surface-dim);
+    border-right: 1px solid var(--{{s-}}stroke-dim);
+    flex-shrink: 0;
+}
+
+.{{s-}}diff-content {
+    padding-left: 1rem;
+    white-space: pre;
+    flex: 1;
+}
+
+.{{s-}}diff-add {
+    background-color: rgba(34, 197, 94, 0.1); /* Green tint */
+}
+.{{s-}}diff-add .{{s-}}diff-num {
+    background-color: rgba(34, 197, 94, 0.2);
+    color: var(--{{s-}}success);
+    border-right-color: rgba(34, 197, 94, 0.3);
+}
+
+.{{s-}}diff-remove {
+    background-color: rgba(239, 68, 68, 0.1); /* Red tint */
+}
+.{{s-}}diff-remove .{{s-}}diff-num {
+    background-color: rgba(239, 68, 68, 0.2);
+    color: var(--{{s-}}danger);
+    border-right-color: rgba(239, 68, 68, 0.3);
+}

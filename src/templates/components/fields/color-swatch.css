@@ -1,0 +1,42 @@
+/* ═══════════════════════════════════════════════════════════
+   COLOR SWATCH - Radio Pickers
+   ═══════════════════════════════════════════════════════════ */
+
+.{{s-}}swatch-group {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.{{s-}}swatch-label {
+  position: relative;
+  cursor: pointer;
+  display: inline-block;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  border: 1px solid var(--{{s-}}stroke-dim);
+  transition: transform 0.2s var(--{{s-}}ease-spring);
+}
+
+.{{s-}}swatch-input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+/* Anel de Seleção */
+.{{s-}}swatch-input:checked + .{{s-}}swatch-label {
+  transform: scale(1.1);
+  box-shadow: 0 0 0 2px var(--{{s-}}surface), 0 0 0 4px var(--{{s-}}text-main);
+}
+
+.{{s-}}swatch-input:focus-visible + .{{s-}}swatch-label {
+  outline: 2px solid var(--{{s-}}brand);
+  outline-offset: 4px;
+}
+
+/* Variantes de Tamanho */
+.{{s-}}swatch-sm .{{s-}}swatch-label { width: 1.5rem; height: 1.5rem; }
+.{{s-}}swatch-lg .{{s-}}swatch-label { width: 2.5rem; height: 2.5rem; }

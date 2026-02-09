@@ -1,0 +1,83 @@
+/* -------------------------------------------------------------------------
+   SKOPOS Core Intents
+   Purpose > Appearance
+   ------------------------------------------------------------------------- */
+
+/* --- 1. Environment & Surfaces --- */
+.{{s-}}bg-canvas { background-color: var(--{{s-}}canvas); color: var(--{{s-}}content-main); }
+.{{s-}}bg-surface { background-color: var(--{{s-}}surface); color: var(--{{s-}}content-main); }
+.{{s-}}bg-surface-elevated { background-color: var(--{{s-}}surface-elevated); color: var(--{{s-}}content-main); box-shadow: var(--{{s-}}shadow-md); }
+.{{s-}}bg-surface-sunken { background-color: var(--{{s-}}surface-sunken); color: var(--{{s-}}content-main); }
+
+/* --- 2. Content & Voice --- */
+.{{s-}}text-content-main { color: var(--{{s-}}content-main); }
+.{{s-}}text-content-muted { color: var(--{{s-}}content-muted); }
+.{{s-}}text-content-faint { color: var(--{{s-}}content-faint); }
+.{{s-}}text-inverse { color: var(--{{s-}}content-inverse); }
+
+/* --- 3. Structure (Borders) --- */
+.{{s-}}border-stroke-dim { border: 1px solid var(--{{s-}}stroke-dim); }
+.{{s-}}border-stroke-strong { border: 1px solid var(--{{s-}}stroke-strong); }
+
+/* --- 4. Semantics & Accents --- */
+.{{s-}}bg-accent { background-color: var(--{{s-}}accent); color: var(--{{s-}}content-inverse); }
+.{{s-}}text-accent { color: var(--{{s-}}accent); }
+.{{s-}}border-accent { border: 1px solid var(--{{s-}}accent); }
+
+/* --- 5. Layout Intents --- */
+
+/* Stack: Vertical flow with contextual spacing */
+.{{s-}}stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--{{s-}}space-4); /* Default contextual spacing */
+}
+.{{s-}}stack > * + * { margin-top: 0; } /* Reset margins */
+
+/* Cluster: Horizontal grouping */
+.{{s-}}cluster {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--{{s-}}space-4);
+}
+
+/* Spread: Distributed elements (e.g., Navbar) */
+.{{s-}}spread {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+/* Centered: Focused alignment */
+.{{s-}}centered {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+/* Container: Essential constraint */
+.{{s-}}container {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: var(--{{s-}}space-4);
+    padding-right: var(--{{s-}}space-4);
+    max-width: var(--{{s-}}max-w-7xl);
+}
+
+/* --- 6. Helper Intents (Non-visual) --- */
+.{{s-}}sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}

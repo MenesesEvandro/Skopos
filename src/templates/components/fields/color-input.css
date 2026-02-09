@@ -1,0 +1,47 @@
+/* ═══════════════════════════════════════════════════════════
+   COLOR INPUT
+   Styled wrapper for type=color
+   ═══════════════════════════════════════════════════════════ */
+
+.{{s-}}color-input-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.5rem;
+    border: 1px solid var(--{{s-}}stroke-dim);
+    border-radius: var(--{{s-}}radius-md);
+    background-color: var(--{{s-}}surface);
+    width: fit-content;
+}
+
+/* Hide default browser input to style the wrapper */
+.{{s-}}color-input {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    width: 2.5rem;
+    height: 2.5rem;
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    overflow: hidden;
+    border-radius: var(--{{s-}}radius-sm);
+}
+
+.{{s-}}color-input::-webkit-color-swatch-wrapper {
+    padding: 0;
+}
+
+.{{s-}}color-input::-webkit-color-swatch {
+    border: 1px solid var(--{{s-}}stroke-dim);
+    border-radius: var(--{{s-}}radius-sm);
+}
+
+.{{s-}}color-value {
+    font-family: monospace;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    color: var(--{{s-}}content-main);
+    padding-right: 0.5rem;
+}

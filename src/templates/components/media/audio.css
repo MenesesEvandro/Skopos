@@ -1,0 +1,68 @@
+/* ═══════════════════════════════════════════════════════════
+   AUDIO - Player Wrapper
+   ═══════════════════════════════════════════════════════════ */
+
+.{{s-}}audio-player {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+  background-color: var(--{{s-}}surface-elevated);
+  border: 1px solid var(--{{s-}}stroke-dim);
+  border-radius: var(--{{s-}}radius);
+  box-shadow: var(--{{s-}}elevation-1);
+}
+
+.{{s-}}audio-btn {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background-color: var(--{{s-}}brand);
+  color: var(--{{s-}}text-on-brand);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border: none;
+  flex-shrink: 0;
+  transition: transform 0.2s var(--{{s-}}ease-spring);
+}
+
+.{{s-}}audio-btn:hover {
+  transform: scale(1.1);
+}
+
+.{{s-}}audio-track {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.{{s-}}audio-title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--{{s-}}text-main);
+}
+
+.{{s-}}audio-progress-container {
+  width: 100%;
+  height: 4px;
+  background-color: var(--{{s-}}surface-dim);
+  border-radius: 9999px;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.{{s-}}audio-progress-bar {
+  height: 100%;
+  background-color: var(--{{s-}}brand);
+  width: 0%;
+  transition: width 0.1s linear;
+}
+
+.{{s-}}audio-time {
+  font-size: 0.75rem;
+  color: var(--{{s-}}text-muted);
+  font-variant-numeric: tabular-nums;
+}

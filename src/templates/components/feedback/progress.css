@@ -1,0 +1,59 @@
+.{{s-}}progress {
+  width: 100%;
+  height: 0.5rem;
+  background-color: var(--{{s-}}surface-dim);
+  border-radius: 9999px;
+  overflow: hidden;
+}
+
+/* Tamanhos */
+.{{s-}}progress-sm { height: 0.25rem; }
+.{{s-}}progress-lg { height: 0.75rem; }
+.{{s-}}progress-xl { height: 1rem; }
+
+.{{s-}}progress-bar {
+  height: 100%;
+  background-color: var(--{{s-}}brand);
+  border-radius: 9999px;
+  transition: width 0.5s var(--{{s-}}ease-spring);
+}
+
+/* Cores Semânticas */
+.{{s-}}progress-bar-success { background-color: var(--{{s-}}success); }
+.{{s-}}progress-bar-warning { background-color: var(--{{s-}}warning); }
+.{{s-}}progress-bar-danger { background-color: var(--{{s-}}danger); }
+
+/* Animado: Striped + Moving */
+.{{s-}}progress-striped .{{s-}}progress-bar {
+  background-image: linear-gradient(
+    45deg,
+    rgba(255, 255, 255, 0.15) 25%,
+    transparent 25%,
+    transparent 50%,
+    rgba(255, 255, 255, 0.15) 50%,
+    rgba(255, 255, 255, 0.15) 75%,
+    transparent 75%,
+    transparent
+  );
+  background-size: 1rem 1rem;
+}
+
+.{{s-}}progress-animated .{{s-}}progress-bar {
+  animation: v-progress-stripes 1s linear infinite;
+}
+
+@keyframes v-progress-stripes {
+  from { background-position: 1rem 0; }
+  to { background-position: 0 0; }
+}
+
+/* Animação de Preenchimento (0% -> X%) */
+.{{s-}}progress-fill .{{s-}}progress-bar {
+  animation: v-progress-fill 1s var(--{{s-}}ease-spring) forwards;
+  /* O width final vem do style inline */
+}
+
+@keyframes v-progress-fill {
+  from { width: 0%; }
+  /* 'to' usa o width do style inline automaticamente */
+}

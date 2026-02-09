@@ -1,0 +1,33 @@
+/* ═══════════════════════════════════════════════════════════
+   BANNER - Full Width Notice
+   ═══════════════════════════════════════════════════════════ */
+
+.{{s-}}banner {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  background-color: var(--{{s-}}surface-dim);
+  color: var(--{{s-}}text-main);
+  border-bottom: 1px solid var(--{{s-}}stroke-dim);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.875rem;
+}
+
+.{{s-}}banner-content {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex: 1;
+}
+
+.{{s-}}banner-icon {
+  font-size: 1.25rem;
+  flex-shrink: 0;
+}
+
+/* Variantes de Cor */
+.{{s-}}banner-info { background-color: var(--{{s-}}brand-dim); color: var(--{{s-}}brand); border-bottom-color: var(--{{s-}}brand); }
+.{{s-}}banner-warning { background-color: var(--{{s-}}warning-dim); color: var(--{{s-}}warning); border-bottom-color: var(--{{s-}}warning); }
+.{{s-}}banner-danger { background-color: var(--{{s-}}danger-dim); color: var(--{{s-}}danger); border-bottom-color: var(--{{s-}}danger); }

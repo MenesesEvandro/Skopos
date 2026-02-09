@@ -1,0 +1,57 @@
+/* ═══════════════════════════════════════════════════════════
+   SUBNAV
+   Secondary navigation bar
+   ═══════════════════════════════════════════════════════════ */
+
+.{{s-}}subnav {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 0.75rem 1rem;
+    background-color: var(--{{s-}}surface);
+    border-bottom: 1px solid var(--{{s-}}stroke-dim);
+    overflow-x: auto;
+    white-space: nowrap;
+    -webkit-overflow-scrolling: touch; /* Smooth scroll on iOS */
+    scrollbar-width: none; /* Hide scrollbar Firefox */
+}
+
+.{{s-}}subnav::-webkit-scrollbar {
+    display: none; /* Hide scrollbar Chrome/Safari */
+}
+
+.{{s-}}subnav-item {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--{{s-}}content-muted);
+    text-decoration: none;
+    transition: color 0.2s ease;
+    flex-shrink: 0;
+    
+    /* Layout for icon + text */
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.{{s-}}subnav-item svg {
+    width: 1rem; /* 16px */
+    height: 1rem;
+    color: currentColor;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+}
+
+.{{s-}}subnav-item:hover svg,
+.{{s-}}subnav-item.{{s-}}active svg {
+    opacity: 1;
+}
+
+.{{s-}}subnav-item:hover {
+    color: var(--{{s-}}content-main);
+}
+
+.{{s-}}subnav-item.{{s-}}active {
+    color: var(--{{s-}}brand);
+    font-weight: 600;
+}

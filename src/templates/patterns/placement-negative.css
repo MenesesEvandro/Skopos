@@ -1,0 +1,4 @@
+.-{{bp}}{{s-}}top-{{key}} { top: -{{value}}; }
+.-{{bp}}{{s-}}bottom-{{key}} { bottom: -{{value}}; }
+.-{{bp}}{{s-}}left-{{key}} { left: -{{value}}; }
+.-{{bp}}{{s-}}right-{{key}} { right: -{{value}}; }

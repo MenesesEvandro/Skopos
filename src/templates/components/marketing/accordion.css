@@ -1,0 +1,129 @@
+.{{s-}}accordion-item {
+  border-bottom: 1px solid var(--{{s-}}stroke-dim);
+  position: relative;
+}
+.{{s-}}accordion-item:last-child { border-bottom: none; }
+
+.{{s-}}accordion-control {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+  width: 0;
+  height: 0;
+  margin: 0;
+  padding: 0;
+  appearance: none;
+  left: -9999px;
+}
+
+.{{s-}}accordion-header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--{{s-}}text-main);
+  text-align: left;
+  font-size: 1rem;
+  list-style: none;
+}
+
+.{{s-}}accordion-header::-webkit-details-marker {
+  display: none;
+}
+
+.{{s-}}accordion-header::marker {
+  display: none;
+}
+
+.{{s-}}accordion-icon {
+  display: inline-block;
+  width: 1.25rem;
+  height: 1.25rem;
+  line-height: 1.25rem;
+  text-align: center;
+  font-size: 0; /* hide raw text */
+  position: relative;
+  transition: transform 0.3s var(--{{s-}}ease-spring);
+}
+
+.{{s-}}accordion-icon::after {
+  content: '▾';
+  font-size: 1.25rem;
+  line-height: 1;
+  display: inline-block;
+  transform: rotate(0);
+  transition: transform 0.3s var(--{{s-}}ease-spring);
+  transform-origin: center center;
+}
+
+/* O Segredo da Animação de Altura */
+.{{s-}}accordion-content {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s var(--{{s-}}ease-spring);
+}
+
+.{{s-}}accordion-inner {
+  overflow: hidden;
+  color: var(--{{s-}}text-muted);
+}
+
+/* Estado Aberto */
+.{{s-}}accordion-open .{{s-}}accordion-content,
+.{{s-}}accordion-default .{{s-}}accordion-item[open] .{{s-}}accordion-content {
+  grid-template-rows: 1fr;
+}
+
+.{{s-}}accordion-single .{{s-}}accordion-control:checked + .{{s-}}accordion-header + .{{s-}}accordion-content {
+  grid-template-rows: 1fr;
+}
+
+.{{s-}}accordion-single .{{s-}}accordion-content {
+  max-height: 0;
+  opacity: 0;
+  visibility: hidden;
+  overflow: hidden;
+  transition: max-height 0.3s var(--{{s-}}ease-spring), opacity 0.2s ease;
+}
+
+.{{s-}}accordion-single .{{s-}}accordion-control:checked + .{{s-}}accordion-header + .{{s-}}accordion-content {
+  max-height: 20rem;
+  opacity: 1;
+  visibility: visible;
+}
+
+.{{s-}}accordion-open .{{s-}}accordion-icon,
+.{{s-}}accordion-default .{{s-}}accordion-item[open] .{{s-}}accordion-icon {
+  transform: rotate(180deg);
+}
+
+.{{s-}}accordion-single .{{s-}}accordion-control:checked + .{{s-}}accordion-header .{{s-}}accordion-icon {
+  transform: rotate(180deg);
+}
+
+/* Espaçamento interno opcional quando aberto */
+.{{s-}}accordion-open .{{s-}}accordion-inner,
+.{{s-}}accordion-default .{{s-}}accordion-item[open] .{{s-}}accordion-inner {
+  padding-bottom: 1rem;
+}
+
+.{{s-}}accordion-single .{{s-}}accordion-control:checked + .{{s-}}accordion-header + .{{s-}}accordion-content .{{s-}}accordion-inner {
+  padding-bottom: 1rem;
+}
+
+/* Cor diferenciada para header ativo (opcional) */
+.{{s-}}accordion-open .{{s-}}accordion-header,
+.{{s-}}accordion-default .{{s-}}accordion-item[open] .{{s-}}accordion-header {
+  color: var(--{{s-}}brand);
+  font-weight: bold;
+}
+
+.{{s-}}accordion-single .{{s-}}accordion-control:checked + .{{s-}}accordion-header {
+  color: var(--{{s-}}brand);
+  font-weight: bold;
+}

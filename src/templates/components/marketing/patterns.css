@@ -1,0 +1,33 @@
+/* ═══════════════════════════════════════════════════════════
+   BACKGROUD PATTERNS
+   Dots, Lines, Grid
+   ═══════════════════════════════════════════════════════════ */
+
+/* --- Dot Pattern --- */
+.{{s-}}bg-dots {
+    background-image: radial-gradient(var(--{{s-}}content-muted) 1px, transparent 1px);
+    background-size: 20px 20px;
+    opacity: 0.3;
+}
+
+/* --- Line Pattern --- */
+.{{s-}}bg-lines {
+    background-image: repeating-linear-gradient(
+        45deg,
+        var(--{{s-}}content-muted) 0,
+        var(--{{s-}}content-muted) 1px,
+        transparent 0,
+        transparent 50%
+    );
+    background-size: 10px 10px;
+    opacity: 0.3;
+}
+
+/* --- Grid Pattern --- */
+.{{s-}}bg-grid {
+    background-size: 40px 40px;
+    background-image:
+        linear-gradient(to right, var(--{{s-}}content-muted) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--{{s-}}content-muted) 1px, transparent 1px);
+    opacity: 0.3;
+}

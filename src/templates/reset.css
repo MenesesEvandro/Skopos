@@ -1,0 +1,172 @@
+/* ═══════════════════════════════════════════════════════════
+   SKOPOS MODERN RESET
+   Aggressive normalization for consistent cross-browser rendering.
+   ═══════════════════════════════════════════════════════════ */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    border-width: 0;
+    /* Tailwind style border reset */
+    border-style: solid;
+    border-color: currentColor;
+}
+
+* {
+    margin: 0;
+}
+
+html,
+body {
+    height: 100%;
+}
+
+body {
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+:root {
+    --v-brand: var(--brand);
+    --v-brand-dim: var(--brand-dim);
+    --v-brand-subtle: var(--brand-subtle);
+    --v-secondary: var(--secondary);
+    --v-success: var(--success);
+    --v-success-dim: var(--success-dim);
+    --v-warning: var(--warning);
+    --v-warning-dim: var(--warning-dim);
+    --v-danger: var(--danger);
+    --v-danger-dim: var(--danger-dim);
+    --v-info: var(--info);
+    --v-info-dim: var(--info-dim);
+    --v-neutral: var(--neutral);
+    --v-text-main: var(--text-main);
+    --v-text-muted: var(--text-muted);
+    --v-text-faint: var(--text-faint);
+    --v-text-on-brand: var(--text-on-brand);
+    --v-text-on-success: var(--text-on-success);
+    --v-text-on-warning: var(--text-on-warning);
+    --v-text-on-danger: var(--text-on-danger);
+    --v-text-on-info: var(--text-on-info);
+    --v-text-on-neutral: var(--text-on-neutral);
+    --v-content-main: var(--content-main);
+    --v-content-muted: var(--content-muted);
+    --v-content-faint: var(--content-faint);
+    --v-surface: var(--surface);
+    --v-surface-dim: var(--surface-dim);
+    --v-surface-subtle: var(--surface-subtle);
+    --v-surface-sunken: var(--surface-sunken);
+    --v-surface-elevated: var(--surface-elevated);
+    --v-stroke-dim: var(--stroke-dim);
+    --v-stroke-light: var(--stroke-light);
+    --v-stroke-strong: var(--stroke-strong);
+    --v-radius: var(--radius);
+    --v-radius-sm: var(--radius-sm);
+    --v-radius-md: var(--radius-md);
+    --v-radius-lg: var(--radius-lg);
+    --v-shadow-sm: var(--shadow-sm);
+    --v-shadow-md: var(--shadow-md);
+    --v-shadow-lg: var(--shadow-lg);
+    --v-shadow-xl: var(--shadow-xl);
+    --v-elevation-1: var(--elevation-1);
+    --v-elevation-2: var(--elevation-2);
+    --v-elevation-3: var(--elevation-3);
+    --v-elevation-4: var(--elevation-4);
+    --v-elevation-5: var(--elevation-5);
+    --v-ease-spring: var(--ease-spring);
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+    display: block;
+    max-width: 100%;
+}
+
+input,
+button,
+textarea,
+select,
+optgroup {
+    font: inherit;
+    color: inherit;
+    letter-spacing: inherit;
+    background-color: transparent;
+}
+
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    overflow-wrap: break-word;
+}
+
+#root,
+#__next {
+    isolation: isolate;
+}
+
+button,
+[type='button'],
+[type='reset'],
+[type='submit'] {
+    appearance: button;
+    -webkit-appearance: button;
+    /* 1 */
+    background-color: transparent;
+    /* 2 */
+    background-image: none;
+    /* 2 */
+    padding: 0;
+    /* 3 */
+    margin: 0;
+    /* 3 */
+    border: 0;
+    /* 3 */
+    cursor: pointer;
+    /* 4 */
+}
+
+ol,
+ul,
+menu {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+textarea {
+    resize: vertical;
+}
+
+/* Remove spinners from number inputs */
+input[type='number']::-webkit-outer-spin-button,
+input[type='number']::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+input[type='number'] {
+    -moz-appearance: textfield;
+}
+
+table {
+    border-collapse: collapse;
+    border-spacing: 0;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}

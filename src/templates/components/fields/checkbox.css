@@ -1,0 +1,89 @@
+/* ============================================
+   CHECKBOX - Custom Animated Checkbox
+   Uses fields-base.css for common patterns
+   ============================================ */
+
+.{{s-}}checkbox-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  font-size: 0.875rem;
+  color: var(--{{s-}}content-main);
+  user-select: none;
+}
+
+.{{s-}}checkbox {
+  appearance: none;
+  -webkit-appearance: none;
+  width: var(--{{s-}}check-size);
+  height: var(--{{s-}}check-size);
+  background-color: var(--{{s-}}surface-sunken);
+  border: 1px solid var(--{{s-}}stroke-dim);
+  border-radius: 0.25rem;
+  display: grid;
+  place-content: center;
+  transition: var(--{{s-}}field-transition-fast);
+  margin: 0;
+  cursor: pointer;
+  flex-shrink: 0;
+  box-shadow: none;
+}
+
+/* O "V" (Checkmark) */
+.{{s-}}checkbox::before {
+  content: "";
+  width: 0.625rem;
+  height: 0.375rem;
+  transform: scale(0);
+  transition: transform 0.2s var(--{{s-}}ease-spring);
+  background-color: var(--{{s-}}text-on-brand);
+  transform-origin: center;
+  /* Clip-path para desenhar o V */
+  clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+}
+
+/* Estado: Checked */
+.{{s-}}checkbox:checked {
+  background-color: var(--{{s-}}brand);
+  border-color: var(--{{s-}}brand);
+  outline: none;
+  box-shadow: none;
+}
+
+.{{s-}}checkbox:checked::before {
+  transform: scale(1);
+}
+
+/* Estado: Hover */
+.{{s-}}checkbox:hover:not(:disabled) {
+  border-color: var(--{{s-}}brand);
+}
+
+.{{s-}}checkbox:checked:hover {
+  filter: brightness(1.1);
+}
+
+/* Estado: Focus */
+.{{s-}}checkbox:focus-visible {
+  outline: 2px solid var(--{{s-}}brand);
+  outline-offset: 3px;
+}
+
+/* Estado: Disabled */
+.{{s-}}checkbox:disabled {
+  background-color: var(--{{s-}}surface-sunken);
+  border-color: var(--{{s-}}stroke-dim);
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.{{s-}}checkbox:checked:disabled {
+  background-color: var(--{{s-}}content-muted);
+  border-color: var(--{{s-}}content-muted);
+}
+
+.{{s-}}checkbox-label:has(> :disabled) {
+  color: var(--{{s-}}content-muted);
+  cursor: not-allowed;
+}

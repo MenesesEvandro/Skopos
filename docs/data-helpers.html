@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Data Helpers - Skopos Docs</title>
+  <link rel="stylesheet" href="../dist/skopos.min.css">
+  <style>
+    body { background: var(--canvas, #f8fafc); }
+    .doc-shell { max-width: 1100px; margin: 0 auto; padding: 2.5rem 1.5rem 4rem; }
+    .doc-hero { display: grid; gap: 1.5rem; }
+    .doc-grid { display: grid; gap: 1.5rem; }
+    .doc-section { padding: 1.5rem; border-radius: var(--radius); background: var(--surface, #fff); border: 1px solid var(--stroke-dim, #e5e7eb); box-shadow: var(--shadow-sm, 0 1px 2px rgba(0,0,0,0.04)); }
+    .doc-row { display: flex; flex-wrap: wrap; gap: 1.25rem; align-items: flex-start; }
+    .doc-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+    .doc-col { display: grid; gap: 0.75rem; }
+    .doc-label { font-size: 0.85rem; color: var(--content-muted, #6b7280); text-transform: uppercase; letter-spacing: 0.08em; }
+    pre { background: #0b1220; color: #e5e7eb; padding: 1rem; border-radius: 0.75rem; overflow-x: auto; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; font-size: 0.9rem; }
+    .doc-note { background: rgba(15, 23, 42, 0.03); border-left: 4px solid var(--brand); padding: 0.75rem 1rem; border-radius: 0.75rem; }
+  </style>
+</head>
+<body class="text-content-main font-sans antialiased">
+  <main class="doc-shell">
+    <header class="doc-hero">
+      <div class="doc-section">
+        <div class="doc-label">Components</div>
+        <h1 class="text-3xl font-extrabold">Data Helpers</h1>
+        <p class="text-content-muted">Lightweight UI helpers for stats, key-value lists, trends, and tag clouds. All components live in the same stylesheet.</p>
+        <div class="doc-actions">
+          <button class="btn btn-outline btn-sm" type="button" id="doc-theme-toggle">Toggle theme</button>
+        </div>
+      </div>
+      <div class="doc-section">
+        <div class="doc-label">Quick Start</div>
+        <div class="doc-row" style="width: 100%;">
+          <div class="stat-row">
+            <div class="stat-icon">%</div>
+            <div class="stat-content">
+              <div class="stat-label">Conversion</div>
+              <div class="stat-value">3.2%</div>
+            </div>
+            <span class="trend trend-up">+0.4%</span>
+          </div>
+          <div class="stat-row">
+            <div class="stat-icon">$</div>
+            <div class="stat-content">
+              <div class="stat-label">MRR</div>
+              <div class="stat-value">$42,800</div>
+            </div>
+            <span class="trend trend-down">-1.1%</span>
+          </div>
+        </div>
+        <pre class="mt-2"><code>&lt;div class="stat-row"&gt;
+  &lt;div class="stat-icon"&gt;%&lt;/div&gt;
+  &lt;div class="stat-content"&gt;
+    &lt;div class="stat-label"&gt;Conversion&lt;/div&gt;
+    &lt;div class="stat-value"&gt;3.2%&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;span class="trend trend-up"&gt;+0.4%&lt;/span&gt;
+&lt;/div&gt;</code></pre>
+      </div>
+    </header>
+
+    <section class="doc-grid" style="margin-top: 2rem;">
+      <div class="doc-section">
+        <div class="doc-label">Stat Row</div>
+        <div class="doc-col">
+          <div class="stat-row">
+            <div class="stat-icon">&#128202;</div>
+            <div class="stat-content">
+              <div class="stat-label">Sessions</div>
+              <div class="stat-value">128k</div>
+            </div>
+            <span class="trend trend-neutral">0.0%</span>
+          </div>
+          <pre class="mt-2"><code>&lt;span class="trend trend-neutral"&gt;0.0%&lt;/span&gt;</code></pre>
+        </div>
+      </div>
+
+      <div class="doc-section">
+        <div class="doc-label">Trend Variants</div>
+        <div class="doc-row">
+          <span class="trend trend-up">+12.4%</span>
+          <span class="trend trend-down">-2.1%</span>
+          <span class="trend trend-neutral">0.0%</span>
+        </div>
+        <pre class="mt-2"><code>&lt;span class="trend trend-up"&gt;+12.4%&lt;/span&gt;</code></pre>
+      </div>
+
+      <div class="doc-section">
+        <div class="doc-label">Key-Value List</div>
+        <div class="doc-row">
+          <div class="card" style="min-width: 260px;">
+            <div class="card-body space-y-3">
+              <div class="font-semibold">Key values</div>
+              <div class="kv-list">
+                <div class="kv-item">
+                  <span class="kv-key">Plan</span>
+                  <span class="kv-value">Pro</span>
+                </div>
+                <div class="kv-item">
+                  <span class="kv-key">Region</span>
+                  <span class="kv-value">LATAM</span>
+                </div>
+                <div class="kv-item">
+                  <span class="kv-key">Seats</span>
+                  <span class="kv-value">24</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <pre class="mt-2"><code>&lt;div class="kv-item"&gt;
+  &lt;span class="kv-key"&gt;Plan&lt;/span&gt;
+  &lt;span class="kv-value"&gt;Pro&lt;/span&gt;
+&lt;/div&gt;</code></pre>
+      </div>
+
+      <div class="doc-section">
+        <div class="doc-label">Tag Cloud</div>
+        <div class="doc-row">
+          <div class="tag-cloud">
+            <span class="tag">Analytics</span>
+            <span class="tag">Billing</span>
+            <span class="tag">Security</span>
+            <span class="tag">Onboarding</span>
+            <span class="tag">Support</span>
+          </div>
+        </div>
+        <pre class="mt-2"><code>&lt;div class="tag-cloud"&gt;
+  &lt;span class="tag"&gt;Analytics&lt;/span&gt;
+&lt;/div&gt;</code></pre>
+      </div>
+
+      <div class="doc-section">
+        <div class="doc-label">Stat Card</div>
+        <div class="doc-row">
+          <div class="stat-card" style="min-width: 240px;">
+            <div class="stat-card-header">
+              <div>
+                <div class="stat-label">Active users</div>
+                <div class="stat-value">24.8k</div>
+              </div>
+              <div class="stat-icon">&#128640;</div>
+            </div>
+            <span class="trend trend-up">+3.4%</span>
+          </div>
+        </div>
+        <pre class="mt-2"><code>&lt;div class="stat-card"&gt;
+  &lt;div class="stat-card-header"&gt;...&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+      </div>
+
+      <div class="doc-section">
+        <div class="doc-label">Accessibility</div>
+        <div class="doc-col">
+          <p class="text-content-muted">Keep labels visible for stats and trends. Avoid relying only on color to convey direction.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+    <script src="./theme-toggle.js"></script>
+</body>
+</html>

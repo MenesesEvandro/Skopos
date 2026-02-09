@@ -1,0 +1,108 @@
+/* ═══════════════════════════════════════════════════════════
+   SPEED DIAL (FAB)
+   ═══════════════════════════════════════════════════════════ */
+
+.{{s-}}speed-dial {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  z-index: 100;
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  gap: 1rem;
+}
+
+.{{s-}}speed-dial-trigger {
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  background: var(--{{s-}}brand, #6366f1);
+  color: var(--{{s-}}text-on-brand, white);
+  border: none;
+  box-shadow: var(--{{s-}}shadow-lg);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.{{s-}}speed-dial-trigger:hover {
+  transform: scale(1.1);
+}
+
+.{{s-}}speed-dial-actions {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 0.75rem;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(20px);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.{{s-}}speed-dial:hover .{{s-}}speed-dial-actions,
+.{{s-}}speed-dial-trigger:focus + .{{s-}}speed-dial-actions,
+.{{s-}}speed-dial-actions:focus-within {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* Rotate trigger icon on open */
+.{{s-}}speed-dial:hover .{{s-}}speed-dial-trigger,
+.{{s-}}speed-dial-trigger:focus,
+.{{s-}}speed-dial-actions:focus-within ~ .{{s-}}speed-dial-trigger {
+  transform: rotate(45deg);
+}
+
+.{{s-}}speed-dial-action {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background: var(--{{s-}}surface, white);
+  color: var(--{{s-}}content-main, #334155);
+  border: 1px solid var(--{{s-}}stroke-dim, #e2e8f0);
+  box-shadow: var(--{{s-}}shadow-md);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  position: relative;
+}
+
+.{{s-}}speed-dial-action:hover {
+  background: var(--{{s-}}surface-dim, #f1f5f9);
+  color: var(--{{s-}}brand, #6366f1);
+  border-color: var(--{{s-}}brand, #6366f1);
+  transform: scale(1.1);
+}
+
+/* Tooltips */
+.{{s-}}speed-dial-action::before {
+  content: attr(data-label);
+  position: absolute;
+  right: 130%;
+  top: 50%;
+  transform: translateY(-50%) translateX(10px);
+  background: var(--{{s-}}surface-dim, #1e293b);
+  color: var(--{{s-}}content-main, #f8fafc);
+  padding: 0.25rem 0.75rem;
+  border-radius: 0.25rem;
+  font-size: 0.875rem;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.2s;
+  pointer-events: none;
+  box-shadow: var(--{{s-}}shadow-sm);
+}
+
+.{{s-}}speed-dial-action:hover::before {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(-50%) translateX(0);
+}

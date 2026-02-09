@@ -1,0 +1,49 @@
+/* ═══════════════════════════════════════════════════════════
+   INPUT GROUP - Grouped Input Controls
+   ═══════════════════════════════════════════════════════════ */
+
+.{{s-}}input-group {
+  display: flex;
+  width: 100%;
+  position: relative;
+}
+
+/* Elementos dentro do grupo perdem borda arredondada nas junções */
+.{{s-}}input-group > .{{s-}}input,
+.{{s-}}input-group > .{{s-}}btn,
+.{{s-}}input-group > .{{s-}}input-addon {
+  border-radius: 0;
+  position: relative;
+}
+
+.{{s-}}input-group > *:first-child {
+  border-top-left-radius: var(--{{s-}}radius);
+  border-bottom-left-radius: var(--{{s-}}radius);
+}
+
+.{{s-}}input-group > *:last-child {
+  border-top-right-radius: var(--{{s-}}radius);
+  border-bottom-right-radius: var(--{{s-}}radius);
+}
+
+/* O Addon (texto estático ex: "https://") */
+.{{s-}}input-addon {
+  display: flex;
+  align-items: center;
+  padding: 0 1rem;
+  background-color: var(--{{s-}}surface-dim);
+  border: 1px solid var(--{{s-}}stroke-dim);
+  color: var(--{{s-}}text-muted);
+  font-size: 0.875rem;
+  white-space: nowrap;
+}
+
+/* Correção de borda dupla - sobreposição lateral */
+.{{s-}}input-group > *:not(:first-child) {
+  margin-left: -1px;
+  z-index: 0;
+}
+
+.{{s-}}input-group > *:focus {
+  z-index: 10;
+}

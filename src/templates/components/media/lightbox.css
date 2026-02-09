@@ -1,0 +1,136 @@
+/* ═══════════════════════════════════════════════════════════
+   LIGHTBOX - Fullscreen Media
+   ═══════════════════════════════════════════════════════════ */
+
+.{{s-}}lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease;
+}
+
+/* Solid overlay as pseudo-element to ensure backdrop-filter covers full viewport */
+.{{s-}}lightbox::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-color: var(--{{s-}}content-faint);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  z-index: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  min-width: 100vw;
+  min-height: 100vh;
+}
+
+.{{s-}}lightbox-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  cursor: pointer;
+}
+
+.{{s-}}lightbox:target {
+  opacity: 1;
+  visibility: visible;
+}
+
+.{{s-}}lightbox-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.{{s-}}lightbox-content {
+  position: relative;
+  z-index: 10;
+  max-width: 90vw;
+  max-height: 90vh;
+  object-fit: contain;
+  transform: scale(0.9);
+  transition: transform 0.3s var(--{{s-}}ease-spring);
+  border-radius: var(--{{s-}}radius);
+}
+
+.{{s-}}lightbox:target .{{s-}}lightbox-content,
+.{{s-}}lightbox-open .{{s-}}lightbox-content {
+  transform: scale(1);
+}
+
+.{{s-}}lightbox-close {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  z-index: 40;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 2rem;
+  cursor: pointer;
+  opacity: 0.7;
+  transition: opacity 0.2s;
+  text-decoration: none;
+}
+
+.{{s-}}lightbox-close:hover {
+  opacity: 1;
+}
+
+.{{s-}}lightbox-caption {
+  position: absolute;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  color: white;
+  background-color: rgba(0, 0, 0, 0.5);
+  padding: 0.5rem 1rem;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  z-index: 30;
+}
+
+/* Navegação (setas) */
+.{{s-}}lightbox-nav {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  justify-content: space-between;
+  padding: 0 1.5rem;
+  pointer-events: auto;
+  z-index: 60;
+}
+
+.{{s-}}lightbox-nav-btn {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 9999px;
+  background-color: rgba(0, 0, 0, 0.55);
+  color: white;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  text-decoration: none;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(4px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  transition: background-color 0.2s ease, transform 0.2s var(--{{s-}}ease-spring);
+}
+
+.{{s-}}lightbox-nav-btn:hover {
+  background-color: rgba(0, 0, 0, 0.7);
+  transform: scale(1.05);
+}

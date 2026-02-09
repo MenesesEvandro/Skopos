@@ -1,0 +1,24 @@
+.{{s-}}input {
+    display: block;
+    width: 100%;
+    padding: var(--{{s-}}input-padding);
+    border-radius: var(--{{s-}}radius);
+    background-color: var(--{{s-}}surface-sunken);
+    color: var(--{{s-}}content-main);
+    border: 1px solid var(--{{s-}}stroke-dim);
+    transition: var(--{{s-}}field-transition);
+}
+.{{s-}}input:focus {
+    outline: none;
+    background-color: var(--{{s-}}surface);
+    border-color: var(--{{s-}}brand);
+    box-shadow: 0 0 0 1px var(--{{s-}}brand);
+}
+.{{s-}}input::placeholder {
+  color: var(--{{s-}}content-faint);
+}
+.{{s-}}input:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    background-color: var(--{{s-}}canvas);
+}

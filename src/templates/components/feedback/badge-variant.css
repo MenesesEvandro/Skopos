@@ -1,0 +1,27 @@
+/* Solid Variant for {{key}} */
+.{{s-}}badge-{{key}} {
+  background-color: var(--{{s-}}{{key}});
+  color: var(--{{s-}}text-on-{{key}});
+  border-color: var(--{{s-}}{{key}});
+}
+
+/* Outline Variant for {{key}} */
+.{{s-}}badge-outline.{{s-}}badge-{{key}} { 
+  background-color: transparent;
+  color: var(--{{s-}}{{key}}); 
+  border-color: var(--{{s-}}{{key}});
+}
+
+/* Soft Variant for {{key}} */
+.{{s-}}badge-soft.{{s-}}badge-{{key}} {
+  background-color: color-mix(in srgb, var(--{{s-}}{{key}}), transparent 85%);
+  color: var(--{{s-}}{{key}});
+  border-color: transparent;
+}
+
+/* Ghost Variant for {{key}} */
+.{{s-}}badge-ghost.{{s-}}badge-{{key}} {
+  background-color: transparent;
+  color: var(--{{s-}}{{key}});
+  border-color: transparent;
+}

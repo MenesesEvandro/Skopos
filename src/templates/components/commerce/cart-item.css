@@ -1,0 +1,59 @@
+/* ═══════════════════════════════════════════════════════════
+   CART ITEM
+   Summary row for checkout
+   ═══════════════════════════════════════════════════════════ */
+
+.{{s-}}cart-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    border: 1px solid var(--{{s-}}stroke-dim);
+    border-radius: var(--{{s-}}radius);
+    background-color: var(--{{s-}}surface);
+    transition: border-color 0.2s;
+}
+
+.{{s-}}cart-item:hover {
+    border-color: var(--{{s-}}stroke-strong);
+}
+
+.{{s-}}cart-thumb {
+    width: 4rem;
+    height: 4rem;
+    object-fit: cover;
+    border-radius: var(--{{s-}}radius);
+    background-color: var(--{{s-}}surface-dim);
+}
+
+.{{s-}}cart-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.{{s-}}cart-title {
+    font-weight: 600;
+    color: var(--{{s-}}content-main);
+    margin-bottom: 0.25rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.{{s-}}cart-variant {
+    font-size: 0.875rem;
+    color: var(--{{s-}}content-muted);
+}
+
+.{{s-}}cart-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.{{s-}}cart-price {
+    font-weight: 600;
+    color: var(--{{s-}}content-main);
+    text-align: right;
+    min-width: 4rem;
+}

@@ -1,0 +1,44 @@
+/* ═══════════════════════════════════════════════════════════
+   RATING DISPLAY - Static Stars
+   ═══════════════════════════════════════════════════════════ */
+
+.{{s-}}rating-display {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--{{s-}}warning);
+}
+
+.{{s-}}rating-stars {
+  position: relative;
+  display: inline-block;
+  font-size: 1.25rem;
+  line-height: 1;
+  letter-spacing: 0.1em;
+  color: transparent;
+  white-space: nowrap;
+}
+
+.{{s-}}rating-stars::before {
+  content: "★★★★★";
+  display: block;
+  color: var(--{{s-}}surface-dim);
+}
+
+.{{s-}}rating-stars::after {
+  content: "★★★★★";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--{{s-}}score, 0%);
+  overflow: hidden;
+  color: var(--{{s-}}warning);
+  white-space: nowrap;
+  display: block;
+}
+
+.{{s-}}rating-value {
+  font-weight: 700;
+  color: var(--{{s-}}text-main);
+  font-size: 0.875rem;
+}

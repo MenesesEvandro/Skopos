@@ -1,0 +1,72 @@
+/* ============================================
+   SWITCH - Toggle Switch Component
+   Uses fields-base.css for common patterns
+   ============================================ */
+
+.{{s-}}switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  user-select: none;
+  font-size: 0.875rem;
+  color: var(--{{s-}}content-main);
+}
+
+/* O input real fica invisível mas acessível */
+.{{s-}}switch-input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+/* O trilho (fundo) */
+.{{s-}}switch-track {
+  width: var(--{{s-}}switch-width);
+  height: var(--{{s-}}switch-height);
+  background-color: var(--{{s-}}surface-elevated);
+  border-radius: 9999px;
+  transition: background-color 0.3s var(--{{s-}}ease-spring);
+  position: relative;
+  border: 1px solid var(--{{s-}}stroke-strong);
+  flex-shrink: 0;
+}
+
+/* O botão (círculo) */
+.{{s-}}switch-thumb {
+  position: absolute;
+  top: calc((var(--{{s-}}switch-height) - var(--{{s-}}switch-thumb-size)) / 2);
+  left: 0.125rem;
+  width: var(--{{s-}}switch-thumb-size);
+  height: var(--{{s-}}switch-thumb-size);
+  background-color: var(--{{s-}}text-on-brand);
+  border-radius: 50%;
+  transition: transform 0.22s var(--{{s-}}ease-spring), left 0.22s var(--{{s-}}ease-spring);
+  box-shadow: 0 0.12rem 0.24rem rgba(2,6,23,0.12);
+}
+
+/* Estado: Checked (Ativado) */
+.{{s-}}switch-input:checked + .{{s-}}switch-track {
+  background-color: var(--{{s-}}brand);
+  border-color: var(--{{s-}}brand);
+}
+
+.{{s-}}switch-input:checked + .{{s-}}switch-track .{{s-}}switch-thumb {
+  transform: translateX(var(--{{s-}}switch-thumb-size));
+  background-color: var(--{{s-}}text-on-brand);
+}
+
+/* Estado: Focus (Acessibilidade) */
+.{{s-}}switch-input:focus-visible + .{{s-}}switch-track {
+  outline: 2px solid var(--{{s-}}brand);
+  outline-offset: 2px;
+}
+
+/* Disabled */
+.{{s-}}switch-input:disabled + .{{s-}}switch-track {
+    opacity: 0.6;
+    cursor: not-allowed;
+    background-color: var(--{{s-}}surface-sunken);
+}

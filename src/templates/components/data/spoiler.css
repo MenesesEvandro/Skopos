@@ -1,0 +1,19 @@
+/* ═══════════════════════════════════════════════════════════
+   SPOILER
+   Blur effect for hidden content
+   ═══════════════════════════════════════════════════════════ */
+
+.{{s-}}spoiler {
+    filter: blur(6px);
+    cursor: pointer;
+    user-select: none;
+    transition: filter 0.3s ease;
+    background-color: var(--{{s-}}surface-dim); /* Fallback/Hint */
+}
+
+.{{s-}}spoiler:hover,
+.{{s-}}spoiler:active,
+.{{s-}}spoiler.{{s-}}revealed {
+    filter: none;
+    user-select: text;
+}

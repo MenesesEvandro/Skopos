@@ -1,0 +1,44 @@
+/* ═══════════════════════════════════════════════════════════
+   RESULT - Feedback Status Screen
+   ═══════════════════════════════════════════════════════════ */
+
+.{{s-}}result {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 3rem 1.5rem;
+  background-color: var(--{{s-}}surface-elevated);
+  border-radius: var(--{{s-}}radius);
+}
+
+.{{s-}}result-icon {
+  font-size: 4rem;
+  margin-bottom: 1.5rem;
+  line-height: 1;
+}
+
+.{{s-}}result-success { color: var(--{{s-}}success); }
+.{{s-}}result-danger { color: var(--{{s-}}danger); }
+.{{s-}}result-warning { color: var(--{{s-}}warning); }
+.{{s-}}result-info { color: var(--{{s-}}brand); }
+
+.{{s-}}result-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--{{s-}}text-main);
+  margin-bottom: 0.75rem;
+}
+
+.{{s-}}result-desc {
+  font-size: 1rem;
+  color: var(--{{s-}}text-muted);
+  max-width: 24rem;
+  margin-bottom: 2rem;
+}
+
+.{{s-}}result-actions {
+  display: flex;
+  gap: 1rem;
+}

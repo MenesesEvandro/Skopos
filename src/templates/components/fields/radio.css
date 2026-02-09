@@ -1,0 +1,68 @@
+/* ============================================
+   RADIO - Custom Animated Radio Button
+   Uses fields-base.css for common patterns
+   ============================================ */
+
+.{{s-}}radio-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  font-size: 0.875rem;
+  color: var(--{{s-}}content-main);
+  user-select: none;
+}
+
+.{{s-}}radio {
+  appearance: none;
+  -webkit-appearance: none;
+  width: var(--{{s-}}check-size);
+  height: var(--{{s-}}check-size);
+  background-color: var(--{{s-}}surface-sunken);
+  border: 1px solid var(--{{s-}}stroke-dim);
+  border-radius: 50%;
+  display: grid;
+  place-content: center;
+  margin: 0;
+  transition: var(--{{s-}}field-transition);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+/* O "Ponto" interno */
+.{{s-}}radio::before {
+  content: "";
+  width: var(--{{s-}}check-inner-size);
+  height: var(--{{s-}}check-inner-size);
+  border-radius: 50%;
+  background-color: var(--{{s-}}text-on-brand);
+  transform: scale(0);
+  transition: transform 0.2s var(--{{s-}}ease-spring);
+}
+
+/* Estado: Checked */
+.{{s-}}radio:checked {
+  background-color: var(--{{s-}}brand);
+  border-color: var(--{{s-}}brand);
+}
+
+.{{s-}}radio:checked::before {
+  transform: scale(1);
+}
+
+/* Estado: Hover */
+.{{s-}}radio:hover:not(:disabled) {
+    border-color: var(--{{s-}}brand);
+}
+
+/* Estado: Focus */
+.{{s-}}radio:focus-visible {
+  outline: 2px solid var(--{{s-}}brand);
+  outline-offset: 2px;
+}
+
+/* Disabled */
+.{{s-}}radio:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}

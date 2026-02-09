@@ -1,0 +1,120 @@
+/* ═══════════════════════════════════════════════════════════
+   TIMELINE (ALTERNATE)
+   Center line, alternating steps
+   ═══════════════════════════════════════════════════════════ */
+
+.{{s-}}timeline-alt {
+    position: relative;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 2rem 0;
+}
+
+/* Center Line */
+.{{s-}}timeline-alt::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 2px;
+    background-color: var(--{{s-}}stroke-dim);
+    transform: translateX(-50%);
+}
+
+.{{s-}}timeline-item {
+    position: relative;
+    margin-bottom: 2rem;
+    width: 50%;
+    padding: 0 2rem;
+    box-sizing: border-box;
+}
+
+/* Odd items: Left side */
+.{{s-}}timeline-item:nth-child(odd) {
+    left: 0;
+    text-align: right;
+    padding-right: 3rem; /* Space for dot */
+}
+
+/* Even items: Right side */
+.{{s-}}timeline-item:nth-child(even) {
+    left: 50%;
+    text-align: left;
+    padding-left: 3rem; /* Space for dot */
+}
+
+/* The Dot on the center line */
+.{{s-}}timeline-item::after {
+    content: '';
+    position: absolute;
+    top: 0.5rem; /* Optical align with title */
+    width: 16px;
+    height: 16px;
+    background-color: var(--{{s-}}surface);
+    border: 3px solid var(--{{s-}}brand);
+    border-radius: 50%;
+    z-index: 1;
+}
+
+/* Dot position for odd (Left) items - should be on right edge of the item (center screen) */
+.{{s-}}timeline-item:nth-child(odd)::after {
+    right: -8px; /* Half width (16px) */
+    /* right: -10px adjusted for ::before width? No, -8px centers it on the line at width 0 or relative to padding */
+    right: -9px; /* 16px / 2 = 8, plus 1px for line width center align */
+}
+
+/* Dot position for even (Right) items - should be on left edge of the item (center screen) */
+.{{s-}}timeline-item:nth-child(even)::after {
+    left: -9px;
+}
+
+.{{s-}}timeline-date {
+    font-size: 0.875rem;
+    color: var(--{{s-}}content-muted);
+    margin-bottom: 0.5rem;
+    display: block;
+    font-weight: 600;
+}
+
+.{{s-}}timeline-card {
+    background-color: var(--{{s-}}surface);
+    border: 1px solid var(--{{s-}}stroke-dim);
+    padding: 1.5rem;
+    border-radius: var(--{{s-}}radius);
+    box-shadow: var(--{{s-}}shadow-sm);
+    text-align: left; /* Reset text align inside card for readability */
+}
+
+/* Arrows pointing to center */
+.{{s-}}timeline-card {
+    position: relative;
+}
+
+/* Arrow for Left Items (Pointing Right) */
+.{{s-}}timeline-item:nth-child(odd) .{{s-}}timeline-card::before {
+    content: '';
+    position: absolute;
+    top: 1rem;
+    right: -6px;
+    width: 12px;
+    height: 12px;
+    background-color: var(--{{s-}}surface);
+    border-top: 1px solid var(--{{s-}}stroke-dim);
+    border-right: 1px solid var(--{{s-}}stroke-dim);
+    transform: rotate(45deg);
+}
+
+/* Arrow for Right Items (Pointing Left) */
+.{{s-}}timeline-item:nth-child(even) .{{s-}}timeline-card::before {
+    content: '';
+    position: absolute;
+    top: 1rem;
+    left: -6px;
+    width: 12px;
+    height: 12px;
+    background-color: var(--{{s-}}surface);
+    border-bottom: 1px solid var(--{{s-}}stroke-dim);
+    border-left: 1px solid var(--{{s-}}stroke-dim);
+    transform: rotate(45deg);
+}
