@@ -15,7 +15,7 @@ Skopos is not just a CSS framework. It's a compiler that takes your **Brand DNA*
 ## 📦 Installation
 
 ```bash
-npm install skopos --save-dev
+npm install @menesesevandro/skopos --save-dev
 ```
 
 ## ⚡ Quick Start
