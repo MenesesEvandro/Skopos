@@ -1,0 +1,10 @@
+.DS_Store
+
+dist
+lib
+.npm-cache
+.skopos-cache
+node_modules
+coverage
+
+*.todo

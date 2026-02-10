@@ -1,10 +1,29 @@
+# Dependencies
+node_modules/
+
+# Turbo
+.turbo/
+
+# Builds
+dist/
+build/
+out/
+.next/
+.vite/
+
+# Cache
+.cache/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# OS / Editor
 .DS_Store
-
-dist
-lib
-.npm-cache
-.skopos-cache
-node_modules
-coverage
-
-*.todo
+Thumbs.db
+.vscode/
+.idea/

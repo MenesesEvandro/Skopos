@@ -5,7 +5,7 @@ import prettierConfig from 'eslint-config-prettier';
 
 export default tseslint.config(
     {
-        ignores: ['dist/**', 'lib/**', 'node_modules/**', 'scripts/**', 'skopos.config.js'],
+        ignores: ['**/dist/**', '**/lib/**', '**/node_modules/**', '**/coverage/**', '**/scripts/**', 'skopos.config.js', 'commitlint.config.js'],
     },
     eslint.configs.recommended,
     ...tseslint.configs.recommended,
