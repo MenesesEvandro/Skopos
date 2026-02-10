@@ -85,6 +85,7 @@ export interface SkoposConfig {
         customSteps?: number[]; // Custom spacing steps
     };
     radius: 'none' | 'subtle' | 'medium' | 'rounded' | 'pill';
+    radiusMap?: Record<string, string>;
     components: {
         include: 'all' | ComponentId[];
         prefix: string;

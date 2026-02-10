@@ -86,6 +86,13 @@ export default {
     },
     // Rounding: 'none' | 'subtle' | 'medium' | 'rounded' | 'pill'
     radius: 'medium',
+    radiusMap: {
+        none: '0px',
+        subtle: '0.125rem',
+        medium: '0.375rem',
+        rounded: '0.5rem',
+        pill: '9999px',
+    },
 
     /**
      * 7. COMPONENTS
