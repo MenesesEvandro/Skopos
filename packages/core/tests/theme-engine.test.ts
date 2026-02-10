@@ -44,7 +44,7 @@ describe('ThemeEngine', () => {
             // Should include some theme selectors
             const hasThemeSelectors = themeVars.some(
                 (v) =>
-                    v.includes("[data-v-theme='ocean']") || v.includes("[data-v-theme='forest']"),
+                    v.includes("[data-sk-theme='ocean']") || v.includes("[data-sk-theme='forest']"),
             );
             expect(hasThemeSelectors).toBe(true);
         });
@@ -52,7 +52,7 @@ describe('ThemeEngine', () => {
         it('should generate dark mode variants for themes when enabled', () => {
             const themeVars = engine.generateThemeVariables();
             const hasDarkSelectors = themeVars.some(
-                (v) => v.includes("[data-v-mode='dark']") || v.includes('.dark'),
+                (v) => v.includes("[data-sk-mode='dark']") || v.includes('.dark'),
             );
             expect(hasDarkSelectors).toBe(true);
         });
@@ -67,8 +67,8 @@ describe('ThemeEngine', () => {
 
         it('should include dark mode utilities', () => {
             const utilities = engine.generateThemeUtilities();
-            expect(utilities).toContain('[data-v-theme]');
-            expect(utilities).toContain("[data-v-mode='dark']");
+            expect(utilities).toContain('[data-sktheme]');
+            expect(utilities).toContain("[data-skmode='dark']");
         });
     });
 
@@ -85,7 +85,7 @@ describe('ThemeEngine', () => {
             const minimalEngine = new ThemeEngine(config);
             const themeVars = minimalEngine.generateThemeVariables();
 
-            const minimalTheme = themeVars.find((v) => v.includes("[data-v-theme='minimal']"));
+            const minimalTheme = themeVars.find((v) => v.includes("[data-sktheme='minimal']"));
             expect(minimalTheme).toBeDefined();
             expect(minimalTheme).toContain('--v-brand: #ff0000');
         });
@@ -100,7 +100,7 @@ describe('ThemeEngine', () => {
 
             // Should not include dark mode selectors
             const hasDarkSelectors = themeVars.some(
-                (v) => v.includes("[data-v-mode='dark']") || v.includes('.dark'),
+                (v) => v.includes("[data-skmode='dark']") || v.includes('.dark'),
             );
             expect(hasDarkSelectors).toBe(false);
         });

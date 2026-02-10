@@ -40,11 +40,14 @@
 }
 
 /* Classe para abrir (via JS toggle) */
+/* Classe para abrir (via JS toggle) */
+.{{s-}}modal-overlay[data-sk-state="open"],
 .{{s-}}modal-open {
   opacity: 1;
   visibility: visible;
 }
 
+.{{s-}}modal-overlay[data-sk-state="open"] .{{s-}}modal,
 .{{s-}}modal-open .{{s-}}modal {
   transform: scale(1);
   opacity: 1;

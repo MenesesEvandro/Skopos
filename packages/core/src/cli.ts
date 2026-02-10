@@ -520,12 +520,12 @@ const validateConfig = (config: SkoposConfig) => {
 };
 
 /**
- * Generate CSS from configuration.
+ * Generate CSS and Manifest from configuration.
  *
  * @param config - Skopos config.
- * @returns Generated CSS string.
+ * @returns Object with CSS and Manifest.
  */
-const generateCss = async (config: SkoposConfig): Promise<string> => {
+const generateCss = async (config: SkoposConfig): Promise<{ css: string; manifest: any }> => {
     logGray(`Generating CSS...`);
     const generator = new CssGenerator(config);
     return generator.generate();
@@ -791,6 +791,22 @@ const stripCss = (css: string) =>
         .replace(/\s?([{:;}])\s?/g, '$1');
 
 /**
+ * Save the runtime manifest.
+ *
+ * @param outputDir - Output directory.
+ * @param manifest - Manifest object.
+ */
+const saveRuntimeManifest = (outputDir: string, manifest: any) => {
+    const manifestPath = path.join(outputDir, 'skopos.manifest.json');
+    try {
+        fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 2));
+        logSuccess(path.relative(process.cwd(), manifestPath), JSON.stringify(manifest));
+    } catch {
+        logWarning('⚠️  Failed to save runtime manifest file.');
+    }
+};
+
+/**
  * Run a full CSS build from a config path.
  *
  * @param configPath - Path to the config file.
@@ -803,13 +819,17 @@ async function runBuild(configPath: string, isProd: boolean = false): Promise<bo
     try {
         const config = await loadConfig(configPath);
         validateConfig(config);
-        let css = await generateCss(config);
+
+        const result = await generateCss(config);
+        let css = result.css;
+        const manifest = result.manifest;
+
         css = await pruneCssIfNeeded(css, config, isProd);
 
         const { baseOutputPath, outputDir, baseFileName } = resolveOutputPaths(config);
         prepareOutputDir(outputDir);
 
-        // Track generated files for manifest
+        // Track generated files for internal manifest
         const generatedFiles: string[] = [];
 
         // Write readable CSS
@@ -849,7 +869,11 @@ async function runBuild(configPath: string, isProd: boolean = false): Promise<bo
             writeHashedOutput(hashCss, outputDir, baseFileName);
         }
 
-        // Save manifest
+        // Save runtime manifest
+        saveRuntimeManifest(outputDir, manifest);
+        generatedFiles.push('skopos.manifest.json');
+
+        // Save internal manifest for cleanup
         saveManifest(outputDir, generatedFiles);
 
         return true;

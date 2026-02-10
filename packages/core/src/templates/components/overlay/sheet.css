@@ -20,6 +20,7 @@
 }
 
 /* Classe de ativação */
+.{{s-}}sheet[data-sk-state="open"],
 .{{s-}}sheet-open {
   transform: translateY(0);
 }

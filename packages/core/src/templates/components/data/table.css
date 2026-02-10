@@ -10,6 +10,28 @@
   border-collapse: collapse;
   text-align: left;
   font-size: 0.875rem;
+  font-size: 0.875rem;
+}
+
+/* Sorting states */
+.{{s-}}table th[data-sk-sort] {
+  cursor: pointer;
+  user-select: none;
+}
+.{{s-}}table th[data-sk-sort="asc"]::after {
+  content: " ▲";
+  font-size: 0.7em;
+  margin-left: 0.25rem;
+}
+.{{s-}}table th[data-sk-sort="desc"]::after {
+  content: " ▼";
+  font-size: 0.7em;
+  margin-left: 0.25rem;
+}
+
+/* Selected state */
+.{{s-}}table tr[data-sk-state="selected"] td {
+  background-color: var(--{{s-}}surface-selected, rgba(0, 0, 0, 0.05));
 }
 
 .{{s-}}table th,

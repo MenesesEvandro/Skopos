@@ -19,6 +19,7 @@
   pointer-events: none;
 }
 
+.{{s-}}context-menu[data-sk-state="open"],
 .{{s-}}context-menu-open {
   opacity: 1;
   visibility: visible;

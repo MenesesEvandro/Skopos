@@ -129,7 +129,7 @@
     transition: opacity 0.2s ease, visibility 0.2s ease;
 }
 
-[data-v-theme="dark"] .{{s-}}loading-overlay {
+[data-sk-theme="dark"] .{{s-}}loading-overlay {
     background-color: rgba(0, 0, 0, 0.6);
 }
 

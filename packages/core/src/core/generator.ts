@@ -92,11 +92,11 @@ export class CssGenerator {
     }
 
     /**
-     * Generate the full CSS output.
+     * Generate the full CSS output and runtime manifest.
      *
-     * @returns Generated CSS string.
+     * @returns Object containing generated CSS string and manifest.
      */
-    public async generate(): Promise<string> {
+    public async generate(): Promise<{ css: string; manifest: any }> {
         try {
             logger.info('Starting CSS generation...');
 
@@ -108,8 +108,11 @@ export class CssGenerator {
 
             await this.pluginManager.executeAfterGenerate(output);
 
+            const manifest = await this.generateManifest(styles);
+            await this.pluginManager.executeOnManifestGenerated(manifest);
+
             logger.info('CSS generation completed successfully.');
-            return output;
+            return { css: output, manifest };
         } catch (error) {
             logger.error(error, 'CSS generation failed');
             throw error;
@@ -463,5 +466,41 @@ export class CssGenerator {
         );
 
         return cssParts.filter(Boolean).join('\n');
+    }
+
+    /**
+     * Generate the runtime manifest.
+     */
+    private async generateManifest(styles: CollectedStyles): Promise<any> {
+        // Sanitize config - remove plugins and complex objects
+        const { plugins, ...safeConfig } = this.config;
+
+        // Get Physics Constants
+        const physicsConstants = this.physicsEngine.getConstants();
+
+        // Get Scripts
+        const runtimeScripts = await this.pluginManager.getPluginRuntimeScripts();
+
+        return {
+            version: '1.0.0', // TODO: Get from package.json
+            generatedAt: new Date().toISOString(),
+            config: safeConfig,
+            physics: physicsConstants,
+            variables: {
+                // TODO: Map intent to value if needed, for now we rely on CSS vars
+            },
+            components: this.getEnabledComponents(),
+            scripts: runtimeScripts,
+        };
+    }
+
+    private getEnabledComponents(): string[] {
+        const include = this.config.components?.include || 'all';
+        if (include === 'all') {
+            return componentsRegistry.map((c) => c.id);
+        } else if (Array.isArray(include)) {
+            return Array.from(this.resolveDependencies(include));
+        }
+        return [];
     }
 }

@@ -40,8 +40,8 @@ Link the generated file and start using intent classes:
 ```html
 <link rel="stylesheet" href="./dist/skopos.min.css">
 
-<body class="v-bg-canvas v-text-main">
-  <button class="v-btn v-bg-brand v-shadow-2">
+<body class="bg-canvas text-main">
+  <button class="btn bg-brand shadow-2">
       Hello Skopos
   </button>
 </body>
@@ -58,7 +58,7 @@ npx skopos build --prod
 ## 🧩 Architecture
 - **ColorEngine**: Generates palettes from seeds using OKLCH.
 - **ElevationEngine**: Manages shadows (Light) and glows (Dark).
-- **PhysicsEngine**: Provides `var(--v-ease-spring)` for animations.
+- **PhysicsEngine**: Provides `var(--ease-spring)` for animations.
 - **AtmosphereEngine**: Manages texture noise and glassmorphism.
 
 ## 📄 License

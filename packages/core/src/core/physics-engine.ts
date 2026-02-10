@@ -173,4 +173,18 @@ export class PhysicsEngine {
                 };
         }
     }
+    /**
+     * Get raw physics constants for runtime usage.
+     *
+     * @returns Object containing easing and duration values.
+     */
+    public getConstants(): {
+        easing: { spring: string; bounce: string };
+        durations: Record<string, string>;
+    } {
+        return {
+            easing: this.getEasingValues(),
+            durations: this.getDurationValues(),
+        };
+    }
 }

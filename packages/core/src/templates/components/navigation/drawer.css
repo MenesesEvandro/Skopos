@@ -68,17 +68,22 @@
 }
 
 /* Estado: Aberto */
+/* Estado: Aberto */
+.{{s-}}drawer-overlay[data-sk-state="open"],
 .{{s-}}drawer-open {
   opacity: 1;
   visibility: visible;
 }
 
 /* Abrir drawers laterais (left/right) */
+.{{s-}}drawer-overlay[data-sk-state="open"] .{{s-}}drawer:not(.{{s-}}drawer-top):not(.{{s-}}drawer-bottom),
 .{{s-}}drawer-open .{{s-}}drawer:not(.{{s-}}drawer-top):not(.{{s-}}drawer-bottom) {
   transform: translateX(0);
 }
 
 /* Abrir drawers verticais (top/bottom) */
+.{{s-}}drawer-overlay[data-sk-state="open"] .{{s-}}drawer-top,
+.{{s-}}drawer-overlay[data-sk-state="open"] .{{s-}}drawer-bottom,
 .{{s-}}drawer-open .{{s-}}drawer-top,
 .{{s-}}drawer-open .{{s-}}drawer-bottom {
   transform: translateY(0);
