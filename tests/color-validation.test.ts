@@ -29,8 +29,11 @@ describe('Color Validation', () => {
         });
 
         it('should handle edge cases', () => {
+            // eslint-disable-next-line @typescript-eslint/no-explicit-any
             expect(isValidHexColor(null as any)).toBe(false);
+            // eslint-disable-next-line @typescript-eslint/no-explicit-any
             expect(isValidHexColor(undefined as any)).toBe(false);
+            // eslint-disable-next-line @typescript-eslint/no-explicit-any
             expect(isValidHexColor(123 as any)).toBe(false);
         });
     });

@@ -71,6 +71,7 @@ describe('Dark Variant Generation', () => {
 
     describe('getLuminanceCurveFormula', () => {
         it('should return default formula for unknown curve', () => {
+            // eslint-disable-next-line @typescript-eslint/no-explicit-any
             const result = getLuminanceCurveFormula('unknown' as any);
             expect(result).toEqual({
                 lightnessMultiplier: 0.5,

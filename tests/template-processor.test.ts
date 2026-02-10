@@ -7,6 +7,7 @@ import path from 'path';
 // Mock configuration
 const mockConfig = {
     components: { prefix: 'v' },
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
 } as any;
 
 describe('TemplateProcessor', () => {
@@ -48,6 +49,7 @@ describe('TemplateProcessor', () => {
         });
 
         it('should handle empty prefix', () => {
+            // eslint-disable-next-line @typescript-eslint/no-explicit-any
             const configWithoutPrefix = { components: {} } as any;
             const processorNoPrefix = new TemplateProcessor(configWithoutPrefix);
 

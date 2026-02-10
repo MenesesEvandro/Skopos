@@ -29,6 +29,7 @@ const mockConfig = {
         },
     },
     components: { prefix: 'v' },
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
 } as any;
 
 describe('ThemeEngine', () => {

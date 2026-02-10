@@ -21,7 +21,7 @@ describe('Auto Neutral Generation', () => {
                 { brand: '#8b5cf6', name: 'purple' },
             ];
 
-            testCases.forEach(({ brand, name }) => {
+            testCases.forEach(({ brand, name: _name }) => {
                 const result = generateAutoNeutral(brand, '#64748b', 0.02);
                 expect(result).toMatch(/^#[0-9a-f]{6}$/i);
                 // Should be different from brand color
