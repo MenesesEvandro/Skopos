@@ -25,8 +25,14 @@
     "url": "https://github.com/MenesesEvandro/Skopos.git"
   },
   "exports": {
-    ".": "./lib/cli.js",
-    "./config": "./lib/config/types.js"
+    ".": {
+      "types": "./lib/cli.d.ts",
+      "default": "./lib/cli.js"
+    },
+    "./config": {
+      "types": "./lib/config/types.d.ts",
+      "default": "./lib/config/types.js"
+    }
   },
   "type": "module",
   "files": [

@@ -1,12 +1,39 @@
 {
   "name": "@menesesevandro/skopos-runtime",
   "version": "1.0.0",
-  "main": "index.js",
-  "license": "MIT",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+  "description": "Headless JavaScript runtime for Skopos components - manages state attributes and interactive behavior",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": "./dist/index.js",
+    "./data-table": "./dist/components/data-table.js",
+    "./overlay": "./dist/components/overlay.js",
+    "./toast": "./dist/components/toast.js"
   },
-  "dependencies": {
-    "@menesesevandro/skopos": "workspace:*"
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "test": "npx vitest run",
+    "test:watch": "npx vitest --watch",
+    "test:coverage": "npx vitest run --coverage"
+  },
+  "keywords": [
+    "skopos",
+    "headless",
+    "runtime",
+    "accessibility",
+    "vanilla-js"
+  ],
+  "license": "MIT",
+  "peerDependencies": {
+    "@menesesevandro/skopos": "1.0.0"
+  },
+  "devDependencies": {
+    "@menesesevandro/skopos": "workspace:*",
+    "@vitest/coverage-v8": "^4.0.18",
+    "jsdom": "^28.0.0",
+    "typescript": "^5.0.0",
+    "vitest": "^4.0.18"
   }
 }
