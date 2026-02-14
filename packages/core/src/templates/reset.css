@@ -3,6 +3,9 @@
    Aggressive normalization for consistent cross-browser rendering.
    ═══════════════════════════════════════════════════════════ */
 
+@layer reset, intents, roles, layout, motion, atmosphere-intents;
+
+@layer reset {
 *,
 *::before,
 *::after {
@@ -169,4 +172,5 @@ table {
 :focus-visible {
     outline: 2px solid currentColor;
     outline-offset: 2px;
+}
 }

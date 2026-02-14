@@ -1,0 +1,85 @@
+@layer intents {
+  :root {
+    --{{s-}}intent-space-inline: calc(var(--{{s-}}base-unit, 0.25rem) * 3);
+    --{{s-}}intent-space-block: calc(var(--{{s-}}base-unit, 0.25rem) * 2);
+    --{{s-}}intent-radius: var(--{{s-}}radius);
+    --{{s-}}intent-accent: var(--{{s-}}accent, var(--{{s-}}brand));
+    --{{s-}}intent-on-accent: var(--{{s-}}text-on-brand);
+  }
+
+  :where(.{{s-}}bg-canvas) {
+    --{{s-}}intent-bg-color: var(--{{s-}}canvas);
+    background-color: var(--{{s-}}intent-bg-color);
+  }
+
+  :where(.{{s-}}bg-surface) {
+    --{{s-}}intent-bg-color: var(--{{s-}}surface);
+    background-color: var(--{{s-}}intent-bg-color);
+  }
+
+  :where(.{{s-}}bg-surface-elevated) {
+    --{{s-}}intent-bg-color: var(--{{s-}}surface-elevated);
+    background-color: var(--{{s-}}intent-bg-color);
+  }
+
+  :where(.{{s-}}bg-surface-sunken) {
+    --{{s-}}intent-bg-color: var(--{{s-}}surface-sunken);
+    background-color: var(--{{s-}}intent-bg-color);
+  }
+
+  :where(.{{s-}}text-content-main) {
+    --{{s-}}intent-fg-color: var(--{{s-}}content-main);
+    color: var(--{{s-}}intent-fg-color);
+  }
+
+  :where(.{{s-}}text-content-muted) {
+    --{{s-}}intent-fg-color: var(--{{s-}}content-muted);
+    color: var(--{{s-}}intent-fg-color);
+  }
+
+  :where(.{{s-}}text-content-faint) {
+    --{{s-}}intent-fg-color: var(--{{s-}}content-faint);
+    color: var(--{{s-}}intent-fg-color);
+  }
+
+  :where(.{{s-}}text-inverse) {
+    --{{s-}}intent-fg-color: var(--{{s-}}canvas);
+    color: var(--{{s-}}intent-fg-color);
+  }
+
+  :where(.{{s-}}border-stroke-dim) {
+    --{{s-}}intent-border-color: var(--{{s-}}stroke-dim);
+    border-color: var(--{{s-}}intent-border-color);
+  }
+
+  :where(.{{s-}}border-stroke-strong) {
+    --{{s-}}intent-border-color: var(--{{s-}}stroke-strong);
+    border-color: var(--{{s-}}intent-border-color);
+  }
+
+  :where(.{{s-}}bg-accent) {
+    --{{s-}}intent-bg-color: var(--{{s-}}intent-accent);
+    --{{s-}}intent-fg-color: var(--{{s-}}intent-on-accent);
+    --{{s-}}intent-border-color: var(--{{s-}}intent-accent);
+    background-color: var(--{{s-}}intent-bg-color);
+    color: var(--{{s-}}intent-fg-color);
+  }
+
+  :where(.{{s-}}text-accent) {
+    --{{s-}}intent-fg-color: var(--{{s-}}intent-accent);
+    color: var(--{{s-}}intent-fg-color);
+  }
+
+  :where(.{{s-}}border-accent) {
+    --{{s-}}intent-border-color: var(--{{s-}}intent-accent);
+    border-color: var(--{{s-}}intent-border-color);
+  }
+
+  /* Philosophy alias: purpose before appearance. */
+  :where(.{{s-}}bg-main) {
+    --{{s-}}intent-bg-color: var(--{{s-}}surface);
+    --{{s-}}intent-fg-color: var(--{{s-}}content-main);
+    background-color: var(--{{s-}}intent-bg-color);
+    color: var(--{{s-}}intent-fg-color);
+  }
+}

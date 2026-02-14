@@ -18,7 +18,7 @@ Skopos is not just a CSS framework. It's a compiler that takes your **Brand DNA*
 npm install @menesesevandro/skopos --save-dev
 ```
 
-## ⚡ Quick Start
+## ⚡ Quick Start (Intent Core)
 
 ### 1. Initialize
 Create the configuration file with default seeds:
@@ -35,17 +35,27 @@ npx skopos watch
 ```
 
 ### 3. Use in HTML
-Link the generated file and start using intent classes:
+Link the generated file and use semantic intents and roles:
 
 ```html
 <link rel="stylesheet" href="./dist/skopos.min.css">
 
-<body class="bg-canvas text-main">
-  <button class="btn bg-brand shadow-2">
-      Hello Skopos
-  </button>
+<body class="bg-canvas text-content-main">
+  <main class="stack atmosphere-paper">
+    <section class="surface bg-surface border-stroke-dim">
+      <h1 class="text-content-main">Hello Skopos</h1>
+      <p class="text-content-muted">Declare why, not how.</p>
+      <button class="btn bg-accent">Action</button>
+    </section>
+  </main>
 </body>
 ```
+
+## ⚠️ Breaking Change
+Core now ships in **intent-first mode**:
+- Legacy utility/component CSS is no longer emitted by default.
+- Public API is semantic (`bg-surface`, `text-content-main`, `btn`, `field`, `stack`, etc.).
+- Interaction visuals are derived from native states (`:focus-visible`, `:disabled`, `aria-*`).
 
 ## 🛠 Production Build
 When you are ready to ship, use the `--prod` flag. This will scan your HTML/JS files and remove unused CSS.

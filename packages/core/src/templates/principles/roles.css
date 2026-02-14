@@ -1,0 +1,138 @@
+@layer roles {
+  :root {
+    --{{s-}}role-inline-padding: calc(var(--{{s-}}base-unit, 0.25rem) * 3);
+    --{{s-}}role-block-padding: calc(var(--{{s-}}base-unit, 0.25rem) * 2);
+    --{{s-}}role-gap: calc(var(--{{s-}}base-unit, 0.25rem) * 2);
+    --{{s-}}role-focus-ring: 2px;
+    --{{s-}}role-btn-min-block-size: calc(var(--{{s-}}base-unit, 0.25rem) * 10);
+    --{{s-}}role-elevation-rest: var(--{{s-}}elevation-1);
+    --{{s-}}role-elevation-hover: var(--{{s-}}elevation-2);
+    --{{s-}}role-elevation-press: var(--{{s-}}elevation-0);
+    --{{s-}}role-hover-shift: calc(var(--{{s-}}base-unit, 0.25rem) * -0.5);
+  }
+
+  :where(.{{s-}}btn, [data-sk-role="btn"]) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-block-size: var(--{{s-}}role-btn-min-block-size);
+    gap: var(--{{s-}}role-gap);
+    padding-inline: var(--{{s-}}role-inline-padding);
+    padding-block: var(--{{s-}}role-block-padding);
+    border-radius: var(--{{s-}}radius);
+    border: 1px solid var(--{{s-}}intent-border-color, var(--{{s-}}stroke-dim));
+    background-color: var(--{{s-}}intent-bg-color, var(--{{s-}}surface-elevated));
+    color: var(--{{s-}}intent-fg-color, var(--{{s-}}content-main));
+    box-shadow: var(--{{s-}}role-elevation-rest);
+    translate: 0 0;
+    text-decoration: none;
+    line-height: 1;
+    font: inherit;
+    cursor: pointer;
+    transition:
+      background-color var(--{{s-}}duration-fast, 0.2s) var(--{{s-}}ease-spring),
+      color var(--{{s-}}duration-fast, 0.2s) ease,
+      box-shadow var(--{{s-}}duration-fast, 0.2s) ease,
+      translate var(--{{s-}}duration-fast, 0.2s) var(--{{s-}}ease-spring);
+  }
+
+  /* Keep accent intent stable when role + intent are combined on the same element. */
+  :where(.{{s-}}btn.{{s-}}bg-accent, [data-sk-role="btn"].{{s-}}bg-accent) {
+    --{{s-}}intent-bg-color: var(--{{s-}}intent-accent, var(--{{s-}}brand));
+    --{{s-}}intent-fg-color: var(--{{s-}}intent-on-accent, var(--{{s-}}text-on-brand));
+    --{{s-}}intent-border-color: var(--{{s-}}intent-accent, var(--{{s-}}brand));
+  }
+
+  :where(.{{s-}}btn, [data-sk-role="btn"]):where([aria-pressed="true"], [aria-current="true"], [data-sk-state="is-active"]) {
+    --{{s-}}intent-bg-color: var(--{{s-}}intent-accent, var(--{{s-}}brand));
+    --{{s-}}intent-fg-color: var(--{{s-}}intent-on-accent, var(--{{s-}}text-on-brand));
+    --{{s-}}intent-border-color: var(--{{s-}}intent-accent, var(--{{s-}}brand));
+  }
+
+  :where(.{{s-}}btn, [data-sk-role="btn"]):focus-visible {
+    outline: var(--{{s-}}role-focus-ring) solid var(--{{s-}}intent-accent, var(--{{s-}}brand));
+    outline-offset: var(--{{s-}}role-focus-ring);
+  }
+
+  :where(.{{s-}}btn, [data-sk-role="btn"]):where(:hover, :focus-visible):not(:disabled):not([aria-disabled="true"]):not([data-sk-state="is-disabled"]) {
+    box-shadow: var(--{{s-}}role-elevation-hover);
+    translate: 0 var(--{{s-}}role-hover-shift);
+  }
+
+  :where(.{{s-}}btn, [data-sk-role="btn"]):active:not(:disabled):not([aria-disabled="true"]):not([data-sk-state="is-disabled"]) {
+    box-shadow: var(--{{s-}}role-elevation-press);
+    translate: 0 0;
+  }
+
+  :where(.{{s-}}btn, [data-sk-role="btn"]):where(:disabled, [aria-disabled="true"], [data-sk-state="is-disabled"]) {
+    opacity: 0.6;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+
+  :where(.{{s-}}field, [data-sk-role="field"]) {
+    inline-size: 100%;
+    border-radius: var(--{{s-}}radius);
+    border: 1px solid var(--{{s-}}intent-border-color, var(--{{s-}}stroke-dim));
+    background-color: var(--{{s-}}intent-bg-color, var(--{{s-}}surface));
+    color: var(--{{s-}}intent-fg-color, var(--{{s-}}content-main));
+    padding-inline: var(--{{s-}}role-inline-padding);
+    padding-block: var(--{{s-}}role-block-padding);
+    font: inherit;
+    transition: border-color var(--{{s-}}duration-fast, 0.2s) ease, box-shadow var(--{{s-}}duration-fast, 0.2s) ease;
+  }
+
+  :where(.{{s-}}field, [data-sk-role="field"]):focus-visible {
+    outline: var(--{{s-}}role-focus-ring) solid var(--{{s-}}intent-accent, var(--{{s-}}brand));
+    outline-offset: var(--{{s-}}role-focus-ring);
+    border-color: var(--{{s-}}intent-accent, var(--{{s-}}brand));
+  }
+
+  :where(.{{s-}}field, [data-sk-role="field"]):where([aria-invalid="true"], :user-invalid, [data-sk-state="is-invalid"]) {
+    border-color: var(--{{s-}}danger);
+  }
+
+  :where(.{{s-}}field, [data-sk-role="field"]):where(:disabled, [aria-disabled="true"], [data-sk-state="is-disabled"]) {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  :where(.{{s-}}surface, [data-sk-role="surface"]) {
+    display: block;
+    background-color: var(--{{s-}}intent-bg-color, var(--{{s-}}surface));
+    border: 1px solid var(--{{s-}}intent-border-color, var(--{{s-}}stroke-dim));
+    border-radius: var(--{{s-}}intent-radius);
+    color: var(--{{s-}}intent-fg-color, var(--{{s-}}content-main));
+    box-shadow: var(--{{s-}}role-elevation-rest);
+  }
+
+  :where(.{{s-}}layer, [data-sk-role="layer"]) {
+    background-color: var(--{{s-}}intent-bg-color, var(--{{s-}}surface-elevated));
+    color: var(--{{s-}}intent-fg-color, var(--{{s-}}content-main));
+    border: 1px solid var(--{{s-}}intent-border-color, var(--{{s-}}stroke-strong));
+    border-radius: var(--{{s-}}intent-radius);
+    box-shadow: var(--{{s-}}elevation-4);
+  }
+
+  :where(.{{s-}}feedback, [data-sk-role="feedback"]) {
+    display: block;
+    padding-inline: var(--{{s-}}role-inline-padding);
+    padding-block: var(--{{s-}}role-block-padding);
+    border-radius: var(--{{s-}}intent-radius);
+    border: 1px solid var(--{{s-}}intent-border-color, var(--{{s-}}stroke-dim));
+    background-color: var(--{{s-}}intent-bg-color, color-mix(in srgb, var(--{{s-}}surface-elevated), var(--{{s-}}intent-accent, var(--{{s-}}brand)) 8%));
+    color: var(--{{s-}}intent-fg-color, var(--{{s-}}content-main));
+  }
+
+  :where(.{{s-}}feedback, [data-sk-role="feedback"]):where([aria-busy="true"], [data-sk-state="is-loading"]) {
+    cursor: progress;
+    opacity: 0.85;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :where(.{{s-}}btn, [data-sk-role="btn"]) {
+      transition: background-color var(--{{s-}}duration-fast, 0.2s) ease, color var(--{{s-}}duration-fast, 0.2s) ease;
+      translate: 0 0;
+    }
+  }
+}

@@ -34,9 +34,7 @@ interface CollectedStyles {
     themeUtilities: string;
     templates: {
         resetCss: string;
-        utilitiesCss: string;
-        animationsCss: string;
-        atmosphereCss: string;
+        principlesCss: string;
     };
     sharedBase: {
         sharedPatternsCss: string;
@@ -139,8 +137,16 @@ export class CssGenerator {
         const { rootBlock, mediaDarkBlock, manualDarkBlock, manualLightBlock } =
             this.generateThemeBlocks(prefix, lightThemeVars, darkThemeVars, coreVars);
         const { templates, sharedBase } = this.loadAllTemplates();
-        const generatedUtilities = this.generateAllUtilities(physicsExtras);
-        const componentsCss = await this.generateComponents();
+        const generatedUtilities = {
+            generatedSpacing: '',
+            generatedTypography: '',
+            generatedElevation: '',
+            generatedColors: this.utilityEngine.generateColorUtilities(),
+            generatedResponsive: '',
+            generatedZIndex: '',
+            physicsExtras,
+        };
+        const componentsCss = '';
 
         // Generate multi-theme CSS if configured
         const multiThemeBlocks = this.themeEngine.generateThemeVariables();
@@ -176,8 +182,6 @@ export class CssGenerator {
             multiThemeBlocks,
             themeUtilities,
             templates,
-            sharedBase,
-            componentsCss,
             generatedUtilities,
             pluginCss,
         } = styles;
@@ -191,23 +195,19 @@ export class CssGenerator {
             ...multiThemeBlocks,
             themeUtilities,
             templates.resetCss,
-            templates.utilitiesCss,
-            templates.animationsCss,
-            sharedBase.sharedPatternsCss,
-            sharedBase.buttonsBaseCss,
-            sharedBase.fieldsBaseCss,
-            componentsCss,
-            ...this.generateVariants(),
+            templates.principlesCss,
             generatedUtilities.generatedColors,
-            generatedUtilities.generatedSpacing,
-            generatedUtilities.generatedTypography,
-            generatedUtilities.generatedElevation,
-            generatedUtilities.generatedResponsive,
-            generatedUtilities.generatedZIndex,
-            ...generatedUtilities.physicsExtras,
-            templates.atmosphereCss,
             pluginCss,
         ].join('\n');
+    }
+
+    /**
+     * Wrap non-empty CSS in a named cascade layer.
+     */
+    private wrapLayer(name: string, css: string): string {
+        const trimmed = css.trim();
+        if (!trimmed) return '';
+        return `@layer ${name} {\n${trimmed}\n}`;
     }
 
     /**
@@ -289,30 +289,22 @@ export class CssGenerator {
     private loadAllTemplates(): {
         templates: {
             resetCss: string;
-            utilitiesCss: string;
-            animationsCss: string;
-            atmosphereCss: string;
+            principlesCss: string;
         };
         sharedBase: { sharedPatternsCss: string; buttonsBaseCss: string; fieldsBaseCss: string };
     } {
         const resetCss = this.templateProcessor.loadTemplate('reset.css');
-        const utilitiesCss = this.templateProcessor.loadTemplate('utilities.css');
-        const animationsCss = this.templateProcessor.loadTemplate('utilities/animations.css');
-        const atmosphereCss = this.templateProcessor.loadTemplate('atmosphere.css');
-
-        const sharedPatternsCss = this.templateProcessor.loadTemplate(
-            'utilities/shared-patterns.css',
-        );
-        const buttonsBaseCss = this.templateProcessor.loadTemplate(
-            'components/core/buttons-base.css',
-        );
-        const fieldsBaseCss = this.templateProcessor.loadTemplate(
-            'components/fields/fields-base.css',
-        );
+        const principlesCss = [
+            this.templateProcessor.loadTemplate('principles/intents.css'),
+            this.templateProcessor.loadTemplate('principles/roles.css'),
+            this.templateProcessor.loadTemplate('principles/layout.css'),
+            this.templateProcessor.loadTemplate('principles/motion.css'),
+            this.templateProcessor.loadTemplate('principles/atmosphere.css'),
+        ].join('\n');
 
         return {
-            templates: { resetCss, utilitiesCss, animationsCss, atmosphereCss },
-            sharedBase: { sharedPatternsCss, buttonsBaseCss, fieldsBaseCss },
+            templates: { resetCss, principlesCss },
+            sharedBase: { sharedPatternsCss: '', buttonsBaseCss: '', fieldsBaseCss: '' },
         };
     }
 

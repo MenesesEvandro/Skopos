@@ -18,7 +18,7 @@ export default {
      */
     seeds: {
         brand: '#1274A3',    // Primary Brand Color
-        secondary: '#E6A75C', // Secondary Brand Color
+        secondary: '#E6A75C', // Secondary Brand Color   
         
         success: '#16a34a',  // Semantic: Success
         warning: '#fbbf24',  // Semantic: Warning

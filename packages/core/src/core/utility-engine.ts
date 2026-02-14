@@ -26,6 +26,20 @@ export class UtilityEngine {
     }
 
     /**
+     * Normalize a seed key into a safe class token.
+     *
+     * @param key - Seed key.
+     * @returns CSS-safe class token.
+     */
+    private normalizeColorClassKey(key: string): string {
+        return key
+            .trim()
+            .toLowerCase()
+            .replace(/[^a-z0-9_-]+/g, '-')
+            .replace(/^-+|-+$/g, '');
+    }
+
+    /**
      * Generate spacing utilities (margin and padding).
      *
      * @param breakpoint - Optional breakpoint prefix.
@@ -118,16 +132,64 @@ export class UtilityEngine {
         if (this.utilities?.colors === false) return '';
 
         const prefix = this.config.components.prefix || '';
-        const pattern = this.templateProcessor.loadPattern('colors.css');
-        if (!pattern) return '';
+        const p = prefix ? `${prefix}-` : '';
+        const keySet = new Set<string>(Object.keys(this.config.seeds || {}));
+        Object.values(this.config.themes || {}).forEach((themeConfig) => {
+            Object.keys(themeConfig?.seeds || {}).forEach((themeKey) => keySet.add(themeKey));
+        });
+        const keys = Array.from(keySet);
+        if (keys.length === 0) return '';
 
+        const seen = new Set<string>();
         const classes: string[] = [];
-        for (const key of Object.keys(this.config.seeds)) {
-            const css = this.templateProcessor.applyTokens(pattern, { 's-': prefix, key });
-            classes.push(css);
-        }
+        const semanticRoles = ['btn', 'field', 'surface', 'layer', 'feedback'] as const;
 
-        return classes.join('\n');
+        keys.forEach((rawKey) => {
+            const classKey = this.normalizeColorClassKey(rawKey);
+            if (!classKey || seen.has(classKey)) return;
+            seen.add(classKey);
+
+            classes.push(`  :where(.${prefix}bg-${classKey}) {
+    background-color: var(--${p}${rawKey});
+    color: var(--${p}text-on-${rawKey});
+    --${p}intent-bg-color: var(--${p}${rawKey});
+    --${p}intent-fg-color: var(--${p}text-on-${rawKey});
+    --${p}intent-border-color: var(--${p}${rawKey});
+  }`);
+
+            classes.push(`  :where(.${prefix}text-${classKey}) {
+    color: var(--${p}${rawKey});
+    --${p}intent-fg-color: var(--${p}${rawKey});
+  }`);
+
+            classes.push(`  :where(.${prefix}text-on-${classKey}) {
+    color: var(--${p}text-on-${rawKey});
+  }`);
+
+            classes.push(`  :where(.${prefix}border-${classKey}) {
+    border-color: var(--${p}${rawKey});
+    --${p}intent-border-color: var(--${p}${rawKey});
+  }`);
+
+            // Semantic intent alias (works across all roles/components).
+            classes.push(`  :where(.${prefix}intent-${classKey}) {
+    --${p}intent-bg-color: var(--${p}${rawKey});
+    --${p}intent-fg-color: var(--${p}text-on-${rawKey});
+    --${p}intent-border-color: var(--${p}${rawKey});
+  }`);
+
+            // Role aliases for every core role so components can opt-in without bg/text/border triples.
+            semanticRoles.forEach((role) => {
+                classes.push(`  :where(.${prefix}${role}-${classKey}) {
+    --${p}intent-bg-color: var(--${p}${rawKey});
+    --${p}intent-fg-color: var(--${p}text-on-${rawKey});
+    --${p}intent-border-color: var(--${p}${rawKey});
+  }`);
+            });
+        });
+
+        if (classes.length === 0) return '';
+        return `@layer intents {\n${classes.join('\n\n')}\n}`;
     }
 
     /**

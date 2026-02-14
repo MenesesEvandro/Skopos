@@ -1,5 +1,15 @@
 import { ComponentId } from './registry.js';
 
+export type SeedPalette = Record<string, string | 'auto'> & {
+    brand: string;
+    secondary?: string;
+    success: string;
+    warning: string;
+    danger: string;
+    info: string;
+    neutral: string | 'auto';
+};
+
 export interface SkoposConfig {
     /**
      * Files to scan for class usage (Globs)
@@ -10,14 +20,7 @@ export interface SkoposConfig {
     /**
      * Base colors
      */
-    seeds: {
-        brand: string;
-        success: string;
-        warning: string;
-        danger: string;
-        info: string;
-        neutral: string | 'auto';
-    };
+    seeds: SeedPalette;
     intents?: Record<
         string,
         {

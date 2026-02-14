@@ -1,89 +1,823 @@
 <!DOCTYPE html>
-<html lang="en" data-mode="light">
+<html lang="pt-BR" data-theme="default" data-mode="light">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Atmosphere - Skopos Docs</title>
-  <link rel="stylesheet" href="../dist/skopos.min.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atmosphere e Contexto - Skopos CORE Docs</title>
+  <link rel="stylesheet" href="../dist/skopos.min.css?v=mlmw6nkm.o4" />
   <style>
-    body { background: var(--canvas, #f8fafc); }
-    .doc-shell { max-width: 1100px; margin: 0 auto; padding: 2.5rem 1.5rem 4rem; }
-    .doc-hero { display: grid; gap: 1.5rem; }
-    .doc-grid { display: grid; gap: 1.5rem; }
-    .doc-section { padding: 1.5rem; border-radius: var(--radius); background: var(--surface, #fff); border: 1px solid var(--stroke-dim, #e5e7eb); box-shadow: var(--shadow-sm, 0 1px 2px rgba(0,0,0,0.04)); }
-    .doc-row { display: grid; gap: 1rem; }
-    .doc-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
-    .doc-col { display: grid; gap: 0.75rem; }
-    .doc-label { font-size: 0.85rem; color: var(--content-muted, #6b7280); text-transform: uppercase; letter-spacing: 0.08em; }
-    pre { background: #0b1220; color: #e5e7eb; padding: 1rem; border-radius: 0.75rem; overflow-x: auto; }
-    code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; font-size: 0.9rem; }
-    .atmo-card { border-radius: 1rem; padding: 2rem; min-height: 160px; border: 1px solid var(--stroke-dim); }
-    .atmo-card .text-content-muted { max-width: 320px; }
+    :root {
+      --doc-space-1: calc(var(--base-unit, 0.25rem) * 2);
+      --doc-space-2: calc(var(--base-unit, 0.25rem) * 3);
+      --doc-space-3: calc(var(--base-unit, 0.25rem) * 5);
+      --doc-space-4: calc(var(--base-unit, 0.25rem) * 7);
+      --doc-max-inline: 88rem;
+      --doc-page-accent: var(--brand);
+      --doc-ring: color-mix(in srgb, var(--brand), var(--canvas) 20%);
+      --doc-bg-gradient:
+        radial-gradient(140% 120% at 0% 0%, color-mix(in srgb, var(--brand), transparent 92%), transparent 65%),
+        radial-gradient(140% 120% at 100% 100%, color-mix(in srgb, var(--info), transparent 92%), transparent 65%),
+        var(--canvas);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-block-size: 100vb;
+      background: var(--doc-bg-gradient);
+    }
+
+    .doc-shell {
+      inline-size: min(var(--doc-max-inline), 100% - (var(--doc-space-2) * 2));
+      margin-inline: auto;
+      padding-block: var(--doc-space-4);
+      display: grid;
+      gap: var(--doc-space-2);
+    }
+
+    .doc-nav {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 10;
+      padding: var(--doc-space-2);
+      border: 1px solid var(--stroke-dim);
+      border-radius: var(--radius);
+      background: color-mix(in srgb, var(--surface), transparent 12%);
+      backdrop-filter: blur(10px);
+      display: grid;
+      gap: var(--doc-space-2);
+      box-shadow: 0 12px 28px color-mix(in srgb, var(--canvas), transparent 70%);
+    }
+
+    .doc-nav-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--doc-space-1);
+    }
+
+    .doc-nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--doc-space-1);
+    }
+
+    .doc-nav-links .btn[aria-current='page'] {
+      box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--doc-page-accent), transparent 20%);
+    }
+
+    .doc-hero,
+    .doc-section {
+      padding: var(--doc-space-3);
+      border: 1px solid var(--stroke-dim);
+      border-radius: var(--radius);
+      background: color-mix(in srgb, var(--surface), transparent 6%);
+      display: grid;
+      gap: var(--doc-space-2);
+    }
+
+    .doc-hero {
+      position: relative;
+      isolation: isolate;
+      overflow: clip;
+    }
+
+    .doc-hero::before {
+      content: '';
+      position: absolute;
+      inset: -18% -6% auto -6%;
+      block-size: 75%;
+      background:
+        radial-gradient(70% 90% at 15% 10%, color-mix(in srgb, var(--doc-page-accent), transparent 76%), transparent 72%),
+        radial-gradient(90% 120% at 100% 0%, color-mix(in srgb, var(--brand), transparent 90%), transparent 72%);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .doc-hero h1,
+    .doc-section h2,
+    .doc-card h3 {
+      margin: 0;
+      line-height: 1.15;
+    }
+
+    .doc-grid {
+      display: grid;
+      gap: var(--doc-space-2);
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+    }
+
+    .doc-card {
+      padding: var(--doc-space-2);
+      border: 1px solid var(--stroke-dim);
+      border-radius: var(--radius);
+      background: color-mix(in srgb, var(--surface-elevated), transparent 10%);
+      display: grid;
+      gap: var(--doc-space-2);
+      box-shadow: 0 8px 22px color-mix(in srgb, var(--canvas), transparent 82%);
+      transition: border-color 0.2s ease, translate 0.2s var(--ease-spring);
+    }
+
+    .doc-card:hover {
+      border-color: color-mix(in srgb, var(--doc-page-accent), var(--stroke-dim) 60%);
+      translate: 0 -1px;
+    }
+
+    .doc-card-head {
+      display: grid;
+      gap: calc(var(--doc-space-1) * 0.5);
+    }
+
+    .doc-card-head p {
+      margin: 0;
+      color: var(--content-muted);
+    }
+
+    .doc-stage {
+      display: grid;
+      gap: var(--doc-space-2);
+      padding: var(--doc-space-2);
+      border: 1px dashed
+        color-mix(in srgb, var(--doc-page-accent), var(--stroke-dim) 65%);
+      border-radius: var(--radius);
+      overflow: clip;
+      background:
+        linear-gradient(
+          180deg,
+          color-mix(in srgb, var(--doc-page-accent), transparent 96%),
+          color-mix(in srgb, var(--surface-sunken), var(--canvas) 50%)
+        );
+    }
+
+    .doc-code {
+      margin: 0;
+      border-radius: var(--radius);
+      border: 1px solid var(--stroke-dim);
+      padding: var(--doc-space-2);
+      background: color-mix(in srgb, var(--surface-sunken), transparent 8%);
+      overflow-x: auto;
+      white-space: pre-wrap;
+    }
+
+    .doc-code code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.875rem;
+    }
+
+    .doc-table-wrap {
+      overflow-x: auto;
+    }
+
+    .doc-table {
+      inline-size: 100%;
+      border-collapse: collapse;
+      border: 1px solid var(--stroke-dim);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--surface);
+    }
+
+    .doc-table th,
+    .doc-table td {
+      text-align: left;
+      padding: var(--doc-space-1) var(--doc-space-2);
+      border-block-end: 1px solid var(--stroke-dim);
+      vertical-align: top;
+    }
+
+    .doc-table thead th {
+      background: var(--surface-elevated);
+      color: var(--content-main);
+    }
+
+    .doc-table tbody tr:last-child th,
+    .doc-table tbody tr:last-child td {
+      border-block-end: 0;
+    }
+
+    .doc-list {
+      margin: 0;
+      padding-inline-start: 1.15rem;
+      display: grid;
+      gap: 0.35rem;
+      list-style: disc;
+    }
+
+    .doc-color-grid {
+      display: grid;
+      gap: var(--doc-space-2);
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+    }
+
+    .doc-color-card {
+      min-inline-size: 0;
+    }
+
+    .doc-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-block-size: 2rem;
+      padding-inline: 0.7rem;
+      border: 1px solid currentColor;
+      border-radius: 999px;
+      font-size: 0.875rem;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .doc-dialog,
+    .doc-popover,
+    .doc-tooltip {
+      color: var(--content-main);
+    }
+
+    .doc-dialog {
+      inline-size: min(34rem, 92vi);
+      border: 1px solid var(--stroke-strong);
+      border-radius: var(--radius);
+      padding: var(--doc-space-3);
+      background: var(--surface-elevated);
+      position: fixed;
+      inset: 0;
+      margin: auto;
+      max-block-size: calc(100vb - (var(--doc-space-2) * 2));
+      overflow: auto;
+      z-index: 72;
+    }
+
+    dialog.doc-dialog:not([open]) {
+      display: none;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: 68;
+      opacity: 0;
+      pointer-events: none;
+      background: color-mix(in srgb, var(--canvas), transparent 45%);
+      backdrop-filter: blur(0);
+      transition: opacity 0.2s ease, backdrop-filter 0.2s ease;
+    }
+
+    body:has(dialog.doc-dialog[data-sk-state='open'])::before {
+      opacity: 1;
+      backdrop-filter: blur(4px);
+    }
+
+    .doc-dialog::backdrop {
+      background: color-mix(in srgb, var(--canvas), transparent 25%);
+      backdrop-filter: blur(2px);
+    }
+
+    .doc-sheet {
+      inset-inline: 0;
+      inset-block-start: auto;
+      inset-block-end: 0;
+      margin-inline: auto;
+      margin-block: 0;
+      inline-size: min(40rem, 100%);
+      border-end-start-radius: 0;
+      border-end-end-radius: 0;
+      max-block-size: min(90vb, 32rem);
+    }
+
+    .doc-popover {
+      inline-size: min(22rem, 92vi);
+      margin: 0;
+      padding: var(--doc-space-2);
+      border: 1px solid var(--stroke-strong);
+      border-radius: var(--radius);
+      background: var(--surface-elevated);
+    }
+
+    .doc-popover[popover] {
+      display: none;
+      position: fixed;
+      inset-block-start: var(--doc-popover-top, 20%);
+      inset-inline-start: var(--doc-popover-left, 50%);
+      translate: var(--doc-popover-translate-x, -50%) 0;
+      box-shadow: var(--elevation-4);
+      z-index: 74;
+      max-inline-size: min(24rem, calc(100vi - (var(--doc-space-2) * 2)));
+    }
+
+    .doc-popover[data-sk-popover-open='true'] {
+      display: grid;
+    }
+
+    .doc-popover[popover]:popover-open {
+      display: grid;
+    }
+
+    .doc-tooltip {
+      inline-size: fit-content;
+      max-inline-size: min(24rem, 100%);
+      padding: 0.45rem 0.65rem;
+      border-radius: calc(var(--radius) * 0.75);
+    }
+
+    .doc-hover-tip {
+      position: relative;
+      inline-size: fit-content;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .doc-hover-tip .doc-tooltip {
+      position: absolute;
+      inset-block-start: calc(100% + 0.45rem);
+      inset-inline-start: 0;
+      opacity: 0;
+      pointer-events: none;
+      translate: 0 -0.25rem;
+      transition: opacity 0.16s ease, translate 0.16s var(--ease-spring);
+      box-shadow: var(--elevation-2);
+    }
+
+    .doc-hover-tip:hover .doc-tooltip,
+    .doc-hover-tip:focus-within .doc-tooltip {
+      opacity: 1;
+      translate: 0 0;
+    }
+
+    .toast-container {
+      position: fixed;
+      z-index: 80;
+      display: grid;
+      gap: 0.65rem;
+      pointer-events: none;
+      inline-size: min(22rem, calc(100% - (var(--doc-space-2) * 2)));
+    }
+
+    .toast-top-right {
+      inset-inline-end: var(--doc-space-2);
+      inset-block-start: var(--doc-space-2);
+    }
+
+    .toast-top-left {
+      inset-inline-start: var(--doc-space-2);
+      inset-block-start: var(--doc-space-2);
+    }
+
+    .toast-bottom-right {
+      inset-inline-end: var(--doc-space-2);
+      inset-block-end: var(--doc-space-2);
+    }
+
+    .toast-bottom-left {
+      inset-inline-start: var(--doc-space-2);
+      inset-block-end: var(--doc-space-2);
+    }
+
+    .toast-top-center {
+      inset-inline: 0;
+      inset-block-start: var(--doc-space-2);
+      margin-inline: auto;
+    }
+
+    .toast-bottom-center {
+      inset-inline: 0;
+      inset-block-end: var(--doc-space-2);
+      margin-inline: auto;
+    }
+
+    .toast {
+      pointer-events: auto;
+      position: relative;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      align-items: start;
+      gap: 0.7rem;
+      padding: 0.9rem;
+      padding-inline-end: 2.2rem;
+      border: 1px solid var(--stroke-strong);
+      border-radius: var(--radius);
+      background: var(--surface-elevated);
+      color: var(--content-main);
+      box-shadow: var(--elevation-3);
+      opacity: 0;
+      translate: 0 -0.4rem;
+      transition: opacity 0.2s ease, translate 0.2s var(--ease-spring);
+    }
+
+    .toast[data-sk-state='open'] {
+      opacity: 1;
+      translate: 0 0;
+    }
+
+    .toast-success {
+      border-color: var(--success);
+      background: color-mix(in srgb, var(--surface-elevated), var(--success) 10%);
+    }
+
+    .toast-error {
+      border-color: var(--danger);
+      background: color-mix(in srgb, var(--surface-elevated), var(--danger) 10%);
+    }
+
+    .toast-warning {
+      border-color: var(--warning);
+      background: color-mix(in srgb, var(--surface-elevated), var(--warning) 10%);
+    }
+
+    .toast-info {
+      border-color: var(--info);
+      background: color-mix(in srgb, var(--surface-elevated), var(--info) 10%);
+    }
+
+    .toast-icon {
+      inline-size: 1.35rem;
+      block-size: 1.35rem;
+      display: grid;
+      place-items: center;
+      border-radius: 999px;
+      background: color-mix(in srgb, currentColor, transparent 88%);
+      font-size: 0.9rem;
+      line-height: 1;
+    }
+
+    .toast-body {
+      display: grid;
+      gap: 0.28rem;
+      min-inline-size: 0;
+    }
+
+    .toast:not(:has(.toast-icon)) {
+      grid-template-columns: 1fr;
+    }
+
+    .toast-title {
+      font-size: 0.94rem;
+      line-height: 1.2;
+    }
+
+    .toast-message {
+      font-size: 0.85rem;
+      color: var(--content-muted);
+      line-height: 1.35;
+    }
+
+    .toast-footer {
+      margin-block-start: 0.45rem;
+      padding-block-start: 0.45rem;
+      border-block-start: 1px solid
+        color-mix(in srgb, var(--stroke-dim), transparent 35%);
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .toast-footer-start {
+      justify-content: flex-start;
+    }
+
+    .toast-footer-end {
+      justify-content: flex-end;
+    }
+
+    .toast-action {
+      font: inherit;
+      font-size: 0.84rem;
+      line-height: 1.25;
+      color: var(--brand);
+      background: none;
+      border: 0;
+      padding: 0;
+      margin: 0;
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+      cursor: pointer;
+    }
+
+    .toast-action:hover,
+    .toast-action:focus-visible {
+      color: color-mix(
+        in srgb,
+        var(--brand),
+        var(--content-main) 35%
+      );
+    }
+
+    .toast-action-button {
+      border: 1px solid var(--stroke-dim);
+      border-radius: calc(var(--radius) * 0.75);
+      background: var(--surface);
+      color: var(--content-main);
+      padding: 0.2rem 0.5rem;
+      text-decoration: none;
+    }
+
+    .toast-action-link {
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .toast-close {
+      position: absolute;
+      inset-inline-end: 0.4rem;
+      inset-block-start: 0.4rem;
+      inline-size: 1.5rem;
+      block-size: 1.5rem;
+      padding: 0;
+      display: grid;
+      place-items: center;
+      font-size: 1.25rem;
+      line-height: 1;
+      border: 0;
+      background: transparent;
+      color: color-mix(in srgb, var(--content-main), transparent 35%);
+      box-shadow: none;
+    }
+
+    .toast-close:hover,
+    .toast-close:focus-visible {
+      color: var(--content-main);
+      background: color-mix(in srgb, var(--surface), var(--canvas) 30%);
+    }
+
+    .doc-min-block {
+      min-block-size: 8rem;
+    }
+
+    .doc-empty {
+      min-block-size: 10rem;
+    }
+
+    body[data-doc-page='index'] .doc-stage {
+      border-style: solid;
+    }
+
+    body[data-doc-page='intents'] .doc-pill {
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+
+    body[data-doc-page='roles'] .doc-stage {
+      background:
+        linear-gradient(
+          90deg,
+          color-mix(in srgb, var(--doc-page-accent), transparent 97%),
+          color-mix(in srgb, var(--surface-sunken), var(--canvas) 45%)
+        );
+    }
+
+    body[data-doc-page='button'] .doc-stage .btn {
+      box-shadow: var(--elevation-2);
+    }
+
+    body[data-doc-page='forms'] .doc-stage {
+      align-items: start;
+    }
+
+    body[data-doc-page='forms'] .doc-stage form,
+    body[data-doc-page='forms'] .doc-stage .stack {
+      inline-size: min(36rem, 100%);
+    }
+
+    body[data-doc-page='disclosure'] .doc-stage details {
+      border-inline-start: 3px solid color-mix(in srgb, var(--doc-page-accent), transparent 30%);
+      padding-inline-start: calc(var(--doc-space-1) + 0.1rem);
+    }
+
+    body[data-doc-page='overlay'] .doc-stage {
+      align-items: start;
+    }
+
+    body[data-doc-page='layout'] .doc-stage .doc-empty,
+    body[data-doc-page='layout'] .doc-stage .doc-min-block {
+      border-style: dashed;
+    }
+
+    body[data-doc-page='motion'] .doc-stage [class*='motion-'] {
+      transform-origin: 50% 60%;
+    }
+
+    body[data-doc-page='atmosphere'] .doc-card {
+      overflow: clip;
+    }
+
+    body[data-doc-page='themes'] .doc-color-card {
+      transition: transform 0.24s var(--ease-spring);
+    }
+
+    body[data-doc-page='themes'] .doc-color-card:hover {
+      transform: translateY(-2px);
+    }
+
+    @media (min-width: 50rem) {
+      .doc-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .doc-color-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 72rem) {
+      .doc-color-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
   </style>
 </head>
-<body class="text-content-main font-sans antialiased">
+<body
+  class="bg-canvas text-content-main"
+  data-doc-page="atmosphere"
+  style="--doc-page-accent: var(--success);"
+>
   <main class="doc-shell">
-    <header class="doc-hero">
-      <div class="doc-section">
-        <div class="doc-label">Utility</div>
-        <h1 class="text-3xl font-extrabold">Atmosphere</h1>
-        <p class="text-content-muted">Background treatments and glow effects.</p>
-        <div class="doc-actions">
-          <button class="btn btn-outline btn-sm" type="button" id="doc-theme-toggle">Toggle theme</button>
+    <nav class="doc-nav" aria-label="Navegação da documentação">
+      <div class="doc-nav-head">
+        <strong>Skopos CORE Docs</strong>
+        <div class="cluster">
+          <button class="btn" type="button" data-doc-mode-toggle>Alternar modo</button>
+          <select class="field" data-doc-theme-select aria-label="Tema global">
+            <option value="default">Default</option>
+            <option value="ocean">Ocean</option>
+            <option value="forest">Forest</option>
+          </select>
         </div>
       </div>
-      <div class="doc-section">
-        <div class="doc-label">Aurora</div>
-        <div class="atmo-card atmosphere-aurora">
-          <div class="text-lg font-semibold">Aurora surface</div>
-          <p class="text-content-muted">Adds layered gradients for subtle depth.</p>
-        </div>
-        <pre class="mt-2"><code>&lt;div class=&quot;atmosphere-aurora&quot;&gt;...&lt;/div&gt;</code></pre>
+      <div class="doc-nav-links">
+<a href="./index.html" class="btn">Início</a>
+<a href="./intents.html" class="btn">Intents</a>
+<a href="./roles.html" class="btn">Roles</a>
+<a href="./button.html" class="btn">Button</a>
+<a href="./forms.html" class="btn">Forms</a>
+<a href="./disclosure.html" class="btn">Disclosure</a>
+<a href="./overlay.html" class="btn">Overlay</a>
+<a href="./layout.html" class="btn">Layout</a>
+<a href="./motion.html" class="btn">Motion</a>
+<a href="./atmosphere.html" class="btn bg-accent" aria-current="page">Atmosphere</a>
+<a href="./themes.html" class="btn">Themes</a>
       </div>
+    </nav>
+
+    <header class="doc-hero atmosphere-paper">
+      <p class="text-content-muted">Fundação</p>
+      <h1>Atmosphere e Contexto</h1>
+      <p class="text-content-muted">Atmosphere adiciona contexto visual em camadas sem romper a semântica dos roles e intents.</p>
     </header>
 
-    <section class="doc-grid" style="margin-top: 2rem;">
-      <div class="doc-section">
-        <div class="doc-label">Texture Noise</div>
-        <div class="atmo-card texture-noise">
-          <div class="text-lg font-semibold">Noise texture</div>
-          <p class="text-content-muted">Adds subtle grain over surfaces.</p>
-        </div>
-        <pre class="mt-2"><code>&lt;div class=&quot;texture-noise&quot;&gt;...&lt;/div&gt;</code></pre>
+    <section class="doc-section" aria-labelledby="demo-funcional">
+      <h2 id="demo-funcional">Exemplo funcional</h2>
+      <div class="doc-stage">
+<section class="doc-color-grid">
+  <article class="doc-color-card surface atmosphere-paper border-stroke-dim stack stack-tight">
+    <h3>atmosphere-paper</h3>
+    <p class="text-content-muted">Leitura principal e conteúdo editorial.</p>
+  </article>
+  <article class="doc-color-card surface atmosphere-depth border-stroke-dim stack stack-tight">
+    <h3>atmosphere-depth</h3>
+    <p class="text-content-muted">Áreas densas de ferramenta.</p>
+  </article>
+  <article class="doc-color-card surface atmosphere-aurora border-stroke-dim stack stack-tight">
+    <h3>atmosphere-aurora</h3>
+    <p class="text-content-muted">Destaques e zonas de conversão.</p>
+  </article>
+</section>
       </div>
-      <div class="doc-section">
-        <div class="doc-label">Border Glow</div>
-        <div class="doc-row">
-          <div class="atmo-card border-glow" style="min-height: 120px;">Glow</div>
-          <div class="atmo-card border-glow-brand" style="min-height: 120px;">Brand glow</div>
-        </div>
-        <pre class="mt-2"><code>&lt;div class=&quot;border-glow&quot;&gt;...&lt;/div&gt;</code></pre>
-      </div>
-      <div class="doc-section">
-        <div class="doc-label">Glass</div>
-        <div class="doc-row">
-          <div class="atmo-card glass-1">Glass 1</div>
-          <div class="atmo-card glass-2">Glass 2</div>
-        </div>
-        <pre class="mt-2"><code>&lt;div class=&quot;glass-2&quot;&gt;...&lt;/div&gt;</code></pre>
-      </div>
-      <div class="doc-section">
-        <div class="doc-label">Gradients</div>
-        <div class="doc-row">
-          <div class="atmo-card gradient-brand">Brand</div>
-          <div class="atmo-card gradient-vibrant">Vibrant</div>
-        </div>
-        <pre class="mt-2"><code>&lt;div class=&quot;gradient-brand&quot;&gt;...&lt;/div&gt;</code></pre>
-      </div>
-      <div class="doc-section">
-        <div class="doc-label">Usage Tips</div>
-        <div class="doc-col">
-          <p class="text-content-muted">Use texture and glow sparingly for emphasis.</p>
-          <div class="doc-note">Gradients work best with large surfaces.</div>
-        </div>
+      <pre class="doc-code"><code>&lt;section class=&quot;surface atmosphere-paper&quot;&gt;...&lt;/section&gt;</code></pre>
+    </section>
+
+    <section class="doc-section" aria-labelledby="variacoes">
+      <h2 id="variacoes">Variações</h2>
+      <div class="doc-grid">
+<article class="doc-card">
+  <header class="doc-card-head">
+    <h3>Painel de conteúdo</h3>
+    <p>Atmosphere paper com ações de edição.</p>
+  </header>
+  <div class="doc-stage">
+<article class="surface atmosphere-paper border-stroke-dim stack">
+  <h3>Documento</h3>
+  <p class="text-content-muted">Estrutura com legibilidade alta.</p>
+  <button class="btn bg-accent" type="button">Editar</button>
+</article>
+  </div>
+  <pre class="doc-code"><code>&lt;article class=&quot;surface atmosphere-paper border-stroke-dim stack&quot;&gt;
+  &lt;h3&gt;Documento&lt;/h3&gt;
+  &lt;p class=&quot;text-content-muted&quot;&gt;Estrutura com legibilidade alta.&lt;/p&gt;
+  &lt;button class=&quot;btn bg-accent&quot; type=&quot;button&quot;&gt;Editar&lt;/button&gt;
+&lt;/article&gt;</code></pre>
+</article>
+<article class="doc-card">
+  <header class="doc-card-head">
+    <h3>Card de destaque</h3>
+    <p>Aurora para promover ação principal.</p>
+  </header>
+  <div class="doc-stage">
+<article class="surface atmosphere-aurora border-stroke-dim stack">
+  <h3>Lançamento</h3>
+  <p class="text-content-muted">Nova coleção disponível.</p>
+  <button class="btn btn-secondary" type="button">Explorar</button>
+</article>
+  </div>
+  <pre class="doc-code"><code>&lt;article class=&quot;surface atmosphere-aurora border-stroke-dim stack&quot;&gt;
+  &lt;h3&gt;Lançamento&lt;/h3&gt;
+  &lt;p class=&quot;text-content-muted&quot;&gt;Nova coleção disponível.&lt;/p&gt;
+  &lt;button class=&quot;btn btn-secondary&quot; type=&quot;button&quot;&gt;Explorar&lt;/button&gt;
+&lt;/article&gt;</code></pre>
+</article>
+<article class="doc-card">
+  <header class="doc-card-head">
+    <h3>Área técnica</h3>
+    <p>Depth para painel de monitoramento.</p>
+  </header>
+  <div class="doc-stage">
+<article class="surface atmosphere-depth border-stroke-dim stack">
+  <h3>Diagnóstico</h3>
+  <p class="text-content-muted">Logs de produção e métricas em tempo real.</p>
+</article>
+  </div>
+  <pre class="doc-code"><code>&lt;article class=&quot;surface atmosphere-depth border-stroke-dim stack&quot;&gt;
+  &lt;h3&gt;Diagnóstico&lt;/h3&gt;
+  &lt;p class=&quot;text-content-muted&quot;&gt;Logs de produção e métricas em tempo real.&lt;/p&gt;
+&lt;/article&gt;</code></pre>
+</article>
       </div>
     </section>
+
+    <section class="doc-section" aria-labelledby="propriedades">
+      <h2 id="propriedades">Propriedades</h2>
+      <div class="doc-table-wrap">
+        <table class="doc-table">
+          <thead>
+            <tr>
+              <th scope="col">Propriedade</th>
+              <th scope="col">Quando usar</th>
+              <th scope="col">Efeito</th>
+              <th scope="col">Exemplo</th>
+            </tr>
+          </thead>
+          <tbody>
+<tr>
+  <th scope="row"><code>.atmosphere-paper</code></th>
+  <td>Conteúdo editorial e documentação.</td>
+  <td>Gradiente leve para leitura.</td>
+  <td><code>class=&quot;atmosphere-paper&quot;</code></td>
+</tr>
+<tr>
+  <th scope="row"><code>.atmosphere-depth</code></th>
+  <td>Painéis de alta densidade.</td>
+  <td>Profundidade com radial sutil.</td>
+  <td><code>class=&quot;atmosphere-depth&quot;</code></td>
+</tr>
+<tr>
+  <th scope="row"><code>.atmosphere-aurora</code></th>
+  <td>Chamadas de destaque.</td>
+  <td>Realce cromático contextual.</td>
+  <td><code>class=&quot;atmosphere-aurora&quot;</code></td>
+</tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="doc-section" aria-labelledby="boas-praticas">
+      <h2 id="boas-praticas">Uso, Boas Práticas e O Que Evitar</h2>
+      <div class="doc-grid">
+        <article class="doc-card">
+          <h3>Uso recomendado</h3>
+          <ul class="doc-list">
+<li>Combine atmosphere com role `.surface` para melhor resultado.</li>
+<li>Escolha uma atmosfera dominante por seção.</li>
+          </ul>
+        </article>
+        <article class="doc-card">
+          <h3>O que evitar</h3>
+          <ul class="doc-list">
+<li>Evite misturar duas atmosferas no mesmo bloco.</li>
+<li>Evite usar atmosphere como substituto de hierarchy de layout.</li>
+          </ul>
+        </article>
+        <article class="doc-card">
+          <h3>Acessibilidade</h3>
+          <ul class="doc-list">
+<li>Valide contraste em cada atmosfera e tema.</li>
+<li>Mantenha ordem semântica independente do efeito visual.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="doc-section" aria-labelledby="snippet">
+      <h2 id="snippet">Snippet de Referência</h2>
+      <pre class="doc-code"><code>&lt;section class=&quot;surface atmosphere-aurora border-stroke-dim stack&quot;&gt;
+  &lt;h3&gt;Promoção&lt;/h3&gt;
+  &lt;button class=&quot;btn bg-accent&quot; type=&quot;button&quot;&gt;Ver oferta&lt;/button&gt;
+&lt;/section&gt;</code></pre>
+    </section>
   </main>
-    <script src="./theme-toggle.js"></script>
+
+  <script src="./docs-runtime.js"></script>
 </body>
 </html>

@@ -45,6 +45,7 @@
     "clean": "rm -rf lib",
     "compile": "tsc --outDir lib",
     "copy": "node scripts/copy-assets.js",
+    "docs": "node scripts/generate-docs.js",
     "snippets": "node scripts/generate-snippets.js",
     "build": "npm run clean && npm run compile && npm run copy && npm run snippets && npm link",
     "dev": "npm run build && node lib/cli.js watch",

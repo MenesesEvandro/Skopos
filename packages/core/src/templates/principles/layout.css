@@ -1,0 +1,36 @@
+@layer layout {
+  :root {
+    --{{s-}}layout-gap: calc(var(--{{s-}}base-unit, 0.25rem) * 3);
+    --{{s-}}layout-gap-tight: calc(var(--{{s-}}base-unit, 0.25rem) * 2);
+    --{{s-}}layout-gap-loose: calc(var(--{{s-}}base-unit, 0.25rem) * 5);
+  }
+
+  :where(.{{s-}}stack, [data-sk-layout="stack"]) {
+    display: grid;
+    gap: var(--{{s-}}layout-gap);
+  }
+
+  :where(.{{s-}}stack-tight) { gap: var(--{{s-}}layout-gap-tight); }
+  :where(.{{s-}}stack-loose) { gap: var(--{{s-}}layout-gap-loose); }
+
+  :where(.{{s-}}cluster, [data-sk-layout="cluster"]) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--{{s-}}layout-gap);
+  }
+
+  :where(.{{s-}}spread, [data-sk-layout="spread"]) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--{{s-}}layout-gap);
+  }
+
+  :where(.{{s-}}centered, [data-sk-layout="centered"]) {
+    display: grid;
+    place-items: center;
+    text-align: center;
+    gap: var(--{{s-}}layout-gap);
+  }
+}

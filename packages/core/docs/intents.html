@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="default" data-mode="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Intents e Tokens - Skopos CORE Docs</title>
+  <link rel="stylesheet" href="../dist/skopos.min.css?v=mlmw6nkm.o4" />
+  <style>
+    :root {
+      --doc-space-1: calc(var(--base-unit, 0.25rem) * 2);
+      --doc-space-2: calc(var(--base-unit, 0.25rem) * 3);
+      --doc-space-3: calc(var(--base-unit, 0.25rem) * 5);
+      --doc-space-4: calc(var(--base-unit, 0.25rem) * 7);
+      --doc-max-inline: 88rem;
+      --doc-page-accent: var(--brand);
+      --doc-ring: color-mix(in srgb, var(--brand), var(--canvas) 20%);
+      --doc-bg-gradient:
+        radial-gradient(140% 120% at 0% 0%, color-mix(in srgb, var(--brand), transparent 92%), transparent 65%),
+        radial-gradient(140% 120% at 100% 100%, color-mix(in srgb, var(--info), transparent 92%), transparent 65%),
+        var(--canvas);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-block-size: 100vb;
+      background: var(--doc-bg-gradient);
+    }
+
+    .doc-shell {
+      inline-size: min(var(--doc-max-inline), 100% - (var(--doc-space-2) * 2));
+      margin-inline: auto;
+      padding-block: var(--doc-space-4);
+      display: grid;
+      gap: var(--doc-space-2);
+    }
+
+    .doc-nav {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 10;
+      padding: var(--doc-space-2);
+      border: 1px solid var(--stroke-dim);
+      border-radius: var(--radius);
+      background: color-mix(in srgb, var(--surface), transparent 12%);
+      backdrop-filter: blur(10px);
+      display: grid;
+      gap: var(--doc-space-2);
+      box-shadow: 0 12px 28px color-mix(in srgb, var(--canvas), transparent 70%);
+    }
+
+    .doc-nav-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--doc-space-1);
+    }
+
+    .doc-nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--doc-space-1);
+    }
+
+    .doc-nav-links .btn[aria-current='page'] {
+      box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--doc-page-accent), transparent 20%);
+    }
+
+    .doc-hero,
+    .doc-section {
+      padding: var(--doc-space-3);
+      border: 1px solid var(--stroke-dim);
+      border-radius: var(--radius);
+      background: color-mix(in srgb, var(--surface), transparent 6%);
+      display: grid;
+      gap: var(--doc-space-2);
+    }
+
+    .doc-hero {
+      position: relative;
+      isolation: isolate;
+      overflow: clip;
+    }
+
+    .doc-hero::before {
+      content: '';
+      position: absolute;
+      inset: -18% -6% auto -6%;
+      block-size: 75%;
+      background:
+        radial-gradient(70% 90% at 15% 10%, color-mix(in srgb, var(--doc-page-accent), transparent 76%), transparent 72%),
+        radial-gradient(90% 120% at 100% 0%, color-mix(in srgb, var(--brand), transparent 90%), transparent 72%);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .doc-hero h1,
+    .doc-section h2,
+    .doc-card h3 {
+      margin: 0;
+      line-height: 1.15;
+    }
+
+    .doc-grid {
+      display: grid;
+      gap: var(--doc-space-2);
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+    }
+
+    .doc-card {
+      padding: var(--doc-space-2);
+      border: 1px solid var(--stroke-dim);
+      border-radius: var(--radius);
+      background: color-mix(in srgb, var(--surface-elevated), transparent 10%);
+      display: grid;
+      gap: var(--doc-space-2);
+      box-shadow: 0 8px 22px color-mix(in srgb, var(--canvas), transparent 82%);
+      transition: border-color 0.2s ease, translate 0.2s var(--ease-spring);
+    }
+
+    .doc-card:hover {
+      border-color: color-mix(in srgb, var(--doc-page-accent), var(--stroke-dim) 60%);
+      translate: 0 -1px;
+    }
+
+    .doc-card-head {
+      display: grid;
+      gap: calc(var(--doc-space-1) * 0.5);
+    }
+
+    .doc-card-head p {
+      margin: 0;
+      color: var(--content-muted);
+    }
+
+    .doc-stage {
+      display: grid;
+      gap: var(--doc-space-2);
+      padding: var(--doc-space-2);
+      border: 1px dashed
+        color-mix(in srgb, var(--doc-page-accent), var(--stroke-dim) 65%);
+      border-radius: var(--radius);
+      overflow: clip;
+      background:
+        linear-gradient(
+          180deg,
+          color-mix(in srgb, var(--doc-page-accent), transparent 96%),
+          color-mix(in srgb, var(--surface-sunken), var(--canvas) 50%)
+        );
+    }
+
+    .doc-code {
+      margin: 0;
+      border-radius: var(--radius);
+      border: 1px solid var(--stroke-dim);
+      padding: var(--doc-space-2);
+      background: color-mix(in srgb, var(--surface-sunken), transparent 8%);
+      overflow-x: auto;
+      white-space: pre-wrap;
+    }
+
+    .doc-code code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.875rem;
+    }
+
+    .doc-table-wrap {
+      overflow-x: auto;
+    }
+
+    .doc-table {
+      inline-size: 100%;
+      border-collapse: collapse;
+      border: 1px solid var(--stroke-dim);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--surface);
+    }
+
+    .doc-table th,
+    .doc-table td {
+      text-align: left;
+      padding: var(--doc-space-1) var(--doc-space-2);
+      border-block-end: 1px solid var(--stroke-dim);
+      vertical-align: top;
+    }
+
+    .doc-table thead th {
+      background: var(--surface-elevated);
+      color: var(--content-main);
+    }
+
+    .doc-table tbody tr:last-child th,
+    .doc-table tbody tr:last-child td {
+      border-block-end: 0;
+    }
+
+    .doc-list {
+      margin: 0;
+      padding-inline-start: 1.15rem;
+      display: grid;
+      gap: 0.35rem;
+      list-style: disc;
+    }
+
+    .doc-color-grid {
+      display: grid;
+      gap: var(--doc-space-2);
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+    }
+
+    .doc-color-card {
+      min-inline-size: 0;
+    }
+
+    .doc-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-block-size: 2rem;
+      padding-inline: 0.7rem;
+      border: 1px solid currentColor;
+      border-radius: 999px;
+      font-size: 0.875rem;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .doc-dialog,
+    .doc-popover,
+    .doc-tooltip {
+      color: var(--content-main);
+    }
+
+    .doc-dialog {
+      inline-size: min(34rem, 92vi);
+      border: 1px solid var(--stroke-strong);
+      border-radius: var(--radius);
+      padding: var(--doc-space-3);
+      background: var(--surface-elevated);
+      position: fixed;
+      inset: 0;
+      margin: auto;
+      max-block-size: calc(100vb - (var(--doc-space-2) * 2));
+      overflow: auto;
+      z-index: 72;
+    }
+
+    dialog.doc-dialog:not([open]) {
+      display: none;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: 68;
+      opacity: 0;
+      pointer-events: none;
+      background: color-mix(in srgb, var(--canvas), transparent 45%);
+      backdrop-filter: blur(0);
+      transition: opacity 0.2s ease, backdrop-filter 0.2s ease;
+    }
+
+    body:has(dialog.doc-dialog[data-sk-state='open'])::before {
+      opacity: 1;
+      backdrop-filter: blur(4px);
+    }
+
+    .doc-dialog::backdrop {
+      background: color-mix(in srgb, var(--canvas), transparent 25%);
+      backdrop-filter: blur(2px);
+    }
+
+    .doc-sheet {
+      inset-inline: 0;
+      inset-block-start: auto;
+      inset-block-end: 0;
+      margin-inline: auto;
+      margin-block: 0;
+      inline-size: min(40rem, 100%);
+      border-end-start-radius: 0;
+      border-end-end-radius: 0;
+      max-block-size: min(90vb, 32rem);
+    }
+
+    .doc-popover {
+      inline-size: min(22rem, 92vi);
+      margin: 0;
+      padding: var(--doc-space-2);
+      border: 1px solid var(--stroke-strong);
+      border-radius: var(--radius);
+      background: var(--surface-elevated);
+    }
+
+    .doc-popover[popover] {
+      display: none;
+      position: fixed;
+      inset-block-start: var(--doc-popover-top, 20%);
+      inset-inline-start: var(--doc-popover-left, 50%);
+      translate: var(--doc-popover-translate-x, -50%) 0;
+      box-shadow: var(--elevation-4);
+      z-index: 74;
+      max-inline-size: min(24rem, calc(100vi - (var(--doc-space-2) * 2)));
+    }
+
+    .doc-popover[data-sk-popover-open='true'] {
+      display: grid;
+    }
+
+    .doc-popover[popover]:popover-open {
+      display: grid;
+    }
+
+    .doc-tooltip {
+      inline-size: fit-content;
+      max-inline-size: min(24rem, 100%);
+      padding: 0.45rem 0.65rem;
+      border-radius: calc(var(--radius) * 0.75);
+    }
+
+    .doc-hover-tip {
+      position: relative;
+      inline-size: fit-content;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .doc-hover-tip .doc-tooltip {
+      position: absolute;
+      inset-block-start: calc(100% + 0.45rem);
+      inset-inline-start: 0;
+      opacity: 0;
+      pointer-events: none;
+      translate: 0 -0.25rem;
+      transition: opacity 0.16s ease, translate 0.16s var(--ease-spring);
+      box-shadow: var(--elevation-2);
+    }
+
+    .doc-hover-tip:hover .doc-tooltip,
+    .doc-hover-tip:focus-within .doc-tooltip {
+      opacity: 1;
+      translate: 0 0;
+    }
+
+    .toast-container {
+      position: fixed;
+      z-index: 80;
+      display: grid;
+      gap: 0.65rem;
+      pointer-events: none;
+      inline-size: min(22rem, calc(100% - (var(--doc-space-2) * 2)));
+    }
+
+    .toast-top-right {
+      inset-inline-end: var(--doc-space-2);
+      inset-block-start: var(--doc-space-2);
+    }
+
+    .toast-top-left {
+      inset-inline-start: var(--doc-space-2);
+      inset-block-start: var(--doc-space-2);
+    }
+
+    .toast-bottom-right {
+      inset-inline-end: var(--doc-space-2);
+      inset-block-end: var(--doc-space-2);
+    }
+
+    .toast-bottom-left {
+      inset-inline-start: var(--doc-space-2);
+      inset-block-end: var(--doc-space-2);
+    }
+
+    .toast-top-center {
+      inset-inline: 0;
+      inset-block-start: var(--doc-space-2);
+      margin-inline: auto;
+    }
+
+    .toast-bottom-center {
+      inset-inline: 0;
+      inset-block-end: var(--doc-space-2);
+      margin-inline: auto;
+    }
+
+    .toast {
+      pointer-events: auto;
+      position: relative;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      align-items: start;
+      gap: 0.7rem;
+      padding: 0.9rem;
+      padding-inline-end: 2.2rem;
+      border: 1px solid var(--stroke-strong);
+      border-radius: var(--radius);
+      background: var(--surface-elevated);
+      color: var(--content-main);
+      box-shadow: var(--elevation-3);
+      opacity: 0;
+      translate: 0 -0.4rem;
+      transition: opacity 0.2s ease, translate 0.2s var(--ease-spring);
+    }
+
+    .toast[data-sk-state='open'] {
+      opacity: 1;
+      translate: 0 0;
+    }
+
+    .toast-success {
+      border-color: var(--success);
+      background: color-mix(in srgb, var(--surface-elevated), var(--success) 10%);
+    }
+
+    .toast-error {
+      border-color: var(--danger);
+      background: color-mix(in srgb, var(--surface-elevated), var(--danger) 10%);
+    }
+
+    .toast-warning {
+      border-color: var(--warning);
+      background: color-mix(in srgb, var(--surface-elevated), var(--warning) 10%);
+    }
+
+    .toast-info {
+      border-color: var(--info);
+      background: color-mix(in srgb, var(--surface-elevated), var(--info) 10%);
+    }
+
+    .toast-icon {
+      inline-size: 1.35rem;
+      block-size: 1.35rem;
+      display: grid;
+      place-items: center;
+      border-radius: 999px;
+      background: color-mix(in srgb, currentColor, transparent 88%);
+      font-size: 0.9rem;
+      line-height: 1;
+    }
+
+    .toast-body {
+      display: grid;
+      gap: 0.28rem;
+      min-inline-size: 0;
+    }
+
+    .toast:not(:has(.toast-icon)) {
+      grid-template-columns: 1fr;
+    }
+
+    .toast-title {
+      font-size: 0.94rem;
+      line-height: 1.2;
+    }
+
+    .toast-message {
+      font-size: 0.85rem;
+      color: var(--content-muted);
+      line-height: 1.35;
+    }
+
+    .toast-footer {
+      margin-block-start: 0.45rem;
+      padding-block-start: 0.45rem;
+      border-block-start: 1px solid
+        color-mix(in srgb, var(--stroke-dim), transparent 35%);
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .toast-footer-start {
+      justify-content: flex-start;
+    }
+
+    .toast-footer-end {
+      justify-content: flex-end;
+    }
+
+    .toast-action {
+      font: inherit;
+      font-size: 0.84rem;
+      line-height: 1.25;
+      color: var(--brand);
+      background: none;
+      border: 0;
+      padding: 0;
+      margin: 0;
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+      cursor: pointer;
+    }
+
+    .toast-action:hover,
+    .toast-action:focus-visible {
+      color: color-mix(
+        in srgb,
+        var(--brand),
+        var(--content-main) 35%
+      );
+    }
+
+    .toast-action-button {
+      border: 1px solid var(--stroke-dim);
+      border-radius: calc(var(--radius) * 0.75);
+      background: var(--surface);
+      color: var(--content-main);
+      padding: 0.2rem 0.5rem;
+      text-decoration: none;
+    }
+
+    .toast-action-link {
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .toast-close {
+      position: absolute;
+      inset-inline-end: 0.4rem;
+      inset-block-start: 0.4rem;
+      inline-size: 1.5rem;
+      block-size: 1.5rem;
+      padding: 0;
+      display: grid;
+      place-items: center;
+      font-size: 1.25rem;
+      line-height: 1;
+      border: 0;
+      background: transparent;
+      color: color-mix(in srgb, var(--content-main), transparent 35%);
+      box-shadow: none;
+    }
+
+    .toast-close:hover,
+    .toast-close:focus-visible {
+      color: var(--content-main);
+      background: color-mix(in srgb, var(--surface), var(--canvas) 30%);
+    }
+
+    .doc-min-block {
+      min-block-size: 8rem;
+    }
+
+    .doc-empty {
+      min-block-size: 10rem;
+    }
+
+    body[data-doc-page='index'] .doc-stage {
+      border-style: solid;
+    }
+
+    body[data-doc-page='intents'] .doc-pill {
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+
+    body[data-doc-page='roles'] .doc-stage {
+      background:
+        linear-gradient(
+          90deg,
+          color-mix(in srgb, var(--doc-page-accent), transparent 97%),
+          color-mix(in srgb, var(--surface-sunken), var(--canvas) 45%)
+        );
+    }
+
+    body[data-doc-page='button'] .doc-stage .btn {
+      box-shadow: var(--elevation-2);
+    }
+
+    body[data-doc-page='forms'] .doc-stage {
+      align-items: start;
+    }
+
+    body[data-doc-page='forms'] .doc-stage form,
+    body[data-doc-page='forms'] .doc-stage .stack {
+      inline-size: min(36rem, 100%);
+    }
+
+    body[data-doc-page='disclosure'] .doc-stage details {
+      border-inline-start: 3px solid color-mix(in srgb, var(--doc-page-accent), transparent 30%);
+      padding-inline-start: calc(var(--doc-space-1) + 0.1rem);
+    }
+
+    body[data-doc-page='overlay'] .doc-stage {
+      align-items: start;
+    }
+
+    body[data-doc-page='layout'] .doc-stage .doc-empty,
+    body[data-doc-page='layout'] .doc-stage .doc-min-block {
+      border-style: dashed;
+    }
+
+    body[data-doc-page='motion'] .doc-stage [class*='motion-'] {
+      transform-origin: 50% 60%;
+    }
+
+    body[data-doc-page='atmosphere'] .doc-card {
+      overflow: clip;
+    }
+
+    body[data-doc-page='themes'] .doc-color-card {
+      transition: transform 0.24s var(--ease-spring);
+    }
+
+    body[data-doc-page='themes'] .doc-color-card:hover {
+      transform: translateY(-2px);
+    }
+
+    @media (min-width: 50rem) {
+      .doc-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .doc-color-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 72rem) {
+      .doc-color-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+  </style>
+</head>
+<body
+  class="bg-canvas text-content-main"
+  data-doc-page="intents"
+  style="--doc-page-accent: var(--info);"
+>
+  <main class="doc-shell">
+    <nav class="doc-nav" aria-label="Navegação da documentação">
+      <div class="doc-nav-head">
+        <strong>Skopos CORE Docs</strong>
+        <div class="cluster">
+          <button class="btn" type="button" data-doc-mode-toggle>Alternar modo</button>
+          <select class="field" data-doc-theme-select aria-label="Tema global">
+            <option value="default">Default</option>
+            <option value="ocean">Ocean</option>
+            <option value="forest">Forest</option>
+          </select>
+        </div>
+      </div>
+      <div class="doc-nav-links">
+<a href="./index.html" class="btn">Início</a>
+<a href="./intents.html" class="btn bg-accent" aria-current="page">Intents</a>
+<a href="./roles.html" class="btn">Roles</a>
+<a href="./button.html" class="btn">Button</a>
+<a href="./forms.html" class="btn">Forms</a>
+<a href="./disclosure.html" class="btn">Disclosure</a>
+<a href="./overlay.html" class="btn">Overlay</a>
+<a href="./layout.html" class="btn">Layout</a>
+<a href="./motion.html" class="btn">Motion</a>
+<a href="./atmosphere.html" class="btn">Atmosphere</a>
+<a href="./themes.html" class="btn">Themes</a>
+      </div>
+    </nav>
+
+    <header class="doc-hero atmosphere-paper">
+      <p class="text-content-muted">Fundação</p>
+      <h1>Intents e Tokens</h1>
+      <p class="text-content-muted">As seeds em `skopos.config.js` geram utilitários de cor e aliases semânticos automaticamente para todo o sistema.</p>
+    </header>
+
+    <section class="doc-section" aria-labelledby="demo-funcional">
+      <h2 id="demo-funcional">Exemplo funcional</h2>
+      <div class="doc-stage">
+<div class="doc-color-grid">
+<article class="doc-color-card surface bg-surface border-stroke-dim stack stack-tight">
+  <strong>Brand</strong>
+  <div class="cluster">
+    <span class="doc-pill bg-brand border-brand">.bg-brand</span>
+    <span class="doc-pill text-brand border-brand">.text-brand</span>
+    <span class="doc-pill btn-brand">.btn-brand</span>
+  </div>
+  <code>bg/text/border/btn/intent + brand</code>
+</article>
+<article class="doc-color-card surface bg-surface border-stroke-dim stack stack-tight">
+  <strong>Secondary</strong>
+  <div class="cluster">
+    <span class="doc-pill bg-secondary border-secondary">.bg-secondary</span>
+    <span class="doc-pill text-secondary border-secondary">.text-secondary</span>
+    <span class="doc-pill btn-secondary">.btn-secondary</span>
+  </div>
+  <code>bg/text/border/btn/intent + secondary</code>
+</article>
+<article class="doc-color-card surface bg-surface border-stroke-dim stack stack-tight">
+  <strong>Success</strong>
+  <div class="cluster">
+    <span class="doc-pill bg-success border-success">.bg-success</span>
+    <span class="doc-pill text-success border-success">.text-success</span>
+    <span class="doc-pill btn-success">.btn-success</span>
+  </div>
+  <code>bg/text/border/btn/intent + success</code>
+</article>
+<article class="doc-color-card surface bg-surface border-stroke-dim stack stack-tight">
+  <strong>Warning</strong>
+  <div class="cluster">
+    <span class="doc-pill bg-warning border-warning">.bg-warning</span>
+    <span class="doc-pill text-warning border-warning">.text-warning</span>
+    <span class="doc-pill btn-warning">.btn-warning</span>
+  </div>
+  <code>bg/text/border/btn/intent + warning</code>
+</article>
+<article class="doc-color-card surface bg-surface border-stroke-dim stack stack-tight">
+  <strong>Danger</strong>
+  <div class="cluster">
+    <span class="doc-pill bg-danger border-danger">.bg-danger</span>
+    <span class="doc-pill text-danger border-danger">.text-danger</span>
+    <span class="doc-pill btn-danger">.btn-danger</span>
+  </div>
+  <code>bg/text/border/btn/intent + danger</code>
+</article>
+<article class="doc-color-card surface bg-surface border-stroke-dim stack stack-tight">
+  <strong>Info</strong>
+  <div class="cluster">
+    <span class="doc-pill bg-info border-info">.bg-info</span>
+    <span class="doc-pill text-info border-info">.text-info</span>
+    <span class="doc-pill btn-info">.btn-info</span>
+  </div>
+  <code>bg/text/border/btn/intent + info</code>
+</article>
+<article class="doc-color-card surface bg-surface border-stroke-dim stack stack-tight">
+  <strong>Neutral</strong>
+  <div class="cluster">
+    <span class="doc-pill bg-neutral border-neutral">.bg-neutral</span>
+    <span class="doc-pill text-neutral border-neutral">.text-neutral</span>
+    <span class="doc-pill btn-neutral">.btn-neutral</span>
+  </div>
+  <code>bg/text/border/btn/intent + neutral</code>
+</article>
+</div>
+      </div>
+      <pre class="doc-code"><code>&lt;span class=&quot;bg-brand text-on-brand border-brand&quot;&gt;.bg-brand&lt;/span&gt;
+&lt;section class=&quot;intent-warning surface&quot;&gt;...&lt;/section&gt;</code></pre>
+    </section>
+
+    <section class="doc-section" aria-labelledby="variacoes">
+      <h2 id="variacoes">Variações</h2>
+      <div class="doc-grid">
+<article class="doc-card">
+  <header class="doc-card-head">
+    <h3>Intent por container</h3>
+    <p>Uma intenção aplicada no container coordena os papéis internos.</p>
+  </header>
+  <div class="doc-stage">
+<section class="surface intent-warning border-stroke-dim stack stack-tight">
+  <h3>intent-warning</h3>
+  <p class="text-content-muted">Conteúdo interno recebe a mesma direção de cor.</p>
+  <div class="cluster">
+    <button class="btn" type="button">Ação herdada</button>
+    <p class="feedback" role="status">Feedback herdado</p>
+  </div>
+</section>
+  </div>
+  <pre class="doc-code"><code>&lt;section class=&quot;surface intent-warning border-stroke-dim stack stack-tight&quot;&gt;
+  &lt;h3&gt;intent-warning&lt;/h3&gt;
+  &lt;p class=&quot;text-content-muted&quot;&gt;Conteúdo interno recebe a mesma direção de cor.&lt;/p&gt;
+  &lt;div class=&quot;cluster&quot;&gt;
+    &lt;button class=&quot;btn&quot; type=&quot;button&quot;&gt;Ação herdada&lt;/button&gt;
+    &lt;p class=&quot;feedback&quot; role=&quot;status&quot;&gt;Feedback herdado&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/section&gt;</code></pre>
+</article>
+<article class="doc-card">
+  <header class="doc-card-head">
+    <h3>Aliases por role</h3>
+    <p>Mesma seed aplicada em diferentes papéis.</p>
+  </header>
+  <div class="doc-stage">
+<div class="cluster">
+  <button class="btn btn-secondary" type="button">btn-secondary</button>
+  <input class="field field-info" value="field-info" aria-label="Campo semântico" />
+  <span class="feedback feedback-success" role="status">feedback-success</span>
+</div>
+  </div>
+  <pre class="doc-code"><code>&lt;div class=&quot;cluster&quot;&gt;
+  &lt;button class=&quot;btn btn-secondary&quot; type=&quot;button&quot;&gt;btn-secondary&lt;/button&gt;
+  &lt;input class=&quot;field field-info&quot; value=&quot;field-info&quot; aria-label=&quot;Campo semântico&quot; /&gt;
+  &lt;span class=&quot;feedback feedback-success&quot; role=&quot;status&quot;&gt;feedback-success&lt;/span&gt;
+&lt;/div&gt;</code></pre>
+</article>
+<article class="doc-card">
+  <header class="doc-card-head">
+    <h3>Seeds customizadas</h3>
+    <p>Qualquer seed adicional também gera classes utilitárias e aliases.</p>
+  </header>
+  <div class="doc-stage">
+<div class="cluster">
+  <span class="doc-pill border-brand text-brand">brand</span>
+  <span class="doc-pill border-secondary text-secondary">secondary</span>
+  <span class="doc-pill border-success text-success">success</span>
+  <span class="doc-pill border-warning text-warning">warning</span>
+  <span class="doc-pill border-danger text-danger">danger</span>
+  <span class="doc-pill border-info text-info">info</span>
+  <span class="doc-pill border-neutral text-neutral">neutral</span>
+</div>
+  </div>
+  <pre class="doc-code"><code>&lt;div class=&quot;cluster&quot;&gt;
+  &lt;span class=&quot;doc-pill border-brand text-brand&quot;&gt;brand&lt;/span&gt;
+  &lt;span class=&quot;doc-pill border-secondary text-secondary&quot;&gt;secondary&lt;/span&gt;
+  &lt;span class=&quot;doc-pill border-success text-success&quot;&gt;success&lt;/span&gt;
+  &lt;span class=&quot;doc-pill border-warning text-warning&quot;&gt;warning&lt;/span&gt;
+  &lt;span class=&quot;doc-pill border-danger text-danger&quot;&gt;danger&lt;/span&gt;
+  &lt;span class=&quot;doc-pill border-info text-info&quot;&gt;info&lt;/span&gt;
+  &lt;span class=&quot;doc-pill border-neutral text-neutral&quot;&gt;neutral&lt;/span&gt;
+&lt;/div&gt;</code></pre>
+</article>
+      </div>
+    </section>
+
+    <section class="doc-section" aria-labelledby="propriedades">
+      <h2 id="propriedades">Propriedades</h2>
+      <div class="doc-table-wrap">
+        <table class="doc-table">
+          <thead>
+            <tr>
+              <th scope="col">Propriedade</th>
+              <th scope="col">Quando usar</th>
+              <th scope="col">Efeito</th>
+              <th scope="col">Exemplo</th>
+            </tr>
+          </thead>
+          <tbody>
+<tr>
+  <th scope="row"><code>.bg-{seed}</code></th>
+  <td>Plano principal do bloco.</td>
+  <td>Aplica cor de fundo e atualiza contexto de intent.</td>
+  <td><code>class=&quot;bg-brand&quot;</code></td>
+</tr>
+<tr>
+  <th scope="row"><code>.text-{seed} / .text-on-{seed}</code></th>
+  <td>Cor de conteúdo orientada por token.</td>
+  <td>Texto legível em superfícies neutras e coloridas.</td>
+  <td><code>class=&quot;text-secondary&quot;</code></td>
+</tr>
+<tr>
+  <th scope="row"><code>.border-{seed}</code></th>
+  <td>Delimitar sem mudar o fundo.</td>
+  <td>Contorno com intenção semântica.</td>
+  <td><code>class=&quot;border-info&quot;</code></td>
+</tr>
+<tr>
+  <th scope="row"><code>.intent-{seed}</code></th>
+  <td>Contexto de cor em container.</td>
+  <td>Papéis internos herdam variações coerentes.</td>
+  <td><code>class=&quot;intent-warning&quot;</code></td>
+</tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="doc-section" aria-labelledby="boas-praticas">
+      <h2 id="boas-praticas">Uso, Boas Práticas e O Que Evitar</h2>
+      <div class="doc-grid">
+        <article class="doc-card">
+          <h3>Uso recomendado</h3>
+          <ul class="doc-list">
+<li>Nomeie seeds por significado de negócio.</li>
+<li>Aplique text-on-* quando o fundo for colorido.</li>
+<li>Prefira aliases semânticos em vez de hex hardcoded.</li>
+          </ul>
+        </article>
+        <article class="doc-card">
+          <h3>O que evitar</h3>
+          <ul class="doc-list">
+<li>Evite usar cor como único sinal para erro ou sucesso.</li>
+<li>Evite combinar várias intents conflitantes no mesmo eixo.</li>
+          </ul>
+        </article>
+        <article class="doc-card">
+          <h3>Acessibilidade</h3>
+          <ul class="doc-list">
+<li>Garanta contraste mínimo AA em todos os temas.</li>
+<li>Combine cor com label textual ou ícone com nome acessível.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="doc-section" aria-labelledby="snippet">
+      <h2 id="snippet">Snippet de Referência</h2>
+      <pre class="doc-code"><code>&lt;div class=&quot;cluster&quot;&gt;
+  &lt;button class=&quot;btn btn-secondary&quot; type=&quot;button&quot;&gt;Secundário&lt;/button&gt;
+  &lt;button class=&quot;btn btn-success&quot; type=&quot;button&quot;&gt;Sucesso&lt;/button&gt;
+&lt;/div&gt;
+&lt;section class=&quot;surface intent-warning&quot;&gt;...&lt;/section&gt;</code></pre>
+    </section>
+  </main>
+
+  <script src="./docs-runtime.js"></script>
+</body>
+</html>

@@ -28,7 +28,14 @@ export { Overlay } from "./components/overlay.js";
 export type { OverlayConfig } from "./components/overlay.js";
 
 export { notify, toastManager } from "./components/toast.js";
-export type { ToastType, ToastOptions } from "./components/toast.js";
+export type {
+  ToastType,
+  ToastPosition,
+  ToastAction,
+  ToastActionAlign,
+  ToastActionKind,
+  ToastOptions,
+} from "./components/toast.js";
 
 // Utilities
 export {

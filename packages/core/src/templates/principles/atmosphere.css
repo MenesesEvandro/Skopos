@@ -1,0 +1,39 @@
+@layer atmosphere-intents {
+  .{{s-}}atmosphere-paper {
+    background-color: var(--{{s-}}surface);
+    background-image:
+      linear-gradient(
+        to bottom,
+        color-mix(in srgb, var(--{{s-}}canvas), var(--{{s-}}surface) 70%),
+        var(--{{s-}}surface)
+      );
+    color: var(--{{s-}}content-main);
+  }
+
+  .{{s-}}atmosphere-depth {
+    background-color: var(--{{s-}}surface-sunken);
+    background-image:
+      radial-gradient(
+        120% 120% at 100% 0%,
+        color-mix(in srgb, var(--{{s-}}content-main), transparent 88%),
+        transparent
+      );
+    color: var(--{{s-}}content-main);
+  }
+
+  .{{s-}}atmosphere-aurora {
+    background-color: var(--{{s-}}canvas);
+    background-image:
+      radial-gradient(
+        120% 120% at 0% 0%,
+        color-mix(in srgb, var(--{{s-}}intent-accent, var(--{{s-}}brand)), transparent 80%),
+        transparent 60%
+      ),
+      radial-gradient(
+        120% 120% at 100% 100%,
+        color-mix(in srgb, var(--{{s-}}info), transparent 84%),
+        transparent 60%
+      );
+    color: var(--{{s-}}content-main);
+  }
+}

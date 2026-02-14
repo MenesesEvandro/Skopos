@@ -1,6 +1,0 @@
-.{{s-}}bg-{{key}} { background-color: var(--{{s-}}{{key}}); color: var(--{{s-}}text-on-{{key}}); }
-.{{s-}}fill-{{key}} { fill: var(--{{s-}}{{key}}); }
-.{{s-}}text-{{key}} { color: var(--{{s-}}{{key}}); }
-.{{s-}}text-on-{{key}} { color: var(--{{s-}}text-on-{{key}}); }
-.{{s-}}border-{{key}} { border-color: var(--{{s-}}{{key}}); }
-.{{s-}}hover\:border-{{key}}:hover { border-color: var(--{{s-}}{{key}}); }
