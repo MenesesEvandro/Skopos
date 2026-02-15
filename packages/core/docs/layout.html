@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Layout Semântico - Skopos CORE Docs</title>
-  <link rel="stylesheet" href="../dist/skopos.min.css?v=mlmz46x1.o8c" />
+  <link rel="stylesheet" href="../dist/skopos.min.css?v=mln4gadj.x3a" />
   <style>
     :root {
       --doc-space-1: calc(var(--base-unit, 0.25rem) * 2);
@@ -451,7 +451,7 @@
     <header class="doc-hero atmosphere-paper">
       <p class="text-content-muted">Fundação</p>
       <h1>Layout Semântico</h1>
-      <p class="text-content-muted">Primitivas de layout do CORE: stack, stack-tight, stack-loose, cluster, spread e centered.</p>
+      <p class="text-content-muted">Primitivas de layout do CORE + utilitários estruturais: stack, cluster, grid, borders, elevation, position e placement.</p>
     </header>
 
     <section class="doc-section" aria-labelledby="demo-funcional">
@@ -459,22 +459,33 @@
       <div class="doc-stage">
 <section class="surface bg-surface border-stroke-dim stack">
   <header class="spread">
-    <h3>spread</h3>
+    <h3>Layout + utilities</h3>
     <button class="btn" type="button">Ação</button>
   </header>
-  <div class="cluster">
-    <span class="doc-pill surface bg-surface-elevated border-stroke-dim">cluster item 1</span>
-    <span class="doc-pill surface bg-surface-elevated border-stroke-dim">cluster item 2</span>
-    <span class="doc-pill surface bg-surface-elevated border-stroke-dim">cluster item 3</span>
+  <div class="grid grid-cols-3 gap-4">
+    <article class="surface bg-surface-elevated border rounded shadow-1 stack stack-tight">
+      <strong>grid + border</strong>
+      <small class="text-content-muted">.grid .grid-cols-3 .gap-4</small>
+    </article>
+    <article class="surface bg-surface-elevated border-2 border-info rounded shadow-3 stack stack-tight">
+      <strong>elevation</strong>
+      <small class="text-content-muted">.shadow-3</small>
+    </article>
+    <article class="surface bg-surface-elevated border-4 border-secondary rounded-pill shadow-inner stack stack-tight">
+      <strong>borders</strong>
+      <small class="text-content-muted">.border-4 .rounded-pill</small>
+    </article>
   </div>
-  <div class="centered surface bg-surface-sunken border-stroke-dim doc-min-block">
-    centered
+  <div class="relative surface bg-surface-sunken border-stroke-dim rounded doc-min-block">
+    <span class="absolute top-2 right-2 doc-pill bg-brand">.top-2 .right-2</span>
+    <div class="centered">.relative + .absolute + placement</div>
   </div>
 </section>
       </div>
       <pre class="doc-code"><code>&lt;section class=&quot;stack&quot;&gt;
-  &lt;header class=&quot;spread&quot;&gt;...&lt;/header&gt;
-  &lt;div class=&quot;cluster&quot;&gt;...&lt;/div&gt;
+  &lt;div class=&quot;grid grid-cols-3 gap-4&quot;&gt;...&lt;/div&gt;
+  &lt;article class=&quot;surface border rounded shadow-2&quot;&gt;...&lt;/article&gt;
+  &lt;div class=&quot;relative&quot;&gt;&lt;span class=&quot;absolute top-2 right-2&quot;&gt;...&lt;/span&gt;&lt;/div&gt;
 &lt;/section&gt;</code></pre>
     </section>
 
@@ -519,19 +530,63 @@
 </article>
 <article class="doc-card">
   <header class="doc-card-head">
-    <h3>Estado vazio central</h3>
-    <p>Centered para mensagens de fallback.</p>
+    <h3>Grid utilitário</h3>
+    <p>Cards com grid explícito e spans.</p>
   </header>
   <div class="doc-stage">
-<section class="centered surface bg-surface border-stroke-dim doc-empty">
-  <h4>Nenhum resultado</h4>
-  <p class="text-content-muted">Ajuste os filtros para continuar.</p>
+<section class="grid grid-cols-4 gap-4">
+  <article class="surface bg-surface-elevated border rounded shadow-1 col-span-2">.col-span-2</article>
+  <article class="surface bg-surface-elevated border rounded shadow-1">A</article>
+  <article class="surface bg-surface-elevated border rounded shadow-1">B</article>
 </section>
   </div>
-  <pre class="doc-code"><code>&lt;section class=&quot;centered surface bg-surface border-stroke-dim doc-empty&quot;&gt;
-  &lt;h4&gt;Nenhum resultado&lt;/h4&gt;
-  &lt;p class=&quot;text-content-muted&quot;&gt;Ajuste os filtros para continuar.&lt;/p&gt;
+  <pre class="doc-code"><code>&lt;section class=&quot;grid grid-cols-4 gap-4&quot;&gt;
+  &lt;article class=&quot;surface bg-surface-elevated border rounded shadow-1 col-span-2&quot;&gt;.col-span-2&lt;/article&gt;
+  &lt;article class=&quot;surface bg-surface-elevated border rounded shadow-1&quot;&gt;A&lt;/article&gt;
+  &lt;article class=&quot;surface bg-surface-elevated border rounded shadow-1&quot;&gt;B&lt;/article&gt;
 &lt;/section&gt;</code></pre>
+</article>
+<article class="doc-card">
+  <header class="doc-card-head">
+    <h3>Placement e offset</h3>
+    <p>Offset positivo e negativo com classes nativas.</p>
+  </header>
+  <div class="doc-stage">
+<section class="relative surface bg-surface border-stroke-dim rounded doc-empty">
+  <span class="absolute top-2 left-2 doc-pill bg-success">top-2 left-2</span>
+  <span class="absolute -bottom-2 -right-2 doc-pill bg-warning">-bottom-2 -right-2</span>
+  <p class="centered text-content-muted">Placement utilitário sem JS.</p>
+</section>
+  </div>
+  <pre class="doc-code"><code>&lt;section class=&quot;relative surface bg-surface border-stroke-dim rounded doc-empty&quot;&gt;
+  &lt;span class=&quot;absolute top-2 left-2 doc-pill bg-success&quot;&gt;top-2 left-2&lt;/span&gt;
+  &lt;span class=&quot;absolute -bottom-2 -right-2 doc-pill bg-warning&quot;&gt;-bottom-2 -right-2&lt;/span&gt;
+  &lt;p class=&quot;centered text-content-muted&quot;&gt;Placement utilitário sem JS.&lt;/p&gt;
+&lt;/section&gt;</code></pre>
+</article>
+<article class="doc-card">
+  <header class="doc-card-head">
+    <h3>Borders + elevation</h3>
+    <p>Combinações comuns para hierarquia visual.</p>
+  </header>
+  <div class="doc-stage">
+<div class="grid grid-cols-2 gap-4">
+  <article class="surface bg-surface border rounded shadow-1 stack stack-tight">
+    <h4>Padrão</h4><p class="text-content-muted">.border .rounded .shadow-1</p>
+  </article>
+  <article class="surface bg-surface border-2 border-danger rounded-pill shadow-4 stack stack-tight">
+    <h4>Destaque</h4><p class="text-content-muted">.border-2 .rounded-pill .shadow-4</p>
+  </article>
+</div>
+  </div>
+  <pre class="doc-code"><code>&lt;div class=&quot;grid grid-cols-2 gap-4&quot;&gt;
+  &lt;article class=&quot;surface bg-surface border rounded shadow-1 stack stack-tight&quot;&gt;
+    &lt;h4&gt;Padrão&lt;/h4&gt;&lt;p class=&quot;text-content-muted&quot;&gt;.border .rounded .shadow-1&lt;/p&gt;
+  &lt;/article&gt;
+  &lt;article class=&quot;surface bg-surface border-2 border-danger rounded-pill shadow-4 stack stack-tight&quot;&gt;
+    &lt;h4&gt;Destaque&lt;/h4&gt;&lt;p class=&quot;text-content-muted&quot;&gt;.border-2 .rounded-pill .shadow-4&lt;/p&gt;
+  &lt;/article&gt;
+&lt;/div&gt;</code></pre>
 </article>
       </div>
     </section>
@@ -562,6 +617,30 @@
   <td><code>class=&quot;cluster&quot;</code></td>
 </tr>
 <tr>
+  <th scope="row"><code>.grid / .grid-cols-* / .col-span-* / .gap-*</code></th>
+  <td>Matriz de cards e painéis.</td>
+  <td>Estrutura de grade sem CSS custom por tela.</td>
+  <td><code>class=&quot;grid grid-cols-3 gap-4&quot;</code></td>
+</tr>
+<tr>
+  <th scope="row"><code>.border / .border-2 / .border-4 / .rounded*</code></th>
+  <td>Definir contorno e forma.</td>
+  <td>Hierarquia visual consistente e token-driven.</td>
+  <td><code>class=&quot;border-2 rounded-pill&quot;</code></td>
+</tr>
+<tr>
+  <th scope="row"><code>.shadow-*</code></th>
+  <td>Expressar nível de elevação.</td>
+  <td>Profundidade coerente com tokens do theme.</td>
+  <td><code>class=&quot;shadow-3&quot;</code></td>
+</tr>
+<tr>
+  <th scope="row"><code>.relative/.absolute + .top-*/.left-*/... (placement)</code></th>
+  <td>Badges, indicadores e affordances posicionados.</td>
+  <td>Posicionamento contextual com utilitários nativos.</td>
+  <td><code>class=&quot;absolute top-2 right-2&quot;</code></td>
+</tr>
+<tr>
   <th scope="row"><code>.spread</code></th>
   <td>Extremos de uma linha.</td>
   <td>Separa título e ação no mesmo eixo.</td>
@@ -586,6 +665,8 @@
           <ul class="doc-list">
 <li>Use stack como layout padrão de seção.</li>
 <li>Reserve spread para cabeçalhos e barras de ação.</li>
+<li>Use grid-cols e col-span para composição de cards.</li>
+<li>Use shadows e borders como tokens de hierarquia, não valores mágicos.</li>
 <li>Use centered só para estados focais.</li>
           </ul>
         </article>
@@ -593,6 +674,8 @@
           <h3>O que evitar</h3>
           <ul class="doc-list">
 <li>Evite wrappers extras só para adicionar gap.</li>
+<li>Evite position inline quando houver classes de placement.</li>
+<li>Evite misturar muitos níveis de shadow no mesmo bloco.</li>
 <li>Evite combinação de layout que inverte ordem semântica.</li>
           </ul>
         </article>
@@ -600,6 +683,7 @@
           <h3>Acessibilidade</h3>
           <ul class="doc-list">
 <li>Mantenha a ordem lógica do DOM.</li>
+<li>Garanta leitura linear quando usar grid com spans.</li>
 <li>Preserve headings hierárquicos dentro de blocos de layout.</li>
           </ul>
         </article>
@@ -609,8 +693,13 @@
     <section class="doc-section" aria-labelledby="snippet">
       <h2 id="snippet">Snippet de Referência</h2>
       <pre class="doc-code"><code>&lt;section class=&quot;stack&quot;&gt;
-  &lt;header class=&quot;spread&quot;&gt;&lt;h2&gt;Título&lt;/h2&gt;&lt;button class=&quot;btn&quot;&gt;Ação&lt;/button&gt;&lt;/header&gt;
-  &lt;div class=&quot;cluster&quot;&gt;&lt;span&gt;Tag A&lt;/span&gt;&lt;span&gt;Tag B&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;grid grid-cols-2 gap-4&quot;&gt;
+    &lt;article class=&quot;surface border rounded shadow-2&quot;&gt;Card A&lt;/article&gt;
+    &lt;article class=&quot;surface border-2 border-info rounded shadow-1&quot;&gt;Card B&lt;/article&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;relative surface border-stroke-dim rounded&quot;&gt;
+    &lt;span class=&quot;absolute top-2 right-2 doc-pill bg-brand&quot;&gt;Novo&lt;/span&gt;
+  &lt;/div&gt;
 &lt;/section&gt;</code></pre>
     </section>
   </main>

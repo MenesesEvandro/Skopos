@@ -1,0 +1,7 @@
+.{{bp}}{{s-}}border { border-width: 1px; border-style: solid; }
+.{{bp}}{{s-}}border-0 { border-width: 0; }
+.{{bp}}{{s-}}border-2 { border-width: 2px; border-style: solid; }
+.{{bp}}{{s-}}border-4 { border-width: 4px; border-style: solid; }
+.{{bp}}{{s-}}rounded-none { border-radius: 0; }
+.{{bp}}{{s-}}rounded { border-radius: var(--{{s-}}radius); }
+.{{bp}}{{s-}}rounded-pill { border-radius: 9999px; }

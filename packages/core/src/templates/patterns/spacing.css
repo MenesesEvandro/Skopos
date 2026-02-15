@@ -1,0 +1,15 @@
+.{{bp}}{{s-}}m-{{key}} { margin: {{value}}; }
+.{{bp}}{{s-}}mx-{{key}} { margin-inline: {{value}}; }
+.{{bp}}{{s-}}my-{{key}} { margin-block: {{value}}; }
+.{{bp}}{{s-}}mt-{{key}} { margin-top: {{value}}; }
+.{{bp}}{{s-}}mr-{{key}} { margin-right: {{value}}; }
+.{{bp}}{{s-}}mb-{{key}} { margin-bottom: {{value}}; }
+.{{bp}}{{s-}}ml-{{key}} { margin-left: {{value}}; }
+
+.{{bp}}{{s-}}p-{{key}} { padding: {{value}}; }
+.{{bp}}{{s-}}px-{{key}} { padding-inline: {{value}}; }
+.{{bp}}{{s-}}py-{{key}} { padding-block: {{value}}; }
+.{{bp}}{{s-}}pt-{{key}} { padding-top: {{value}}; }
+.{{bp}}{{s-}}pr-{{key}} { padding-right: {{value}}; }
+.{{bp}}{{s-}}pb-{{key}} { padding-bottom: {{value}}; }
+.{{bp}}{{s-}}pl-{{key}} { padding-left: {{value}}; }

@@ -32,6 +32,7 @@ interface CollectedStyles {
     manualLightBlock: string;
     multiThemeBlocks: string[];
     themeUtilities: string;
+    adaptiveLayoutBlock: string;
     templates: {
         resetCss: string;
         principlesCss: string;
@@ -41,7 +42,7 @@ interface CollectedStyles {
         buttonsBaseCss: string;
         fieldsBaseCss: string;
     };
-    componentsCss: string;
+    componentFlagsBlock: string;
     generatedUtilities: {
         generatedSpacing: string;
         generatedTypography: string;
@@ -123,6 +124,7 @@ export class CssGenerator {
     private async prepareContext(): Promise<void> {
         // Load plugins
         await this.pluginManager.loadPlugins();
+        this.templateProcessor.addTemplateDirs(this.pluginManager.getTemplateDirs());
 
         // Execute before generate hooks
         await this.pluginManager.executeBeforeGenerate();
@@ -136,9 +138,10 @@ export class CssGenerator {
             await this.generateAllVariables(prefix);
         const { rootBlock, mediaDarkBlock, manualDarkBlock, manualLightBlock } =
             this.generateThemeBlocks(prefix, lightThemeVars, darkThemeVars, coreVars);
+        const adaptiveLayoutBlock = this.generateAdaptiveLayoutBlock(prefix);
         const { templates, sharedBase } = this.loadAllTemplates();
         const generatedUtilities = this.generateAllUtilities(physicsExtras);
-        const componentsCss = '';
+        const componentFlagsBlock = this.generateComponentFlagsBlock(prefix);
 
         // Generate multi-theme CSS if configured
         const multiThemeBlocks = this.themeEngine.generateThemeVariables();
@@ -154,9 +157,10 @@ export class CssGenerator {
             manualLightBlock,
             multiThemeBlocks,
             themeUtilities,
+            adaptiveLayoutBlock,
             templates,
             sharedBase,
-            componentsCss,
+            componentFlagsBlock,
             generatedUtilities,
             pluginCss,
         };
@@ -173,7 +177,9 @@ export class CssGenerator {
             manualLightBlock,
             multiThemeBlocks,
             themeUtilities,
+            adaptiveLayoutBlock,
             templates,
+            componentFlagsBlock,
             generatedUtilities,
             pluginCss,
         } = styles;
@@ -186,8 +192,10 @@ export class CssGenerator {
             manualLightBlock,
             ...multiThemeBlocks,
             themeUtilities,
+            adaptiveLayoutBlock,
             templates.resetCss,
             templates.principlesCss,
+            componentFlagsBlock,
             generatedUtilities.generatedResponsive,
             generatedUtilities.generatedZIndex,
             generatedUtilities.generatedColors,
@@ -274,6 +282,40 @@ export class CssGenerator {
         const manualLightBlock = `${lightSelector} {\n${lightThemeVars.join('\n')}\n}`;
 
         return { rootBlock, mediaDarkBlock, manualDarkBlock, manualLightBlock };
+    }
+
+    /**
+     * Generate an adaptive spacing block for small viewports when enabled.
+     *
+     * @param prefix - Component prefix for CSS variables.
+     * @returns CSS block or empty string.
+     */
+    private generateAdaptiveLayoutBlock(prefix: string): string {
+        if (!this.config.layout?.adaptive) return '';
+
+        const p = prefix ? `${prefix}-` : '';
+        const sm = this.config.layout.breakpoints?.sm || '640px';
+        const adaptiveScale = Number((this.config.layout.spacingScale * 0.9).toFixed(4));
+
+        return `@media (max-width: calc(${sm} - 0.02px)) {\n  :root {\n    --${p}spacing-scale: ${adaptiveScale};\n  }\n}`;
+    }
+
+    /**
+     * Emit component flags in CSS so components.include affects CSS output.
+     *
+     * @param prefix - Component prefix.
+     * @returns CSS layer with component flags.
+     */
+    private generateComponentFlagsBlock(prefix: string): string {
+        const p = prefix ? `${prefix}-` : '';
+        const enabled = this.getEnabledComponents();
+
+        if (this.config.components?.include === 'all') {
+            return `@layer components {\n:root {\n  --${p}components-mode: all;\n}\n}`;
+        }
+
+        const vars = enabled.map((id) => `  --${p}component-${id}: 1;`).join('\n');
+        return `@layer components {\n:root {\n  --${p}components-mode: selective;\n${vars}\n}\n}`;
     }
 
     /**

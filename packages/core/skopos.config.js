@@ -5,11 +5,11 @@
 export default {
     /**
      * 0. CONTENT (Files to scan for class usage)
+     * Only files in this array will be scanned for class usage.
+     * It runs only if there's a --purge flag.
      */
     content: [
-        './index.html',
-        './examples/**/*.html',
-        './src/**/*.{html,js,ts,jsx,tsx,vue}'
+        './docs/**/*.html',
     ],
 
     /**

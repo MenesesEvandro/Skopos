@@ -1,0 +1,6 @@
+.{{bp}}{{s-}}w-{{key}} { width: {{value}}; }
+.{{bp}}{{s-}}h-{{key}} { height: {{value}}; }
+.{{bp}}{{s-}}min-w-{{key}} { min-width: {{value}}; }
+.{{bp}}{{s-}}min-h-{{key}} { min-height: {{value}}; }
+.{{bp}}{{s-}}max-w-{{key}} { max-width: {{value}}; }
+.{{bp}}{{s-}}max-h-{{key}} { max-height: {{value}}; }

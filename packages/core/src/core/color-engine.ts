@@ -24,6 +24,7 @@ export class ColorEngine {
     private autoNeutralBlend: number;
     private darkModeFormula: DarkModeFormula;
     private darkModeEnabled: boolean;
+    private generateScales: boolean;
 
     /**
      * Create a color engine instance.
@@ -36,6 +37,7 @@ export class ColorEngine {
         const colorConfig = config.colors || {};
         this.autoNeutralBlend = validateBlend(colorConfig.autoNeutralBlend ?? 0.02);
         this.contrastRatio = validateContrast(colorConfig.contrastRatio ?? 4.5);
+        this.generateScales = colorConfig.generateScales ?? false;
 
         // Determine dark mode strategy
         const darkMode = config.darkMode || {};
@@ -147,6 +149,9 @@ export class ColorEngine {
             rootVars.push(
                 `  --${prefix}text-on-${key}: ${getContrastText(hex, this.contrastRatio)};`,
             );
+            if (this.generateScales) {
+                rootVars.push(...this.generateScaleVariables(prefix, key, hex));
+            }
 
             // Dark Mode
             if (this.darkModeEnabled) {
@@ -164,6 +169,9 @@ export class ColorEngine {
                 darkVars.push(
                     `  --${prefix}text-on-${key}: ${getContrastText(darkHex, this.contrastRatio)};`,
                 );
+                if (this.generateScales) {
+                    darkVars.push(...this.generateScaleVariables(prefix, key, darkHex));
+                }
             }
         }
 
@@ -200,6 +208,36 @@ export class ColorEngine {
         }
 
         return { root: rootVars, dark: darkVars };
+    }
+
+    /**
+     * Generate semantic 50-900 scale variables for a seed using color-mix.
+     *
+     * @param prefix - Variable prefix.
+     * @param key - Seed key.
+     * @param baseColor - Base hex color.
+     * @returns CSS variable declarations for the scale.
+     */
+    private generateScaleVariables(prefix: string, key: string, baseColor: string): string[] {
+        const levels = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900] as const;
+        const vars: string[] = [];
+
+        levels.forEach((level) => {
+            if (level === 500) {
+                vars.push(`  --${prefix}${key}-${level}: ${baseColor};`);
+                return;
+            }
+
+            const towardsWhite = level < 500;
+            const distance = Math.abs(level - 500) / 500; // 0..0.9
+            const mixPct = Math.round(distance * 70); // Conservative mix so scales remain useful
+            const mixWith = towardsWhite ? 'white' : 'black';
+            vars.push(
+                `  --${prefix}${key}-${level}: color-mix(in srgb, ${baseColor} ${100 - mixPct}%, ${mixWith} ${mixPct}%);`,
+            );
+        });
+
+        return vars;
     }
 
     /**

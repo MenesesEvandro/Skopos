@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Componente Forms - Skopos CORE Docs</title>
-  <link rel="stylesheet" href="../dist/skopos.min.css?v=mlmz46x1.o8c" />
+  <link rel="stylesheet" href="../dist/skopos.min.css?v=mln4gadj.x3a" />
   <style>
     :root {
       --doc-space-1: calc(var(--base-unit, 0.25rem) * 2);
@@ -457,33 +457,35 @@
     <section class="doc-section" aria-labelledby="demo-funcional">
       <h2 id="demo-funcional">Exemplo funcional</h2>
       <div class="doc-stage">
-<form class="surface bg-surface border-stroke-dim stack" novalidate>
-  <label class="stack stack-tight">
-    <span>Nome completo</span>
-    <input class="field" required placeholder="Obrigatório" />
-  </label>
-  <label class="stack stack-tight">
-    <span>E-mail</span>
-    <input class="field field-info" type="email" placeholder="voce@empresa.com" />
-  </label>
-  <label class="stack stack-tight">
-    <span>Plano</span>
-    <select class="field">
-      <option>Starter</option>
-      <option>Pro</option>
-      <option>Enterprise</option>
-    </select>
-  </label>
-  <p class="feedback feedback-success" role="status">Dados válidos e prontos para envio.</p>
+<form class="surface bg-surface border-stroke-dim rounded shadow-1 stack" novalidate>
+  <div class="grid grid-cols-2 gap-4">
+    <label class="stack stack-tight col-span-2">
+      <span>Nome completo</span>
+      <input class="field border rounded" required placeholder="Obrigatório" />
+    </label>
+    <label class="stack stack-tight">
+      <span>E-mail</span>
+      <input class="field field-info border border-info" type="email" placeholder="voce@empresa.com" />
+    </label>
+    <label class="stack stack-tight">
+      <span>Plano</span>
+      <select class="field border rounded">
+        <option>Starter</option>
+        <option>Pro</option>
+        <option>Enterprise</option>
+      </select>
+    </label>
+  </div>
+  <p class="feedback feedback-success border rounded" role="status">Dados válidos e prontos para envio.</p>
   <div class="cluster">
     <button class="btn" type="reset">Limpar</button>
-    <button class="btn bg-accent" type="submit">Enviar</button>
+    <button class="btn bg-accent shadow-2" type="submit">Enviar</button>
   </div>
 </form>
       </div>
       <pre class="doc-code"><code>&lt;input class=&quot;field&quot; required /&gt;
 &lt;select class=&quot;field&quot;&gt;...&lt;/select&gt;
-&lt;p class=&quot;feedback feedback-success&quot; role=&quot;status&quot;&gt;...&lt;/p&gt;</code></pre>
+&lt;p class=&quot;feedback feedback-success border rounded&quot; role=&quot;status&quot;&gt;...&lt;/p&gt;</code></pre>
     </section>
 
     <section class="doc-section" aria-labelledby="variacoes">
@@ -574,6 +576,12 @@
   <td><code>class=&quot;feedback-success&quot;</code></td>
 </tr>
 <tr>
+  <th scope="row"><code>.grid / .col-span-* / .gap-*</code></th>
+  <td>Layouts de formulário em múltiplas colunas.</td>
+  <td>Organiza campos sem wrappers ad-hoc.</td>
+  <td><code>class=&quot;grid grid-cols-2 gap-4&quot;</code></td>
+</tr>
+<tr>
   <th scope="row"><code>:user-invalid / [aria-invalid=&quot;true&quot;]</code></th>
   <td>Erro de entrada.</td>
   <td>Realça estado inválido sem JS adicional.</td>
@@ -592,6 +600,7 @@
           <ul class="doc-list">
 <li>Use labels explícitos e claros para todo campo.</li>
 <li>Prefira validação nativa antes de lógica custom.</li>
+<li>Use grid + col-span para formulários complexos.</li>
 <li>Mantenha feedback perto da ação de submit.</li>
           </ul>
         </article>

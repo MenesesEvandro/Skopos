@@ -503,18 +503,18 @@ ${colors
             category: 'Componente',
             summary:
                 'Button é uma composição de role + intent. Use a role `.btn` e aplique intenção com `.bg-accent` ou `.btn-{seed}`.',
-            functionalDemo: `<section class="${c('surface', 'bg-surface', 'border-stroke-dim', 'stack')}">
-  <div class="${c('cluster')}">
-    <button class="${c('btn', 'bg-accent')}" type="button">Primário</button>
-    <button class="${c('btn', `btn-${secondary}`)}" type="button">Secundário</button>
-    <button class="${c('btn', `btn-${danger}`)}" type="button">Perigo</button>
-    <button class="${c('btn')}" type="button" disabled>Desabilitado</button>
+            functionalDemo: `<section class="${c('surface', 'bg-surface', 'border-stroke-dim', 'rounded', 'shadow-1', 'stack')}">
+  <div class="${c('grid', 'grid-cols-2', 'gap-4')}">
+    <button class="${c('btn', 'bg-accent', 'shadow-2')}" type="button">Primário</button>
+    <button class="${c('btn', `btn-${secondary}`, 'border', `border-${secondary}`)}" type="button">Secundário</button>
+    <button class="${c('btn', `btn-${danger}`, 'shadow-3')}" type="button">Perigo</button>
+    <button class="${c('btn', 'border-2', 'rounded-pill')}" type="button" disabled>Desabilitado</button>
   </div>
-  <p class="${c('feedback', `feedback-${neutral}`)}" role="status">Role <code>.btn</code> com variações semânticas por seed.</p>
+  <p class="${c('feedback', `feedback-${neutral}`, 'border', 'rounded')}" role="status">Role <code>.btn</code> com variações semânticas por seed e utilitários.</p>
 </section>`,
             functionalCode: `<button class="${c('btn', 'bg-accent')}" type="button">Primário</button>
-<button class="${c('btn', `btn-${secondary}`)}" type="button">Secundário</button>
-<button class="${c('btn')}" type="button" disabled>Desabilitado</button>`,
+<button class="${c('btn', `btn-${secondary}`, 'border', `border-${secondary}`)}" type="button">Secundário</button>
+<button class="${c('btn', 'shadow-2')}" type="button">Ação com elevação</button>`,
             variations: [
                 {
                     title: 'Toolbar com toggle',
@@ -559,6 +559,12 @@ ${colors
                     example: `class="${c('btn', `btn-${secondary}`)}"`,
                 },
                 {
+                    property: '.shadow-* / .border-* / .rounded*',
+                    when: 'Ajustar destaque visual do botão.',
+                    effect: 'Define hierarquia, contorno e forma sem CSS custom.',
+                    example: `class="${c('btn', 'shadow-2', 'border-2', 'rounded-pill')}"`,
+                },
+                {
                     property: '[aria-pressed="true"] / :disabled',
                     when: 'Estados nativos de interação.',
                     effect: 'Feedback visual e semântico sem hacks.',
@@ -568,6 +574,7 @@ ${colors
             usage: [
                 'Use texto curto e orientado por ação.',
                 'Escolha uma seed semântica para cada contexto.',
+                'Use shadow/border para hierarquia entre ações primária e secundária.',
                 'Para toggle, use aria-pressed e mantenha valor sincronizado.',
             ],
             avoid: [
@@ -588,32 +595,34 @@ ${colors
             category: 'Componente',
             summary:
                 'Formulários semânticos com `.field`, intents por seed e feedback acessível para sucesso, aviso e erro.',
-            functionalDemo: `<form class="${c('surface', 'bg-surface', 'border-stroke-dim', 'stack')}" novalidate>
-  <label class="${c('stack', 'stack-tight')}">
-    <span>Nome completo</span>
-    <input class="${c('field')}" required placeholder="Obrigatório" />
-  </label>
-  <label class="${c('stack', 'stack-tight')}">
-    <span>E-mail</span>
-    <input class="${c('field', `field-${info}`)}" type="email" placeholder="voce@empresa.com" />
-  </label>
-  <label class="${c('stack', 'stack-tight')}">
-    <span>Plano</span>
-    <select class="${c('field')}">
-      <option>Starter</option>
-      <option>Pro</option>
-      <option>Enterprise</option>
-    </select>
-  </label>
-  <p class="${c('feedback', `feedback-${success}`)}" role="status">Dados válidos e prontos para envio.</p>
+            functionalDemo: `<form class="${c('surface', 'bg-surface', 'border-stroke-dim', 'rounded', 'shadow-1', 'stack')}" novalidate>
+  <div class="${c('grid', 'grid-cols-2', 'gap-4')}">
+    <label class="${c('stack', 'stack-tight', 'col-span-2')}">
+      <span>Nome completo</span>
+      <input class="${c('field', 'border', 'rounded')}" required placeholder="Obrigatório" />
+    </label>
+    <label class="${c('stack', 'stack-tight')}">
+      <span>E-mail</span>
+      <input class="${c('field', `field-${info}`, 'border', `border-${info}`)}" type="email" placeholder="voce@empresa.com" />
+    </label>
+    <label class="${c('stack', 'stack-tight')}">
+      <span>Plano</span>
+      <select class="${c('field', 'border', 'rounded')}">
+        <option>Starter</option>
+        <option>Pro</option>
+        <option>Enterprise</option>
+      </select>
+    </label>
+  </div>
+  <p class="${c('feedback', `feedback-${success}`, 'border', 'rounded')}" role="status">Dados válidos e prontos para envio.</p>
   <div class="${c('cluster')}">
     <button class="${c('btn')}" type="reset">Limpar</button>
-    <button class="${c('btn', 'bg-accent')}" type="submit">Enviar</button>
+    <button class="${c('btn', 'bg-accent', 'shadow-2')}" type="submit">Enviar</button>
   </div>
 </form>`,
             functionalCode: `<input class="${c('field')}" required />
 <select class="${c('field')}">...</select>
-<p class="${c('feedback', `feedback-${success}`)}" role="status">...</p>`,
+<p class="${c('feedback', `feedback-${success}`, 'border', 'rounded')}" role="status">...</p>`,
             variations: [
                 {
                     title: 'Validação nativa',
@@ -661,6 +670,12 @@ ${colors
                     example: `class="${c(`feedback-${success}`)}"`,
                 },
                 {
+                    property: '.grid / .col-span-* / .gap-*',
+                    when: 'Layouts de formulário em múltiplas colunas.',
+                    effect: 'Organiza campos sem wrappers ad-hoc.',
+                    example: `class="${c('grid', 'grid-cols-2', 'gap-4')}"`,
+                },
+                {
                     property: ':user-invalid / [aria-invalid="true"]',
                     when: 'Erro de entrada.',
                     effect: 'Realça estado inválido sem JS adicional.',
@@ -670,6 +685,7 @@ ${colors
             usage: [
                 'Use labels explícitos e claros para todo campo.',
                 'Prefira validação nativa antes de lógica custom.',
+                'Use grid + col-span para formulários complexos.',
                 'Mantenha feedback perto da ação de submit.',
             ],
             avoid: [
@@ -786,12 +802,12 @@ ${colors
             category: 'Componente',
             summary:
                 'Use elementos nativos para sobreposição: `dialog` para fluxo bloqueante e `[popover]` para interações leves.',
-            functionalDemo: `<section class="${c('stack')}">
-  <div class="${c('cluster')}">
+            functionalDemo: `<section class="${c('surface', 'bg-surface', 'border-stroke-dim', 'rounded', 'shadow-1', 'stack')}">
+  <div class="${c('grid', 'grid-cols-3', 'gap-4')}">
     <button class="${c('btn', 'bg-accent')}" type="button" data-doc-open-dialog="docs-dialog">Abrir dialog</button>
     <button class="${c('btn')}" type="button" popovertarget="docs-popover" data-doc-open-popover="docs-popover" aria-controls="docs-popover">Abrir popover</button>
     <button
-      class="${c('btn', `btn-${success}`)}"
+      class="${c('btn', `btn-${success}`, 'shadow-2')}"
       type="button"
       data-doc-toast
       data-doc-toast-type="success"
@@ -803,7 +819,7 @@ ${colors
       Toast sucesso
     </button>
   </div>
-  <dialog id="docs-dialog" class="doc-dialog ${c('stack')}" data-close-on-backdrop>
+  <dialog id="docs-dialog" class="doc-dialog ${c('stack', 'border', 'rounded', 'shadow-4')}" data-close-on-backdrop>
     <header class="${c('spread')}">
       <h3>Dialog nativo</h3>
       <button class="${c('btn')}" type="button" data-doc-close-dialog aria-label="Fechar">Fechar</button>
@@ -814,7 +830,7 @@ ${colors
       <button class="${c('btn', 'bg-accent')}" type="button" data-doc-close-dialog>Confirmar</button>
     </div>
   </dialog>
-  <section id="docs-popover" popover class="doc-popover ${c('stack', 'stack-tight')}" aria-hidden="true">
+  <section id="docs-popover" popover class="doc-popover ${c('stack', 'stack-tight', 'border', 'rounded', 'shadow-3')}" aria-hidden="true">
     <strong>Popover nativo</strong>
     <p class="${c('text-content-muted')}">Aparece apenas por clique/contexto.</p>
     <button class="${c('btn')}" type="button" data-doc-close-popover="docs-popover">Fechar</button>
@@ -972,6 +988,12 @@ ${colors
                     effect: 'Toast com título, descrição, ação, posição e duração.',
                     example: `notify('success', 'Concluído', { duration: -1, actionAlign: 'left', action: { label: 'Desfazer' } })`,
                 },
+                {
+                    property: '.border / .rounded / .shadow-* em overlays',
+                    when: 'Definir destaque de dialog/popover sem CSS isolado.',
+                    effect: 'Estrutura visual padronizada por tokens.',
+                    example: `class="${c('doc-dialog', 'border', 'rounded', 'shadow-4')}"`,
+                },
             ],
             usage: [
                 'Inclua ação de fechar em todo dialog.',
@@ -1000,24 +1022,35 @@ ${colors
             title: 'Layout Semântico',
             category: 'Fundação',
             summary:
-                'Primitivas de layout do CORE: stack, stack-tight, stack-loose, cluster, spread e centered.',
+                'Primitivas de layout do CORE + utilitários estruturais: stack, cluster, grid, borders, elevation, position e placement.',
             functionalDemo: `<section class="${c('surface', 'bg-surface', 'border-stroke-dim', 'stack')}">
   <header class="${c('spread')}">
-    <h3>spread</h3>
+    <h3>Layout + utilities</h3>
     <button class="${c('btn')}" type="button">Ação</button>
   </header>
-  <div class="${c('cluster')}">
-    <span class="doc-pill ${c('surface', 'bg-surface-elevated', 'border-stroke-dim')}">cluster item 1</span>
-    <span class="doc-pill ${c('surface', 'bg-surface-elevated', 'border-stroke-dim')}">cluster item 2</span>
-    <span class="doc-pill ${c('surface', 'bg-surface-elevated', 'border-stroke-dim')}">cluster item 3</span>
+  <div class="${c('grid', 'grid-cols-3', 'gap-4')}">
+    <article class="${c('surface', 'bg-surface-elevated', 'border', 'rounded', 'shadow-1', 'stack', 'stack-tight')}">
+      <strong>grid + border</strong>
+      <small class="${c('text-content-muted')}">.grid .grid-cols-3 .gap-4</small>
+    </article>
+    <article class="${c('surface', 'bg-surface-elevated', 'border-2', `border-${info}`, 'rounded', 'shadow-3', 'stack', 'stack-tight')}">
+      <strong>elevation</strong>
+      <small class="${c('text-content-muted')}">.shadow-3</small>
+    </article>
+    <article class="${c('surface', 'bg-surface-elevated', 'border-4', `border-${secondary}`, 'rounded-pill', 'shadow-inner', 'stack', 'stack-tight')}">
+      <strong>borders</strong>
+      <small class="${c('text-content-muted')}">.border-4 .rounded-pill</small>
+    </article>
   </div>
-  <div class="${c('centered', 'surface', 'bg-surface-sunken', 'border-stroke-dim')} doc-min-block">
-    centered
+  <div class="${c('relative', 'surface', 'bg-surface-sunken', 'border-stroke-dim', 'rounded')} doc-min-block">
+    <span class="${c('absolute', 'top-2', 'right-2', 'doc-pill', `bg-${primary}`)}">.top-2 .right-2</span>
+    <div class="${c('centered')}">.relative + .absolute + placement</div>
   </div>
 </section>`,
             functionalCode: `<section class="${c('stack')}">
-  <header class="${c('spread')}">...</header>
-  <div class="${c('cluster')}">...</div>
+  <div class="${c('grid', 'grid-cols-3', 'gap-4')}">...</div>
+  <article class="${c('surface', 'border', 'rounded', 'shadow-2')}">...</article>
+  <div class="${c('relative')}"><span class="${c('absolute', 'top-2', 'right-2')}">...</span></div>
 </section>`,
             variations: [
                 {
@@ -1039,12 +1072,34 @@ ${colors
 </div>`,
                 },
                 {
-                    title: 'Estado vazio central',
-                    description: 'Centered para mensagens de fallback.',
-                    demo: `<section class="${c('centered', 'surface', 'bg-surface', 'border-stroke-dim')} doc-empty">
-  <h4>Nenhum resultado</h4>
-  <p class="${c('text-content-muted')}">Ajuste os filtros para continuar.</p>
+                    title: 'Grid utilitário',
+                    description: 'Cards com grid explícito e spans.',
+                    demo: `<section class="${c('grid', 'grid-cols-4', 'gap-4')}">
+  <article class="${c('surface', 'bg-surface-elevated', 'border', 'rounded', 'shadow-1', 'col-span-2')}">.col-span-2</article>
+  <article class="${c('surface', 'bg-surface-elevated', 'border', 'rounded', 'shadow-1')}">A</article>
+  <article class="${c('surface', 'bg-surface-elevated', 'border', 'rounded', 'shadow-1')}">B</article>
 </section>`,
+                },
+                {
+                    title: 'Placement e offset',
+                    description: 'Offset positivo e negativo com classes nativas.',
+                    demo: `<section class="${c('relative', 'surface', 'bg-surface', 'border-stroke-dim', 'rounded')} doc-empty">
+  <span class="${c('absolute', 'top-2', 'left-2', 'doc-pill', `bg-${success}`)}">top-2 left-2</span>
+  <span class="${c('absolute', '-bottom-2', '-right-2', 'doc-pill', `bg-${warning}`)}">-bottom-2 -right-2</span>
+  <p class="${c('centered', 'text-content-muted')}">Placement utilitário sem JS.</p>
+</section>`,
+                },
+                {
+                    title: 'Borders + elevation',
+                    description: 'Combinações comuns para hierarquia visual.',
+                    demo: `<div class="${c('grid', 'grid-cols-2', 'gap-4')}">
+  <article class="${c('surface', 'bg-surface', 'border', 'rounded', 'shadow-1', 'stack', 'stack-tight')}">
+    <h4>Padrão</h4><p class="${c('text-content-muted')}">.border .rounded .shadow-1</p>
+  </article>
+  <article class="${c('surface', 'bg-surface', 'border-2', `border-${danger}`, 'rounded-pill', 'shadow-4', 'stack', 'stack-tight')}">
+    <h4>Destaque</h4><p class="${c('text-content-muted')}">.border-2 .rounded-pill .shadow-4</p>
+  </article>
+</div>`,
                 },
             ],
             properties: [
@@ -1059,6 +1114,30 @@ ${colors
                     when: 'Itens alinhados em linha com quebra.',
                     effect: 'Distribuição fluida e responsiva.',
                     example: `class="${c('cluster')}"`,
+                },
+                {
+                    property: '.grid / .grid-cols-* / .col-span-* / .gap-*',
+                    when: 'Matriz de cards e painéis.',
+                    effect: 'Estrutura de grade sem CSS custom por tela.',
+                    example: `class="${c('grid', 'grid-cols-3', 'gap-4')}"`,
+                },
+                {
+                    property: '.border / .border-2 / .border-4 / .rounded*',
+                    when: 'Definir contorno e forma.',
+                    effect: 'Hierarquia visual consistente e token-driven.',
+                    example: `class="${c('border-2', 'rounded-pill')}"`,
+                },
+                {
+                    property: '.shadow-*',
+                    when: 'Expressar nível de elevação.',
+                    effect: 'Profundidade coerente com tokens do theme.',
+                    example: `class="${c('shadow-3')}"`,
+                },
+                {
+                    property: '.relative/.absolute + .top-*/.left-*/... (placement)',
+                    when: 'Badges, indicadores e affordances posicionados.',
+                    effect: 'Posicionamento contextual com utilitários nativos.',
+                    example: `class="${c('absolute', 'top-2', 'right-2')}"`,
                 },
                 {
                     property: '.spread',
@@ -1076,19 +1155,29 @@ ${colors
             usage: [
                 'Use stack como layout padrão de seção.',
                 'Reserve spread para cabeçalhos e barras de ação.',
+                'Use grid-cols e col-span para composição de cards.',
+                'Use shadows e borders como tokens de hierarquia, não valores mágicos.',
                 'Use centered só para estados focais.',
             ],
             avoid: [
                 'Evite wrappers extras só para adicionar gap.',
+                'Evite position inline quando houver classes de placement.',
+                'Evite misturar muitos níveis de shadow no mesmo bloco.',
                 'Evite combinação de layout que inverte ordem semântica.',
             ],
             accessibility: [
                 'Mantenha a ordem lógica do DOM.',
+                'Garanta leitura linear quando usar grid com spans.',
                 'Preserve headings hierárquicos dentro de blocos de layout.',
             ],
             snippet: `<section class="${c('stack')}">
-  <header class="${c('spread')}"><h2>Título</h2><button class="${c('btn')}">Ação</button></header>
-  <div class="${c('cluster')}"><span>Tag A</span><span>Tag B</span></div>
+  <div class="${c('grid', 'grid-cols-2', 'gap-4')}">
+    <article class="${c('surface', 'border', 'rounded', 'shadow-2')}">Card A</article>
+    <article class="${c('surface', 'border-2', `border-${info}`, 'rounded', 'shadow-1')}">Card B</article>
+  </div>
+  <div class="${c('relative', 'surface', 'border-stroke-dim', 'rounded')}">
+    <span class="${c('absolute', 'top-2', 'right-2', 'doc-pill', `bg-${primary}`)}">Novo</span>
+  </div>
 </section>`,
         },
         {

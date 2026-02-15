@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Componente Overlay - Skopos CORE Docs</title>
-  <link rel="stylesheet" href="../dist/skopos.min.css?v=mlmz46x1.o8c" />
+  <link rel="stylesheet" href="../dist/skopos.min.css?v=mln4gadj.x3a" />
   <style>
     :root {
       --doc-space-1: calc(var(--base-unit, 0.25rem) * 2);
@@ -457,12 +457,12 @@
     <section class="doc-section" aria-labelledby="demo-funcional">
       <h2 id="demo-funcional">Exemplo funcional</h2>
       <div class="doc-stage">
-<section class="stack">
-  <div class="cluster">
+<section class="surface bg-surface border-stroke-dim rounded shadow-1 stack">
+  <div class="grid grid-cols-3 gap-4">
     <button class="btn bg-accent" type="button" data-doc-open-dialog="docs-dialog">Abrir dialog</button>
     <button class="btn" type="button" popovertarget="docs-popover" data-doc-open-popover="docs-popover" aria-controls="docs-popover">Abrir popover</button>
     <button
-      class="btn btn-success"
+      class="btn btn-success shadow-2"
       type="button"
       data-doc-toast
       data-doc-toast-type="success"
@@ -474,7 +474,7 @@
       Toast sucesso
     </button>
   </div>
-  <dialog id="docs-dialog" class="doc-dialog stack" data-close-on-backdrop>
+  <dialog id="docs-dialog" class="doc-dialog stack border rounded shadow-4" data-close-on-backdrop>
     <header class="spread">
       <h3>Dialog nativo</h3>
       <button class="btn" type="button" data-doc-close-dialog aria-label="Fechar">Fechar</button>
@@ -485,7 +485,7 @@
       <button class="btn bg-accent" type="button" data-doc-close-dialog>Confirmar</button>
     </div>
   </dialog>
-  <section id="docs-popover" popover class="doc-popover stack stack-tight" aria-hidden="true">
+  <section id="docs-popover" popover class="doc-popover stack stack-tight border rounded shadow-3" aria-hidden="true">
     <strong>Popover nativo</strong>
     <p class="text-content-muted">Aparece apenas por clique/contexto.</p>
     <button class="btn" type="button" data-doc-close-popover="docs-popover">Fechar</button>
@@ -783,6 +783,12 @@
   <td>Notificações rápidas e customizadas.</td>
   <td>Toast com título, descrição, ação, posição e duração.</td>
   <td><code>notify(&#39;success&#39;, &#39;Concluído&#39;, { duration: -1, actionAlign: &#39;left&#39;, action: { label: &#39;Desfazer&#39; } })</code></td>
+</tr>
+<tr>
+  <th scope="row"><code>.border / .rounded / .shadow-* em overlays</code></th>
+  <td>Definir destaque de dialog/popover sem CSS isolado.</td>
+  <td>Estrutura visual padronizada por tokens.</td>
+  <td><code>class=&quot;doc-dialog border rounded shadow-4&quot;</code></td>
 </tr>
           </tbody>
         </table>

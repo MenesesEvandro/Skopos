@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Componente Button - Skopos CORE Docs</title>
-  <link rel="stylesheet" href="../dist/skopos.min.css?v=mlmz46x1.o8c" />
+  <link rel="stylesheet" href="../dist/skopos.min.css?v=mln4gadj.x3a" />
   <style>
     :root {
       --doc-space-1: calc(var(--base-unit, 0.25rem) * 2);
@@ -457,19 +457,19 @@
     <section class="doc-section" aria-labelledby="demo-funcional">
       <h2 id="demo-funcional">Exemplo funcional</h2>
       <div class="doc-stage">
-<section class="surface bg-surface border-stroke-dim stack">
-  <div class="cluster">
-    <button class="btn bg-accent" type="button">Primário</button>
-    <button class="btn btn-secondary" type="button">Secundário</button>
-    <button class="btn btn-danger" type="button">Perigo</button>
-    <button class="btn" type="button" disabled>Desabilitado</button>
+<section class="surface bg-surface border-stroke-dim rounded shadow-1 stack">
+  <div class="grid grid-cols-2 gap-4">
+    <button class="btn bg-accent shadow-2" type="button">Primário</button>
+    <button class="btn btn-secondary border border-secondary" type="button">Secundário</button>
+    <button class="btn btn-danger shadow-3" type="button">Perigo</button>
+    <button class="btn border-2 rounded-pill" type="button" disabled>Desabilitado</button>
   </div>
-  <p class="feedback feedback-neutral" role="status">Role <code>.btn</code> com variações semânticas por seed.</p>
+  <p class="feedback feedback-neutral border rounded" role="status">Role <code>.btn</code> com variações semânticas por seed e utilitários.</p>
 </section>
       </div>
       <pre class="doc-code"><code>&lt;button class=&quot;btn bg-accent&quot; type=&quot;button&quot;&gt;Primário&lt;/button&gt;
-&lt;button class=&quot;btn btn-secondary&quot; type=&quot;button&quot;&gt;Secundário&lt;/button&gt;
-&lt;button class=&quot;btn&quot; type=&quot;button&quot; disabled&gt;Desabilitado&lt;/button&gt;</code></pre>
+&lt;button class=&quot;btn btn-secondary border border-secondary&quot; type=&quot;button&quot;&gt;Secundário&lt;/button&gt;
+&lt;button class=&quot;btn shadow-2&quot; type=&quot;button&quot;&gt;Ação com elevação&lt;/button&gt;</code></pre>
     </section>
 
     <section class="doc-section" aria-labelledby="variacoes">
@@ -554,6 +554,12 @@
   <td><code>class=&quot;btn btn-secondary&quot;</code></td>
 </tr>
 <tr>
+  <th scope="row"><code>.shadow-* / .border-* / .rounded*</code></th>
+  <td>Ajustar destaque visual do botão.</td>
+  <td>Define hierarquia, contorno e forma sem CSS custom.</td>
+  <td><code>class=&quot;btn shadow-2 border-2 rounded-pill&quot;</code></td>
+</tr>
+<tr>
   <th scope="row"><code>[aria-pressed=&quot;true&quot;] / :disabled</code></th>
   <td>Estados nativos de interação.</td>
   <td>Feedback visual e semântico sem hacks.</td>
@@ -572,6 +578,7 @@
           <ul class="doc-list">
 <li>Use texto curto e orientado por ação.</li>
 <li>Escolha uma seed semântica para cada contexto.</li>
+<li>Use shadow/border para hierarquia entre ações primária e secundária.</li>
 <li>Para toggle, use aria-pressed e mantenha valor sincronizado.</li>
           </ul>
         </article>

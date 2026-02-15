@@ -1,0 +1,15 @@
+.{{bp}}{{s-}}block { display: block; }
+.{{bp}}{{s-}}inline { display: inline; }
+.{{bp}}{{s-}}inline-block { display: inline-block; }
+.{{bp}}{{s-}}flex { display: flex; }
+.{{bp}}{{s-}}inline-flex { display: inline-flex; }
+.{{bp}}{{s-}}items-center { align-items: center; }
+.{{bp}}{{s-}}items-start { align-items: flex-start; }
+.{{bp}}{{s-}}items-end { align-items: flex-end; }
+.{{bp}}{{s-}}justify-center { justify-content: center; }
+.{{bp}}{{s-}}justify-between { justify-content: space-between; }
+.{{bp}}{{s-}}justify-start { justify-content: flex-start; }
+.{{bp}}{{s-}}justify-end { justify-content: flex-end; }
+.{{bp}}{{s-}}flex-col { flex-direction: column; }
+.{{bp}}{{s-}}flex-row { flex-direction: row; }
+.{{bp}}{{s-}}flex-wrap { flex-wrap: wrap; }

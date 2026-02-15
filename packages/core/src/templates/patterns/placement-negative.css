@@ -1,0 +1,7 @@
+.{{bp}}{{s-}}-inset-{{key}} { inset: calc(-1 * {{value}}); }
+.{{bp}}{{s-}}-inset-x-{{key}} { inset-inline: calc(-1 * {{value}}); }
+.{{bp}}{{s-}}-inset-y-{{key}} { inset-block: calc(-1 * {{value}}); }
+.{{bp}}{{s-}}-top-{{key}} { top: calc(-1 * {{value}}); }
+.{{bp}}{{s-}}-right-{{key}} { right: calc(-1 * {{value}}); }
+.{{bp}}{{s-}}-bottom-{{key}} { bottom: calc(-1 * {{value}}); }
+.{{bp}}{{s-}}-left-{{key}} { left: calc(-1 * {{value}}); }

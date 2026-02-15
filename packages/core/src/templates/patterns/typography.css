@@ -1,0 +1,7 @@
+.{{bp}}{{s-}}text-left { text-align: left; }
+.{{bp}}{{s-}}text-center { text-align: center; }
+.{{bp}}{{s-}}text-right { text-align: right; }
+.{{bp}}{{s-}}uppercase { text-transform: uppercase; }
+.{{bp}}{{s-}}lowercase { text-transform: lowercase; }
+.{{bp}}{{s-}}capitalize { text-transform: capitalize; }
+.{{bp}}{{s-}}truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

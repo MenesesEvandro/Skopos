@@ -149,43 +149,53 @@ export class UtilityEngine {
             if (!classKey || seen.has(classKey)) return;
             seen.add(classKey);
 
-            classes.push(`  :where(.${prefix}bg-${classKey}) {
-    background-color: var(--${p}${rawKey});
+            const emitColorEntry = (tokenSuffix: string, sourceToken: string) => {
+                classes.push(`  :where(.${prefix}bg-${tokenSuffix}) {
+    background-color: var(--${p}${sourceToken});
     color: var(--${p}text-on-${rawKey});
-    --${p}intent-bg-color: var(--${p}${rawKey});
+    --${p}intent-bg-color: var(--${p}${sourceToken});
     --${p}intent-fg-color: var(--${p}text-on-${rawKey});
-    --${p}intent-border-color: var(--${p}${rawKey});
+    --${p}intent-border-color: var(--${p}${sourceToken});
   }`);
 
-            classes.push(`  :where(.${prefix}text-${classKey}) {
-    color: var(--${p}${rawKey});
-    --${p}intent-fg-color: var(--${p}${rawKey});
+                classes.push(`  :where(.${prefix}text-${tokenSuffix}) {
+    color: var(--${p}${sourceToken});
+    --${p}intent-fg-color: var(--${p}${sourceToken});
   }`);
 
-            classes.push(`  :where(.${prefix}text-on-${classKey}) {
+                classes.push(`  :where(.${prefix}text-on-${tokenSuffix}) {
     color: var(--${p}text-on-${rawKey});
   }`);
 
-            classes.push(`  :where(.${prefix}border-${classKey}) {
-    border-color: var(--${p}${rawKey});
-    --${p}intent-border-color: var(--${p}${rawKey});
+                classes.push(`  :where(.${prefix}border-${tokenSuffix}) {
+    border-color: var(--${p}${sourceToken});
+    --${p}intent-border-color: var(--${p}${sourceToken});
   }`);
 
-            // Semantic intent alias (works across all roles/components).
-            classes.push(`  :where(.${prefix}intent-${classKey}) {
-    --${p}intent-bg-color: var(--${p}${rawKey});
+                classes.push(`  :where(.${prefix}intent-${tokenSuffix}) {
+    --${p}intent-bg-color: var(--${p}${sourceToken});
     --${p}intent-fg-color: var(--${p}text-on-${rawKey});
-    --${p}intent-border-color: var(--${p}${rawKey});
+    --${p}intent-border-color: var(--${p}${sourceToken});
   }`);
 
-            // Role aliases for every core role so components can opt-in without bg/text/border triples.
-            semanticRoles.forEach((role) => {
-                classes.push(`  :where(.${prefix}${role}-${classKey}) {
-    --${p}intent-bg-color: var(--${p}${rawKey});
+                semanticRoles.forEach((role) => {
+                    classes.push(`  :where(.${prefix}${role}-${tokenSuffix}) {
+    --${p}intent-bg-color: var(--${p}${sourceToken});
     --${p}intent-fg-color: var(--${p}text-on-${rawKey});
-    --${p}intent-border-color: var(--${p}${rawKey});
+    --${p}intent-border-color: var(--${p}${sourceToken});
   }`);
-            });
+                });
+            };
+
+            emitColorEntry(classKey, rawKey);
+
+            if (this.config.colors?.generateScales) {
+                [50, 100, 200, 300, 400, 500, 600, 700, 800, 900].forEach((level) => {
+                    const suffix = `${classKey}-${level}`;
+                    const token = `${rawKey}-${level}`;
+                    emitColorEntry(suffix, token);
+                });
+            }
         });
 
         if (classes.length === 0) return '';
@@ -455,6 +465,7 @@ export class UtilityEngine {
         blocks.push(this.generateGridUtilities(''));
         blocks.push(this.generateLayoutUtilities(''));
         blocks.push(this.generatePlacementUtilities(''));
+        blocks.push(this.generatePositionUtilities(''));
         blocks.push(this.generateBorderUtilities(''));
         blocks.push(this.generateTypographyUtilities(''));
 

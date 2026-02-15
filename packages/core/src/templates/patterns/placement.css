@@ -1,0 +1,7 @@
+.{{bp}}{{s-}}inset-{{key}} { inset: {{value}}; }
+.{{bp}}{{s-}}inset-x-{{key}} { inset-inline: {{value}}; }
+.{{bp}}{{s-}}inset-y-{{key}} { inset-block: {{value}}; }
+.{{bp}}{{s-}}top-{{key}} { top: {{value}}; }
+.{{bp}}{{s-}}right-{{key}} { right: {{value}}; }
+.{{bp}}{{s-}}bottom-{{key}} { bottom: {{value}}; }
+.{{bp}}{{s-}}left-{{key}} { left: {{value}}; }

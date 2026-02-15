@@ -9,6 +9,7 @@ const __dirname = path.dirname(__filename);
 export class TemplateProcessor {
     private config: SkoposConfig;
     private templatesRoot: string;
+    private extraTemplateDirs: string[] = [];
 
     /**
      * Create a template processor instance.
@@ -19,6 +20,54 @@ export class TemplateProcessor {
     constructor(config: SkoposConfig, templatesRoot?: string) {
         this.config = config;
         this.templatesRoot = templatesRoot || path.resolve(__dirname, '../../src/templates');
+    }
+
+    /**
+     * Register additional template directories (usually from plugins).
+     * Directories are checked before the default templates root.
+     *
+     * @param dirs - Absolute template directory paths.
+     */
+    public addTemplateDirs(dirs: string[]): void {
+        const unique = new Set(this.extraTemplateDirs);
+        for (const dir of dirs) {
+            if (dir && !unique.has(dir)) {
+                unique.add(dir);
+            }
+        }
+        this.extraTemplateDirs = Array.from(unique);
+    }
+
+    /**
+     * Resolve a template path, giving precedence to plugin template directories.
+     *
+     * @param filename - Template filename relative to template root.
+     * @returns Absolute path to the first matching template.
+     */
+    private resolveTemplatePath(filename: string): string {
+        for (const dir of this.extraTemplateDirs) {
+            const candidate = path.resolve(dir, filename);
+            if (fs.existsSync(candidate)) {
+                return candidate;
+            }
+        }
+        return path.resolve(this.templatesRoot, filename);
+    }
+
+    /**
+     * Resolve a pattern path, giving precedence to plugin template directories.
+     *
+     * @param filename - Pattern filename.
+     * @returns Absolute path to the first matching pattern.
+     */
+    private resolvePatternPath(filename: string): string {
+        for (const dir of this.extraTemplateDirs) {
+            const candidate = path.resolve(dir, 'patterns', filename);
+            if (fs.existsSync(candidate)) {
+                return candidate;
+            }
+        }
+        return path.resolve(this.templatesRoot, 'patterns', filename);
     }
 
     /**
@@ -57,7 +106,7 @@ export class TemplateProcessor {
      * @returns Processed template content.
      */
     public loadTemplate(filename: string): string {
-        const templatePath = path.resolve(this.templatesRoot, filename);
+        const templatePath = this.resolveTemplatePath(filename);
         if (!fs.existsSync(templatePath)) {
             console.warn(`Warning: Template ${filename} not found at ${templatePath}`);
             return '';
@@ -75,7 +124,7 @@ export class TemplateProcessor {
      * @returns Processed template content.
      */
     public async loadTemplateAsync(filename: string): Promise<string> {
-        const templatePath = path.resolve(this.templatesRoot, filename);
+        const templatePath = this.resolveTemplatePath(filename);
         const content = await this.loadFileContent(
             templatePath,
             `Warning: Template ${filename} not found at ${templatePath}`,
@@ -94,7 +143,7 @@ export class TemplateProcessor {
      * @returns Pattern content.
      */
     public loadPattern(filename: string): string {
-        const patternPath = path.resolve(this.templatesRoot, 'patterns', filename);
+        const patternPath = this.resolvePatternPath(filename);
         if (!fs.existsSync(patternPath)) {
             console.warn(`Warning: Pattern ${filename} not found at ${patternPath}`);
             return '';
@@ -109,7 +158,7 @@ export class TemplateProcessor {
      * @returns Pattern content or empty string.
      */
     public async loadPatternAsync(filename: string): Promise<string> {
-        const patternPath = path.resolve(this.templatesRoot, 'patterns', filename);
+        const patternPath = this.resolvePatternPath(filename);
         const content = await this.loadFileContent(
             patternPath,
             `Warning: Pattern ${filename} not found at ${patternPath}`,

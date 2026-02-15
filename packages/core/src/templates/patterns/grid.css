@@ -1,0 +1,5 @@
+.{{bp}}{{s-}}grid { display: grid; }
+.{{bp}}{{s-}}grid-cols-{{key}} { grid-template-columns: repeat({{value}}, minmax(0, 1fr)); }
+.{{bp}}{{s-}}grid-rows-{{key}} { grid-template-rows: repeat({{value}}, minmax(0, 1fr)); }
+.{{bp}}{{s-}}col-span-{{key}} { grid-column: span {{value}} / span {{value}}; }
+.{{bp}}{{s-}}row-span-{{key}} { grid-row: span {{value}} / span {{value}}; }

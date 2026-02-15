@@ -1,0 +1,5 @@
+.{{bp}}{{s-}}static { position: static; }
+.{{bp}}{{s-}}relative { position: relative; }
+.{{bp}}{{s-}}absolute { position: absolute; }
+.{{bp}}{{s-}}fixed { position: fixed; }
+.{{bp}}{{s-}}sticky { position: sticky; }
