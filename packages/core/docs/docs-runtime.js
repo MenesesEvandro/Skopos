@@ -5,9 +5,7 @@
   const MODE_KEY = 'skopos-docs-mode';
   const THEME_KEY = 'skopos-docs-theme';
   const overlayControllers = new Map();
-  let runtimeModule = null;
-  let fallbackToastCounter = 0;
-  const fallbackToastContainers = new Map();
+  const runtimeModule = window.SkoposRuntime;
 
   const modeToggles = () => Array.from(document.querySelectorAll('[data-doc-mode-toggle]'));
   const themeSelects = () => Array.from(document.querySelectorAll('[data-doc-theme-select]'));
@@ -57,18 +55,70 @@
   const popoverApiAvailable = (element) =>
     element && typeof element.showPopover === 'function' && typeof element.hidePopover === 'function';
 
+  const BODY_OVERLAY_CLASS = 'sk-overlay-open';
+  const MODAL_OVERLAY_SELECTOR = '[data-sk-overlay-type="modal"][data-sk-overlay]';
+
+  const resolveOverlayMode = (element) => {
+    const current = element.getAttribute('data-sk-overlay');
+    if (current === 'dialog' || current === 'popover' || current === 'state') {
+      return current;
+    }
+    if (element.tagName.toLowerCase() === 'dialog') return 'dialog';
+    if (element.hasAttribute('popover')) return 'popover';
+    return 'state';
+  };
+
+  const resolveOverlayType = (element) =>
+    element.dataset.docOverlayType || (element.tagName.toLowerCase() === 'dialog' ? 'modal' : 'drawer');
+
+  const applyOverlayMetadata = (element) => {
+    const mode = resolveOverlayMode(element);
+    const type = resolveOverlayType(element);
+
+    element.setAttribute('data-sk-overlay', mode);
+    element.setAttribute('data-sk-overlay-type', type);
+
+    if (type === 'modal' && mode !== 'popover') {
+      element.setAttribute('aria-modal', 'true');
+    }
+
+    return { mode, type };
+  };
+
+  const isManagedOverlayOpen = (element) => {
+    const mode = resolveOverlayMode(element);
+
+    if (mode === 'dialog') return element.hasAttribute('open');
+    if (mode === 'popover') return isPopoverOpen(element);
+    return element.getAttribute('data-sk-state') === 'open';
+  };
+
+  const syncOverlayBodyState = () => {
+    const overlays = Array.from(document.querySelectorAll(MODAL_OVERLAY_SELECTOR));
+    const hasOpenModal = overlays.some((overlay) => {
+      if (resolveOverlayMode(overlay) === 'popover') return false;
+      return isManagedOverlayOpen(overlay);
+    });
+
+    document.body.classList.toggle(BODY_OVERLAY_CLASS, hasOpenModal);
+  };
+
   const ensureInitialOverlayState = () => {
     document.querySelectorAll('dialog.doc-dialog').forEach((dialog) => {
+      applyOverlayMetadata(dialog);
       dialog.removeAttribute('open');
       dialog.setAttribute('aria-hidden', 'true');
       dialog.removeAttribute('data-sk-state');
     });
 
     document.querySelectorAll('.doc-popover[popover]').forEach((popover) => {
+      applyOverlayMetadata(popover);
       popover.setAttribute('aria-hidden', 'true');
       popover.setAttribute('data-sk-popover-open', 'false');
       popover.removeAttribute('data-sk-state');
     });
+
+    syncOverlayBodyState();
   };
 
   const wireNativeOverlaySync = () => {
@@ -76,6 +126,7 @@
       dialog.addEventListener('close', () => {
         dialog.removeAttribute('data-sk-state');
         dialog.setAttribute('aria-hidden', 'true');
+        syncOverlayBodyState();
       });
     });
 
@@ -86,65 +137,9 @@
         popover.setAttribute('data-sk-popover-open', open ? 'true' : 'false');
         if (open) popover.setAttribute('data-sk-state', 'open');
         else popover.removeAttribute('data-sk-state');
+        syncOverlayBodyState();
       });
     });
-  };
-
-  const createFallbackOverlay = (element) => {
-    const isDialog = element.tagName.toLowerCase() === 'dialog';
-    const isPopover = element.hasAttribute('popover');
-
-    return {
-      open() {
-        element.setAttribute('data-sk-state', 'open');
-        element.setAttribute('aria-hidden', 'false');
-
-        if (isDialog) {
-          element.setAttribute('open', '');
-          return;
-        }
-
-        if (isPopover) {
-          if (popoverApiAvailable(element) && !isPopoverOpen(element)) {
-            try {
-              element.showPopover();
-              return;
-            } catch {
-              // Fallback to attribute-based state.
-            }
-          }
-          element.setAttribute('data-sk-popover-open', 'true');
-        }
-      },
-      close() {
-        element.removeAttribute('data-sk-state');
-        element.setAttribute('aria-hidden', 'true');
-
-        if (isDialog) {
-          if (typeof element.close === 'function') {
-            try {
-              element.close();
-              return;
-            } catch {
-              // Continue with attribute fallback.
-            }
-          }
-          element.removeAttribute('open');
-          return;
-        }
-
-        if (isPopover) {
-          if (popoverApiAvailable(element) && isPopoverOpen(element)) {
-            try {
-              element.hidePopover();
-            } catch {
-              // Continue with attribute fallback.
-            }
-          }
-          element.setAttribute('data-sk-popover-open', 'false');
-        }
-      },
-    };
   };
 
   const getOverlayController = (id) => {
@@ -154,16 +149,11 @@
     const element = document.getElementById(id);
     if (!element) return null;
 
-    let controller = null;
-    if (runtimeModule && typeof runtimeModule.Overlay === 'function') {
-      const type = element.dataset.docOverlayType || (element.tagName.toLowerCase() === 'dialog' ? 'modal' : 'drawer');
-      controller = new runtimeModule.Overlay(element, {
-        type,
-        closeOnBackdrop: element.hasAttribute('data-close-on-backdrop'),
-      });
-    } else {
-      controller = createFallbackOverlay(element);
-    }
+    const { type } = applyOverlayMetadata(element);
+    const controller = new runtimeModule.Overlay(element, {
+      type,
+      closeOnBackdrop: element.hasAttribute('data-close-on-backdrop'),
+    });
 
     overlayControllers.set(id, controller);
     return controller;
@@ -250,171 +240,8 @@
     });
   };
 
-  const normalizeToastPosition = (position) => {
-    const value = (position || 'top-right').trim().toLowerCase();
-    const map = {
-      'right-top': 'top-right',
-      'center-top': 'top-center',
-      'left-top': 'top-left',
-      'right-bottom': 'bottom-right',
-      'center-bottom': 'bottom-center',
-      'left-bottom': 'bottom-left',
-    };
-    return map[value] || value;
-  };
-
-  const normalizeToastActionAlign = (align) => {
-    const value = (align || 'end').trim().toLowerCase();
-    if (value === 'left' || value === 'start') return 'start';
-    return 'end';
-  };
-
-  const resolveToastDuration = (duration) => {
-    if (!Number.isFinite(duration)) return 3200;
-    if (duration === -1) return -1;
-    return Math.max(0, Math.trunc(duration));
-  };
-
-  const shouldPrependToast = (_position) => true;
-
-  const ensureFallbackToastContainer = (position) => {
-    const existing = fallbackToastContainers.get(position);
-    if (existing && existing.isConnected) {
-      existing.className = 'toast-container toast-' + position;
-      return existing;
-    }
-
-    const container = document.createElement('div');
-    container.id = 'skopos-toast-container-' + position;
-    container.setAttribute('aria-live', 'polite');
-    container.setAttribute('aria-atomic', 'false');
-    container.className = 'toast-container toast-' + position;
-    document.body.appendChild(container);
-    fallbackToastContainers.set(position, container);
-    return container;
-  };
-
-  const fallbackNotify = (type, message, options = {}) => {
-    const id = 'toast-fallback-' + ++fallbackToastCounter;
-    const position = normalizeToastPosition(options.position || 'top-right');
-    const duration = resolveToastDuration(options.duration);
-    const dismissible = options.dismissible !== false;
-    const actionAlign = normalizeToastActionAlign(options.actionAlign);
-    const container = ensureFallbackToastContainer(position);
-
-    const toast = document.createElement('div');
-    toast.id = id;
-    toast.className = 'toast toast-' + type + (options.className ? ' ' + options.className : '');
-    toast.setAttribute('role', 'status');
-    toast.setAttribute('aria-live', type === 'error' ? 'assertive' : 'polite');
-    toast.setAttribute('aria-atomic', 'true');
-
-    if (options.icon) {
-      const icon = document.createElement('span');
-      icon.className = 'toast-icon';
-      icon.setAttribute('aria-hidden', 'true');
-      icon.textContent = String(options.icon);
-      toast.appendChild(icon);
-    }
-
-    const body = document.createElement('div');
-    body.className = 'toast-body';
-
-    if (options.title) {
-      const title = document.createElement('strong');
-      title.className = 'toast-title';
-      title.textContent = String(options.title);
-      body.appendChild(title);
-    }
-
-    const text = document.createElement('div');
-    text.className = 'toast-message';
-    text.textContent = String(options.description || message);
-    body.appendChild(text);
-    toast.appendChild(body);
-
-    const dismiss = () => {
-      toast.removeAttribute('data-sk-state');
-      window.setTimeout(() => {
-        toast.remove();
-        if (container && !container.hasChildNodes()) {
-          container.remove();
-          fallbackToastContainers.delete(position);
-        }
-        if (typeof options.onDismiss === 'function') options.onDismiss(id);
-      }, 260);
-    };
-
-    if (options.action && options.action.label) {
-      const footer = document.createElement('div');
-      footer.className = 'toast-footer toast-footer-' + actionAlign;
-
-      const actionKind =
-        options.action.kind === 'button' ? 'button' : 'link';
-      const action =
-        actionKind === 'button'
-          ? document.createElement('button')
-          : document.createElement('a');
-
-      if (actionKind === 'button') {
-        action.type = 'button';
-        action.className = 'toast-action toast-action-button';
-      } else {
-        action.className = 'toast-action toast-action-link';
-        action.href = options.action.href || '#';
-        if (options.action.target) action.target = options.action.target;
-        if (options.action.rel) action.rel = options.action.rel;
-      }
-
-      action.textContent = String(options.action.label);
-      action.addEventListener('click', (event) => {
-        if (
-          actionKind === 'link' &&
-          (!options.action.href || typeof options.action.onClick === 'function')
-        ) {
-          event.preventDefault();
-        }
-
-        if (typeof options.action.onClick === 'function') options.action.onClick(id);
-        if (options.action.dismiss !== false) dismiss();
-      });
-
-      footer.appendChild(action);
-      body.appendChild(footer);
-    }
-
-    if (dismissible) {
-      const close = document.createElement('button');
-      close.type = 'button';
-      close.className = 'toast-close';
-      close.setAttribute('aria-label', 'Close notification');
-      close.textContent = '×';
-      close.addEventListener('click', dismiss);
-      toast.appendChild(close);
-    }
-
-    if (shouldPrependToast(position)) {
-      container.prepend(toast);
-    } else {
-      container.appendChild(toast);
-    }
-    requestAnimationFrame(() => {
-      toast.setAttribute('data-sk-state', 'open');
-    });
-
-    if (duration !== -1) {
-      window.setTimeout(dismiss, duration);
-    }
-
-    return id;
-  };
-
-  const notify = (type, message, options = {}) => {
-    if (runtimeModule && typeof runtimeModule.notify === 'function') {
-      return runtimeModule.notify(type, message, options);
-    }
-    return fallbackNotify(type, message, options);
-  };
+  const notify = (type, message, options = {}) =>
+    runtimeModule.notify(type, message, options);
 
   const readToastTriggerPayload = (trigger) => {
     const type = trigger.getAttribute('data-doc-toast-type') || 'info';
@@ -426,7 +253,8 @@
     const actionKind = trigger.getAttribute('data-doc-toast-action-kind');
     const actionHref = trigger.getAttribute('data-doc-toast-action-href');
     const position = trigger.getAttribute('data-doc-toast-position');
-    const durationRaw = Number(trigger.getAttribute('data-doc-toast-duration'));
+    const durationAttr = trigger.getAttribute('data-doc-toast-duration');
+    const durationRaw = durationAttr === null ? Number.NaN : Number(durationAttr);
     const duration = Number.isFinite(durationRaw) ? durationRaw : undefined;
     const message = description || title || 'Notificação';
 
@@ -545,18 +373,16 @@
     });
   };
 
-  const bootRuntime = async () => {
-    try {
-      runtimeModule = await import('../../runtime/dist/index.js');
-      overlayControllers.clear();
-    } catch {
-      runtimeModule = null;
-    }
-  };
-
   ensureInitialOverlayState();
   wireNativeOverlaySync();
   wireThemeControls();
+  if (!runtimeModule || typeof runtimeModule.Overlay !== 'function' || typeof runtimeModule.notify !== 'function') {
+    const message =
+      '[Skopos CORE docs] Runtime obrigatório não carregado. Verifique se "./runtime/skopos.min.js" foi gerado.';
+    console.error(message);
+    throw new Error(message);
+  }
+
+  overlayControllers.clear();
   wireInteractions();
-  bootRuntime();
 })();

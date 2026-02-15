@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Componente Forms - Skopos CORE Docs</title>
-  <link rel="stylesheet" href="../dist/skopos.min.css?v=mlmw6nkm.o4" />
+  <link rel="stylesheet" href="../dist/skopos.min.css?v=mlmz46x1.o8c" />
   <style>
     :root {
       --doc-space-1: calc(var(--base-unit, 0.25rem) * 2);
@@ -119,12 +119,11 @@
       display: grid;
       gap: var(--doc-space-2);
       box-shadow: 0 8px 22px color-mix(in srgb, var(--canvas), transparent 82%);
-      transition: border-color 0.2s ease, translate 0.2s var(--ease-spring);
+      transition: border-color 0.2s ease;
     }
 
     .doc-card:hover {
       border-color: color-mix(in srgb, var(--doc-page-accent), var(--stroke-dim) 60%);
-      translate: 0 -1px;
     }
 
     .doc-card-head {
@@ -241,7 +240,7 @@
       border: 1px solid var(--stroke-strong);
       border-radius: var(--radius);
       padding: var(--doc-space-3);
-      background: var(--surface-elevated);
+      background: var(--surface);
       position: fixed;
       inset: 0;
       margin: auto;
@@ -252,28 +251,6 @@
 
     dialog.doc-dialog:not([open]) {
       display: none;
-    }
-
-    body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      z-index: 68;
-      opacity: 0;
-      pointer-events: none;
-      background: color-mix(in srgb, var(--canvas), transparent 45%);
-      backdrop-filter: blur(0);
-      transition: opacity 0.2s ease, backdrop-filter 0.2s ease;
-    }
-
-    body:has(dialog.doc-dialog[data-sk-state='open'])::before {
-      opacity: 1;
-      backdrop-filter: blur(4px);
-    }
-
-    .doc-dialog::backdrop {
-      background: color-mix(in srgb, var(--canvas), transparent 25%);
-      backdrop-filter: blur(2px);
     }
 
     .doc-sheet {
@@ -317,16 +294,19 @@
     }
 
     .doc-tooltip {
-      inline-size: fit-content;
-      max-inline-size: min(24rem, 100%);
+      display: inline-block;
+      inline-size: max-content;
+      max-inline-size: min(24rem, calc(100vi - (var(--doc-space-2) * 2)));
       padding: 0.45rem 0.65rem;
       border-radius: calc(var(--radius) * 0.75);
+      white-space: nowrap;
     }
 
     .doc-hover-tip {
       position: relative;
-      inline-size: fit-content;
-      display: inline-flex;
+      inline-size: max-content;
+      max-inline-size: 100%;
+      display: inline-grid;
       align-items: center;
     }
 
@@ -347,200 +327,7 @@
       translate: 0 0;
     }
 
-    .toast-container {
-      position: fixed;
-      z-index: 80;
-      display: grid;
-      gap: 0.65rem;
-      pointer-events: none;
-      inline-size: min(22rem, calc(100% - (var(--doc-space-2) * 2)));
-    }
-
-    .toast-top-right {
-      inset-inline-end: var(--doc-space-2);
-      inset-block-start: var(--doc-space-2);
-    }
-
-    .toast-top-left {
-      inset-inline-start: var(--doc-space-2);
-      inset-block-start: var(--doc-space-2);
-    }
-
-    .toast-bottom-right {
-      inset-inline-end: var(--doc-space-2);
-      inset-block-end: var(--doc-space-2);
-    }
-
-    .toast-bottom-left {
-      inset-inline-start: var(--doc-space-2);
-      inset-block-end: var(--doc-space-2);
-    }
-
-    .toast-top-center {
-      inset-inline: 0;
-      inset-block-start: var(--doc-space-2);
-      margin-inline: auto;
-    }
-
-    .toast-bottom-center {
-      inset-inline: 0;
-      inset-block-end: var(--doc-space-2);
-      margin-inline: auto;
-    }
-
-    .toast {
-      pointer-events: auto;
-      position: relative;
-      display: grid;
-      grid-template-columns: auto 1fr;
-      align-items: start;
-      gap: 0.7rem;
-      padding: 0.9rem;
-      padding-inline-end: 2.2rem;
-      border: 1px solid var(--stroke-strong);
-      border-radius: var(--radius);
-      background: var(--surface-elevated);
-      color: var(--content-main);
-      box-shadow: var(--elevation-3);
-      opacity: 0;
-      translate: 0 -0.4rem;
-      transition: opacity 0.2s ease, translate 0.2s var(--ease-spring);
-    }
-
-    .toast[data-sk-state='open'] {
-      opacity: 1;
-      translate: 0 0;
-    }
-
-    .toast-success {
-      border-color: var(--success);
-      background: color-mix(in srgb, var(--surface-elevated), var(--success) 10%);
-    }
-
-    .toast-error {
-      border-color: var(--danger);
-      background: color-mix(in srgb, var(--surface-elevated), var(--danger) 10%);
-    }
-
-    .toast-warning {
-      border-color: var(--warning);
-      background: color-mix(in srgb, var(--surface-elevated), var(--warning) 10%);
-    }
-
-    .toast-info {
-      border-color: var(--info);
-      background: color-mix(in srgb, var(--surface-elevated), var(--info) 10%);
-    }
-
-    .toast-icon {
-      inline-size: 1.35rem;
-      block-size: 1.35rem;
-      display: grid;
-      place-items: center;
-      border-radius: 999px;
-      background: color-mix(in srgb, currentColor, transparent 88%);
-      font-size: 0.9rem;
-      line-height: 1;
-    }
-
-    .toast-body {
-      display: grid;
-      gap: 0.28rem;
-      min-inline-size: 0;
-    }
-
-    .toast:not(:has(.toast-icon)) {
-      grid-template-columns: 1fr;
-    }
-
-    .toast-title {
-      font-size: 0.94rem;
-      line-height: 1.2;
-    }
-
-    .toast-message {
-      font-size: 0.85rem;
-      color: var(--content-muted);
-      line-height: 1.35;
-    }
-
-    .toast-footer {
-      margin-block-start: 0.45rem;
-      padding-block-start: 0.45rem;
-      border-block-start: 1px solid
-        color-mix(in srgb, var(--stroke-dim), transparent 35%);
-      display: flex;
-      gap: 0.5rem;
-      align-items: center;
-    }
-
-    .toast-footer-start {
-      justify-content: flex-start;
-    }
-
-    .toast-footer-end {
-      justify-content: flex-end;
-    }
-
-    .toast-action {
-      font: inherit;
-      font-size: 0.84rem;
-      line-height: 1.25;
-      color: var(--brand);
-      background: none;
-      border: 0;
-      padding: 0;
-      margin: 0;
-      text-decoration: underline;
-      text-underline-offset: 0.2em;
-      cursor: pointer;
-    }
-
-    .toast-action:hover,
-    .toast-action:focus-visible {
-      color: color-mix(
-        in srgb,
-        var(--brand),
-        var(--content-main) 35%
-      );
-    }
-
-    .toast-action-button {
-      border: 1px solid var(--stroke-dim);
-      border-radius: calc(var(--radius) * 0.75);
-      background: var(--surface);
-      color: var(--content-main);
-      padding: 0.2rem 0.5rem;
-      text-decoration: none;
-    }
-
-    .toast-action-link {
-      display: inline-flex;
-      align-items: center;
-    }
-
-    .toast-close {
-      position: absolute;
-      inset-inline-end: 0.4rem;
-      inset-block-start: 0.4rem;
-      inline-size: 1.5rem;
-      block-size: 1.5rem;
-      padding: 0;
-      display: grid;
-      place-items: center;
-      font-size: 1.25rem;
-      line-height: 1;
-      border: 0;
-      background: transparent;
-      color: color-mix(in srgb, var(--content-main), transparent 35%);
-      box-shadow: none;
-    }
-
-    .toast-close:hover,
-    .toast-close:focus-visible {
-      color: var(--content-main);
-      background: color-mix(in srgb, var(--surface), var(--canvas) 30%);
-    }
+    /* Toast visuals come from CORE @layer components (not docs inline styles). */
 
     .doc-min-block {
       min-block-size: 8rem;
@@ -835,6 +622,7 @@
     </section>
   </main>
 
+  <script src="./runtime/skopos.min.js"></script>
   <script src="./docs-runtime.js"></script>
 </body>
 </html>

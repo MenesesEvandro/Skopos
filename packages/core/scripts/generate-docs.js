@@ -7,6 +7,9 @@ const __dirname = path.dirname(__filename);
 
 const rootDir = path.resolve(__dirname, '..');
 const docsDir = path.resolve(rootDir, 'docs');
+const runtimeDistDir = path.resolve(rootDir, '../runtime/dist');
+const runtimeEntryPath = path.resolve(runtimeDistDir, 'index.js');
+const docsRuntimeDir = path.resolve(docsDir, 'runtime');
 const configPath = path.resolve(rootDir, 'skopos.config.js');
 const distCssPath = path.resolve(rootDir, 'dist/skopos.min.css');
 const runtimeFile = 'docs-runtime.js';
@@ -795,6 +798,7 @@ ${colors
       data-doc-toast-title="Ação concluída"
       data-doc-toast-description="As alterações foram aplicadas com sucesso."
       data-doc-toast-position="top-right"
+      data-doc-toast-duration="3200"
     >
       Toast sucesso
     </button>
@@ -860,30 +864,43 @@ ${colors
                 },
                 {
                     title: 'Toasts personalizados',
-                    description: 'Notificações custom com título, descrição e ação.',
+                    description: 'Notificações custom em todas as posições (top/bottom + left/center/right).',
                     demo: `<div class="${c('cluster')}">
+  <button
+    class="${c('btn', `btn-${secondary}`)}"
+    type="button"
+    data-doc-toast
+    data-doc-toast-type="info"
+    data-doc-toast-title="Topo esquerda"
+    data-doc-toast-description="Toast em top-left."
+    data-doc-toast-position="top-left"
+    data-doc-toast-duration="2800"
+  >
+    Topo esquerda
+  </button>
   <button
     class="${c('btn', `btn-${info}`)}"
     type="button"
     data-doc-toast
     data-doc-toast-type="info"
-    data-doc-toast-title="Build iniciado"
-    data-doc-toast-description="Pipeline de deploy em execução."
+    data-doc-toast-title="Topo centro"
+    data-doc-toast-description="Toast em top-center."
     data-doc-toast-position="top-center"
     data-doc-toast-duration="3200"
   >
     Topo centro
   </button>
   <button
-    class="${c('btn', `btn-${warning}`)}"
+    class="${c('btn', `btn-${success}`)}"
     type="button"
     data-doc-toast
-    data-doc-toast-type="warning"
-    data-doc-toast-title="Atenção"
-    data-doc-toast-description="Existem campos pendentes."
-    data-doc-toast-action-label="Revisar"
+    data-doc-toast-type="success"
+    data-doc-toast-title="Topo direita"
+    data-doc-toast-description="Toast em top-right."
+    data-doc-toast-action-label="Ver"
     data-doc-toast-action-align="left"
-    data-doc-toast-position="right-top"
+    data-doc-toast-position="top-right"
+    data-doc-toast-duration="2800"
   >
     Topo direita
   </button>
@@ -892,14 +909,40 @@ ${colors
     type="button"
     data-doc-toast
     data-doc-toast-type="error"
-    data-doc-toast-title="Falha de publicação"
-    data-doc-toast-description="Não foi possível enviar para produção."
-    data-doc-toast-position="left-bottom"
+    data-doc-toast-title="Base esquerda"
+    data-doc-toast-description="Toast persistente em bottom-left."
+    data-doc-toast-position="bottom-left"
     data-doc-toast-duration="-1"
     data-doc-toast-action-label="Abrir logs"
     data-doc-toast-action-align="right"
   >
     Base esquerda
+  </button>
+  <button
+    class="${c('btn', `btn-${warning}`)}"
+    type="button"
+    data-doc-toast
+    data-doc-toast-type="warning"
+    data-doc-toast-title="Base centro"
+    data-doc-toast-description="Toast em bottom-center."
+    data-doc-toast-position="bottom-center"
+    data-doc-toast-duration="2800"
+  >
+    Base centro
+  </button>
+  <button
+    class="${c('btn', `btn-${danger}`)}"
+    type="button"
+    data-doc-toast
+    data-doc-toast-type="error"
+    data-doc-toast-title="Base direita"
+    data-doc-toast-description="Toast em bottom-right."
+    data-doc-toast-position="bottom-right"
+    data-doc-toast-duration="2800"
+    data-doc-toast-action-label="Detalhes"
+    data-doc-toast-action-align="right"
+  >
+    Base direita
   </button>
 </div>`,
                 },
@@ -1449,12 +1492,11 @@ function buildPage(page, pages, context) {
       display: grid;
       gap: var(--doc-space-2);
       box-shadow: 0 8px 22px color-mix(in srgb, var(--${context.varPrefix}canvas), transparent 82%);
-      transition: border-color 0.2s ease, translate 0.2s var(--${context.varPrefix}ease-spring);
+      transition: border-color 0.2s ease;
     }
 
     .doc-card:hover {
       border-color: color-mix(in srgb, var(--doc-page-accent), var(--${context.varPrefix}stroke-dim) 60%);
-      translate: 0 -1px;
     }
 
     .doc-card-head {
@@ -1571,7 +1613,7 @@ function buildPage(page, pages, context) {
       border: 1px solid var(--${context.varPrefix}stroke-strong);
       border-radius: var(--${context.varPrefix}radius);
       padding: var(--doc-space-3);
-      background: var(--${context.varPrefix}surface-elevated);
+      background: var(--${context.varPrefix}surface);
       position: fixed;
       inset: 0;
       margin: auto;
@@ -1582,28 +1624,6 @@ function buildPage(page, pages, context) {
 
     dialog.doc-dialog:not([open]) {
       display: none;
-    }
-
-    body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      z-index: 68;
-      opacity: 0;
-      pointer-events: none;
-      background: color-mix(in srgb, var(--${context.varPrefix}canvas), transparent 45%);
-      backdrop-filter: blur(0);
-      transition: opacity 0.2s ease, backdrop-filter 0.2s ease;
-    }
-
-    body:has(dialog.doc-dialog[data-sk-state='open'])::before {
-      opacity: 1;
-      backdrop-filter: blur(4px);
-    }
-
-    .doc-dialog::backdrop {
-      background: color-mix(in srgb, var(--${context.varPrefix}canvas), transparent 25%);
-      backdrop-filter: blur(2px);
     }
 
     .doc-sheet {
@@ -1647,16 +1667,19 @@ function buildPage(page, pages, context) {
     }
 
     .doc-tooltip {
-      inline-size: fit-content;
-      max-inline-size: min(24rem, 100%);
+      display: inline-block;
+      inline-size: max-content;
+      max-inline-size: min(24rem, calc(100vi - (var(--doc-space-2) * 2)));
       padding: 0.45rem 0.65rem;
       border-radius: calc(var(--${context.varPrefix}radius) * 0.75);
+      white-space: nowrap;
     }
 
     .doc-hover-tip {
       position: relative;
-      inline-size: fit-content;
-      display: inline-flex;
+      inline-size: max-content;
+      max-inline-size: 100%;
+      display: inline-grid;
       align-items: center;
     }
 
@@ -1677,200 +1700,7 @@ function buildPage(page, pages, context) {
       translate: 0 0;
     }
 
-    .toast-container {
-      position: fixed;
-      z-index: 80;
-      display: grid;
-      gap: 0.65rem;
-      pointer-events: none;
-      inline-size: min(22rem, calc(100% - (var(--doc-space-2) * 2)));
-    }
-
-    .toast-top-right {
-      inset-inline-end: var(--doc-space-2);
-      inset-block-start: var(--doc-space-2);
-    }
-
-    .toast-top-left {
-      inset-inline-start: var(--doc-space-2);
-      inset-block-start: var(--doc-space-2);
-    }
-
-    .toast-bottom-right {
-      inset-inline-end: var(--doc-space-2);
-      inset-block-end: var(--doc-space-2);
-    }
-
-    .toast-bottom-left {
-      inset-inline-start: var(--doc-space-2);
-      inset-block-end: var(--doc-space-2);
-    }
-
-    .toast-top-center {
-      inset-inline: 0;
-      inset-block-start: var(--doc-space-2);
-      margin-inline: auto;
-    }
-
-    .toast-bottom-center {
-      inset-inline: 0;
-      inset-block-end: var(--doc-space-2);
-      margin-inline: auto;
-    }
-
-    .toast {
-      pointer-events: auto;
-      position: relative;
-      display: grid;
-      grid-template-columns: auto 1fr;
-      align-items: start;
-      gap: 0.7rem;
-      padding: 0.9rem;
-      padding-inline-end: 2.2rem;
-      border: 1px solid var(--${context.varPrefix}stroke-strong);
-      border-radius: var(--${context.varPrefix}radius);
-      background: var(--${context.varPrefix}surface-elevated);
-      color: var(--${context.varPrefix}content-main);
-      box-shadow: var(--${context.varPrefix}elevation-3);
-      opacity: 0;
-      translate: 0 -0.4rem;
-      transition: opacity 0.2s ease, translate 0.2s var(--${context.varPrefix}ease-spring);
-    }
-
-    .toast[data-sk-state='open'] {
-      opacity: 1;
-      translate: 0 0;
-    }
-
-    .toast-success {
-      border-color: var(--${context.varPrefix}success);
-      background: color-mix(in srgb, var(--${context.varPrefix}surface-elevated), var(--${context.varPrefix}success) 10%);
-    }
-
-    .toast-error {
-      border-color: var(--${context.varPrefix}danger);
-      background: color-mix(in srgb, var(--${context.varPrefix}surface-elevated), var(--${context.varPrefix}danger) 10%);
-    }
-
-    .toast-warning {
-      border-color: var(--${context.varPrefix}warning);
-      background: color-mix(in srgb, var(--${context.varPrefix}surface-elevated), var(--${context.varPrefix}warning) 10%);
-    }
-
-    .toast-info {
-      border-color: var(--${context.varPrefix}info);
-      background: color-mix(in srgb, var(--${context.varPrefix}surface-elevated), var(--${context.varPrefix}info) 10%);
-    }
-
-    .toast-icon {
-      inline-size: 1.35rem;
-      block-size: 1.35rem;
-      display: grid;
-      place-items: center;
-      border-radius: 999px;
-      background: color-mix(in srgb, currentColor, transparent 88%);
-      font-size: 0.9rem;
-      line-height: 1;
-    }
-
-    .toast-body {
-      display: grid;
-      gap: 0.28rem;
-      min-inline-size: 0;
-    }
-
-    .toast:not(:has(.toast-icon)) {
-      grid-template-columns: 1fr;
-    }
-
-    .toast-title {
-      font-size: 0.94rem;
-      line-height: 1.2;
-    }
-
-    .toast-message {
-      font-size: 0.85rem;
-      color: var(--${context.varPrefix}content-muted);
-      line-height: 1.35;
-    }
-
-    .toast-footer {
-      margin-block-start: 0.45rem;
-      padding-block-start: 0.45rem;
-      border-block-start: 1px solid
-        color-mix(in srgb, var(--${context.varPrefix}stroke-dim), transparent 35%);
-      display: flex;
-      gap: 0.5rem;
-      align-items: center;
-    }
-
-    .toast-footer-start {
-      justify-content: flex-start;
-    }
-
-    .toast-footer-end {
-      justify-content: flex-end;
-    }
-
-    .toast-action {
-      font: inherit;
-      font-size: 0.84rem;
-      line-height: 1.25;
-      color: var(--${context.varPrefix}brand);
-      background: none;
-      border: 0;
-      padding: 0;
-      margin: 0;
-      text-decoration: underline;
-      text-underline-offset: 0.2em;
-      cursor: pointer;
-    }
-
-    .toast-action:hover,
-    .toast-action:focus-visible {
-      color: color-mix(
-        in srgb,
-        var(--${context.varPrefix}brand),
-        var(--${context.varPrefix}content-main) 35%
-      );
-    }
-
-    .toast-action-button {
-      border: 1px solid var(--${context.varPrefix}stroke-dim);
-      border-radius: calc(var(--${context.varPrefix}radius) * 0.75);
-      background: var(--${context.varPrefix}surface);
-      color: var(--${context.varPrefix}content-main);
-      padding: 0.2rem 0.5rem;
-      text-decoration: none;
-    }
-
-    .toast-action-link {
-      display: inline-flex;
-      align-items: center;
-    }
-
-    .toast-close {
-      position: absolute;
-      inset-inline-end: 0.4rem;
-      inset-block-start: 0.4rem;
-      inline-size: 1.5rem;
-      block-size: 1.5rem;
-      padding: 0;
-      display: grid;
-      place-items: center;
-      font-size: 1.25rem;
-      line-height: 1;
-      border: 0;
-      background: transparent;
-      color: color-mix(in srgb, var(--${context.varPrefix}content-main), transparent 35%);
-      box-shadow: none;
-    }
-
-    .toast-close:hover,
-    .toast-close:focus-visible {
-      color: var(--${context.varPrefix}content-main);
-      background: color-mix(in srgb, var(--${context.varPrefix}surface), var(--${context.varPrefix}canvas) 30%);
-    }
+    /* Toast visuals come from CORE @layer components (not docs inline styles). */
 
     .doc-min-block {
       min-block-size: 8rem;
@@ -2049,6 +1879,7 @@ ${renderList(page.accessibility)}
     </section>
   </main>
 
+  <script src="./runtime/skopos.min.js"></script>
   <script src="./${runtimeFile}"></script>
 </body>
 </html>`;
@@ -2062,9 +1893,7 @@ function buildRuntimeScript(context) {
   const MODE_KEY = 'skopos-docs-mode';
   const THEME_KEY = 'skopos-docs-theme';
   const overlayControllers = new Map();
-  let runtimeModule = null;
-  let fallbackToastCounter = 0;
-  const fallbackToastContainers = new Map();
+  const runtimeModule = window.SkoposRuntime;
 
   const modeToggles = () => Array.from(document.querySelectorAll('[data-doc-mode-toggle]'));
   const themeSelects = () => Array.from(document.querySelectorAll('[data-doc-theme-select]'));
@@ -2114,18 +1943,70 @@ function buildRuntimeScript(context) {
   const popoverApiAvailable = (element) =>
     element && typeof element.showPopover === 'function' && typeof element.hidePopover === 'function';
 
+  const BODY_OVERLAY_CLASS = 'sk-overlay-open';
+  const MODAL_OVERLAY_SELECTOR = '[data-sk-overlay-type="modal"][data-sk-overlay]';
+
+  const resolveOverlayMode = (element) => {
+    const current = element.getAttribute('data-sk-overlay');
+    if (current === 'dialog' || current === 'popover' || current === 'state') {
+      return current;
+    }
+    if (element.tagName.toLowerCase() === 'dialog') return 'dialog';
+    if (element.hasAttribute('popover')) return 'popover';
+    return 'state';
+  };
+
+  const resolveOverlayType = (element) =>
+    element.dataset.docOverlayType || (element.tagName.toLowerCase() === 'dialog' ? 'modal' : 'drawer');
+
+  const applyOverlayMetadata = (element) => {
+    const mode = resolveOverlayMode(element);
+    const type = resolveOverlayType(element);
+
+    element.setAttribute('data-sk-overlay', mode);
+    element.setAttribute('data-sk-overlay-type', type);
+
+    if (type === 'modal' && mode !== 'popover') {
+      element.setAttribute('aria-modal', 'true');
+    }
+
+    return { mode, type };
+  };
+
+  const isManagedOverlayOpen = (element) => {
+    const mode = resolveOverlayMode(element);
+
+    if (mode === 'dialog') return element.hasAttribute('open');
+    if (mode === 'popover') return isPopoverOpen(element);
+    return element.getAttribute('data-sk-state') === 'open';
+  };
+
+  const syncOverlayBodyState = () => {
+    const overlays = Array.from(document.querySelectorAll(MODAL_OVERLAY_SELECTOR));
+    const hasOpenModal = overlays.some((overlay) => {
+      if (resolveOverlayMode(overlay) === 'popover') return false;
+      return isManagedOverlayOpen(overlay);
+    });
+
+    document.body.classList.toggle(BODY_OVERLAY_CLASS, hasOpenModal);
+  };
+
   const ensureInitialOverlayState = () => {
     document.querySelectorAll('dialog.doc-dialog').forEach((dialog) => {
+      applyOverlayMetadata(dialog);
       dialog.removeAttribute('open');
       dialog.setAttribute('aria-hidden', 'true');
       dialog.removeAttribute('data-sk-state');
     });
 
     document.querySelectorAll('.doc-popover[popover]').forEach((popover) => {
+      applyOverlayMetadata(popover);
       popover.setAttribute('aria-hidden', 'true');
       popover.setAttribute('data-sk-popover-open', 'false');
       popover.removeAttribute('data-sk-state');
     });
+
+    syncOverlayBodyState();
   };
 
   const wireNativeOverlaySync = () => {
@@ -2133,6 +2014,7 @@ function buildRuntimeScript(context) {
       dialog.addEventListener('close', () => {
         dialog.removeAttribute('data-sk-state');
         dialog.setAttribute('aria-hidden', 'true');
+        syncOverlayBodyState();
       });
     });
 
@@ -2143,65 +2025,9 @@ function buildRuntimeScript(context) {
         popover.setAttribute('data-sk-popover-open', open ? 'true' : 'false');
         if (open) popover.setAttribute('data-sk-state', 'open');
         else popover.removeAttribute('data-sk-state');
+        syncOverlayBodyState();
       });
     });
-  };
-
-  const createFallbackOverlay = (element) => {
-    const isDialog = element.tagName.toLowerCase() === 'dialog';
-    const isPopover = element.hasAttribute('popover');
-
-    return {
-      open() {
-        element.setAttribute('data-sk-state', 'open');
-        element.setAttribute('aria-hidden', 'false');
-
-        if (isDialog) {
-          element.setAttribute('open', '');
-          return;
-        }
-
-        if (isPopover) {
-          if (popoverApiAvailable(element) && !isPopoverOpen(element)) {
-            try {
-              element.showPopover();
-              return;
-            } catch {
-              // Fallback to attribute-based state.
-            }
-          }
-          element.setAttribute('data-sk-popover-open', 'true');
-        }
-      },
-      close() {
-        element.removeAttribute('data-sk-state');
-        element.setAttribute('aria-hidden', 'true');
-
-        if (isDialog) {
-          if (typeof element.close === 'function') {
-            try {
-              element.close();
-              return;
-            } catch {
-              // Continue with attribute fallback.
-            }
-          }
-          element.removeAttribute('open');
-          return;
-        }
-
-        if (isPopover) {
-          if (popoverApiAvailable(element) && isPopoverOpen(element)) {
-            try {
-              element.hidePopover();
-            } catch {
-              // Continue with attribute fallback.
-            }
-          }
-          element.setAttribute('data-sk-popover-open', 'false');
-        }
-      },
-    };
   };
 
   const getOverlayController = (id) => {
@@ -2211,16 +2037,11 @@ function buildRuntimeScript(context) {
     const element = document.getElementById(id);
     if (!element) return null;
 
-    let controller = null;
-    if (runtimeModule && typeof runtimeModule.Overlay === 'function') {
-      const type = element.dataset.docOverlayType || (element.tagName.toLowerCase() === 'dialog' ? 'modal' : 'drawer');
-      controller = new runtimeModule.Overlay(element, {
-        type,
-        closeOnBackdrop: element.hasAttribute('data-close-on-backdrop'),
-      });
-    } else {
-      controller = createFallbackOverlay(element);
-    }
+    const { type } = applyOverlayMetadata(element);
+    const controller = new runtimeModule.Overlay(element, {
+      type,
+      closeOnBackdrop: element.hasAttribute('data-close-on-backdrop'),
+    });
 
     overlayControllers.set(id, controller);
     return controller;
@@ -2307,171 +2128,8 @@ function buildRuntimeScript(context) {
     });
   };
 
-  const normalizeToastPosition = (position) => {
-    const value = (position || 'top-right').trim().toLowerCase();
-    const map = {
-      'right-top': 'top-right',
-      'center-top': 'top-center',
-      'left-top': 'top-left',
-      'right-bottom': 'bottom-right',
-      'center-bottom': 'bottom-center',
-      'left-bottom': 'bottom-left',
-    };
-    return map[value] || value;
-  };
-
-  const normalizeToastActionAlign = (align) => {
-    const value = (align || 'end').trim().toLowerCase();
-    if (value === 'left' || value === 'start') return 'start';
-    return 'end';
-  };
-
-  const resolveToastDuration = (duration) => {
-    if (!Number.isFinite(duration)) return 3200;
-    if (duration === -1) return -1;
-    return Math.max(0, Math.trunc(duration));
-  };
-
-  const shouldPrependToast = (_position) => true;
-
-  const ensureFallbackToastContainer = (position) => {
-    const existing = fallbackToastContainers.get(position);
-    if (existing && existing.isConnected) {
-      existing.className = 'toast-container toast-' + position;
-      return existing;
-    }
-
-    const container = document.createElement('div');
-    container.id = 'skopos-toast-container-' + position;
-    container.setAttribute('aria-live', 'polite');
-    container.setAttribute('aria-atomic', 'false');
-    container.className = 'toast-container toast-' + position;
-    document.body.appendChild(container);
-    fallbackToastContainers.set(position, container);
-    return container;
-  };
-
-  const fallbackNotify = (type, message, options = {}) => {
-    const id = 'toast-fallback-' + ++fallbackToastCounter;
-    const position = normalizeToastPosition(options.position || 'top-right');
-    const duration = resolveToastDuration(options.duration);
-    const dismissible = options.dismissible !== false;
-    const actionAlign = normalizeToastActionAlign(options.actionAlign);
-    const container = ensureFallbackToastContainer(position);
-
-    const toast = document.createElement('div');
-    toast.id = id;
-    toast.className = 'toast toast-' + type + (options.className ? ' ' + options.className : '');
-    toast.setAttribute('role', 'status');
-    toast.setAttribute('aria-live', type === 'error' ? 'assertive' : 'polite');
-    toast.setAttribute('aria-atomic', 'true');
-
-    if (options.icon) {
-      const icon = document.createElement('span');
-      icon.className = 'toast-icon';
-      icon.setAttribute('aria-hidden', 'true');
-      icon.textContent = String(options.icon);
-      toast.appendChild(icon);
-    }
-
-    const body = document.createElement('div');
-    body.className = 'toast-body';
-
-    if (options.title) {
-      const title = document.createElement('strong');
-      title.className = 'toast-title';
-      title.textContent = String(options.title);
-      body.appendChild(title);
-    }
-
-    const text = document.createElement('div');
-    text.className = 'toast-message';
-    text.textContent = String(options.description || message);
-    body.appendChild(text);
-    toast.appendChild(body);
-
-    const dismiss = () => {
-      toast.removeAttribute('data-sk-state');
-      window.setTimeout(() => {
-        toast.remove();
-        if (container && !container.hasChildNodes()) {
-          container.remove();
-          fallbackToastContainers.delete(position);
-        }
-        if (typeof options.onDismiss === 'function') options.onDismiss(id);
-      }, 260);
-    };
-
-    if (options.action && options.action.label) {
-      const footer = document.createElement('div');
-      footer.className = 'toast-footer toast-footer-' + actionAlign;
-
-      const actionKind =
-        options.action.kind === 'button' ? 'button' : 'link';
-      const action =
-        actionKind === 'button'
-          ? document.createElement('button')
-          : document.createElement('a');
-
-      if (actionKind === 'button') {
-        action.type = 'button';
-        action.className = 'toast-action toast-action-button';
-      } else {
-        action.className = 'toast-action toast-action-link';
-        action.href = options.action.href || '#';
-        if (options.action.target) action.target = options.action.target;
-        if (options.action.rel) action.rel = options.action.rel;
-      }
-
-      action.textContent = String(options.action.label);
-      action.addEventListener('click', (event) => {
-        if (
-          actionKind === 'link' &&
-          (!options.action.href || typeof options.action.onClick === 'function')
-        ) {
-          event.preventDefault();
-        }
-
-        if (typeof options.action.onClick === 'function') options.action.onClick(id);
-        if (options.action.dismiss !== false) dismiss();
-      });
-
-      footer.appendChild(action);
-      body.appendChild(footer);
-    }
-
-    if (dismissible) {
-      const close = document.createElement('button');
-      close.type = 'button';
-      close.className = 'toast-close';
-      close.setAttribute('aria-label', 'Close notification');
-      close.textContent = '×';
-      close.addEventListener('click', dismiss);
-      toast.appendChild(close);
-    }
-
-    if (shouldPrependToast(position)) {
-      container.prepend(toast);
-    } else {
-      container.appendChild(toast);
-    }
-    requestAnimationFrame(() => {
-      toast.setAttribute('data-sk-state', 'open');
-    });
-
-    if (duration !== -1) {
-      window.setTimeout(dismiss, duration);
-    }
-
-    return id;
-  };
-
-  const notify = (type, message, options = {}) => {
-    if (runtimeModule && typeof runtimeModule.notify === 'function') {
-      return runtimeModule.notify(type, message, options);
-    }
-    return fallbackNotify(type, message, options);
-  };
+  const notify = (type, message, options = {}) =>
+    runtimeModule.notify(type, message, options);
 
   const readToastTriggerPayload = (trigger) => {
     const type = trigger.getAttribute('data-doc-toast-type') || 'info';
@@ -2483,7 +2141,8 @@ function buildRuntimeScript(context) {
     const actionKind = trigger.getAttribute('data-doc-toast-action-kind');
     const actionHref = trigger.getAttribute('data-doc-toast-action-href');
     const position = trigger.getAttribute('data-doc-toast-position');
-    const durationRaw = Number(trigger.getAttribute('data-doc-toast-duration'));
+    const durationAttr = trigger.getAttribute('data-doc-toast-duration');
+    const durationRaw = durationAttr === null ? Number.NaN : Number(durationAttr);
     const duration = Number.isFinite(durationRaw) ? durationRaw : undefined;
     const message = description || title || 'Notificação';
 
@@ -2602,20 +2261,18 @@ function buildRuntimeScript(context) {
     });
   };
 
-  const bootRuntime = async () => {
-    try {
-      runtimeModule = await import('../../runtime/dist/index.js');
-      overlayControllers.clear();
-    } catch {
-      runtimeModule = null;
-    }
-  };
-
   ensureInitialOverlayState();
   wireNativeOverlaySync();
   wireThemeControls();
+  if (!runtimeModule || typeof runtimeModule.Overlay !== 'function' || typeof runtimeModule.notify !== 'function') {
+    const message =
+      '[Skopos CORE docs] Runtime obrigatório não carregado. Verifique se "./runtime/skopos.min.js" foi gerado.';
+    console.error(message);
+    throw new Error(message);
+  }
+
+  overlayControllers.clear();
   wireInteractions();
-  bootRuntime();
 })();
 `;
 }
@@ -2635,6 +2292,39 @@ function cleanDocsDirectory(keepSet) {
 
         fs.unlinkSync(path.join(docsDir, file));
     });
+}
+
+function removeAllDocsArtifacts() {
+    if (!fs.existsSync(docsDir)) return;
+
+    const entries = fs.readdirSync(docsDir, { withFileTypes: true });
+    entries.forEach((entry) => {
+        const target = path.join(docsDir, entry.name);
+
+        if (entry.isDirectory()) {
+            fs.rmSync(target, { recursive: true, force: true });
+            return;
+        }
+
+        if (!entry.isFile()) return;
+        const ext = path.extname(entry.name).toLowerCase();
+        if (ext === '.html' || ext === '.js') {
+            fs.rmSync(target, { force: true });
+        }
+    });
+}
+
+function syncRuntimeBundle() {
+    if (!fs.existsSync(runtimeDistDir) || !fs.existsSync(runtimeEntryPath)) {
+        throw new Error(
+            `[docs] Runtime obrigatório não encontrado ou inválido em "${runtimeDistDir}". ` +
+                'Verifique se o pacote runtime foi compilado com "npm -C packages/runtime run build".',
+        );
+    }
+
+    fs.rmSync(docsRuntimeDir, { recursive: true, force: true });
+    fs.mkdirSync(docsRuntimeDir, { recursive: true });
+    fs.cpSync(runtimeDistDir, docsRuntimeDir, { recursive: true });
 }
 
 async function generateDocs() {
@@ -2678,6 +2368,12 @@ async function generateDocs() {
     const keepFiles = new Set([...pages.map((page) => `${page.slug}.html`), runtimeFile]);
 
     cleanDocsDirectory(keepFiles);
+    try {
+        syncRuntimeBundle();
+    } catch (error) {
+        removeAllDocsArtifacts();
+        throw error;
+    }
 
     pages.forEach((page) => {
         const html = buildPage(page, pages, context);
@@ -2687,6 +2383,7 @@ async function generateDocs() {
     fs.writeFileSync(path.join(docsDir, runtimeFile), buildRuntimeScript(context), 'utf8');
 
     console.log(`✅ CORE docs gerados: ${pages.length} página(s).`);
+    console.log('✅ Runtime bundle sincronizado em docs/runtime/.');
     console.log(`🧹 Artefatos antigos removidos de docs/.`);
 }
 
