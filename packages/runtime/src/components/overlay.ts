@@ -15,6 +15,50 @@ export interface OverlayConfig {
 }
 
 type OverlayMode = "state" | "dialog" | "popover";
+const BODY_OVERLAY_CLASS = "sk-overlay-open";
+const MODAL_OVERLAY_SELECTOR =
+  '[data-sk-overlay-type="modal"][data-sk-overlay]';
+
+function isManagedOverlayOpen(element: HTMLElement): boolean {
+  const mode = element.getAttribute("data-sk-overlay");
+
+  if (mode === "dialog") {
+    if (element.tagName.toLowerCase() === "dialog") {
+      return (element as HTMLDialogElement).open;
+    }
+    return element.hasAttribute("open");
+  }
+
+  if (mode === "popover") {
+    try {
+      if (
+        typeof element.matches === "function" &&
+        element.matches(":popover-open")
+      ) {
+        return true;
+      }
+    } catch {
+      // Ignore unsupported selector engines.
+    }
+    return element.getAttribute("data-sk-popover-open") === "true";
+  }
+
+  return element.getAttribute("data-sk-state") === "open";
+}
+
+function syncBodyOverlayClass(): void {
+  if (typeof document === "undefined" || !document.body) return;
+
+  const overlays = Array.from(
+    document.querySelectorAll<HTMLElement>(MODAL_OVERLAY_SELECTOR),
+  );
+  const hasOpenModalOverlay = overlays.some((overlay) => {
+    if (overlay.getAttribute("data-sk-overlay") === "popover") return false;
+    return isManagedOverlayOpen(overlay);
+  });
+
+  document.body.classList.toggle(BODY_OVERLAY_CLASS, hasOpenModalOverlay);
+}
 
 /**
  * Overlay - Manages modal, drawer, and sheet behavior.
@@ -66,6 +110,7 @@ export class Overlay {
    */
   private init(): void {
     this.overlay.setAttribute("data-sk-overlay", this.mode);
+    this.overlay.setAttribute("data-sk-overlay-type", this.config.type);
 
     if (!this.overlay.hasAttribute("role")) {
       this.overlay.setAttribute("role", "dialog");
@@ -105,6 +150,8 @@ export class Overlay {
     if (this.config.closeOnBackdrop) {
       this.overlay.addEventListener("click", this.backdropBound);
     }
+
+    syncBodyOverlayClass();
   }
 
   /**
@@ -135,13 +182,14 @@ export class Overlay {
     }
 
     this.isOpen = true;
+    syncBodyOverlayClass();
   }
 
   /**
    * Close the overlay.
    */
   close(): void {
-    if (!this.isOpen && !this.isActuallyOpen()) return;
+    if (!this.isOpen && !this.isActuallyOpen() && this.mode === "state") return;
 
     stateManager.setSkState(this.overlay, null);
     setAria(this.overlay, "hidden", "true");
@@ -167,6 +215,7 @@ export class Overlay {
     }
 
     this.isOpen = false;
+    syncBodyOverlayClass();
   }
 
   /**
@@ -205,6 +254,7 @@ export class Overlay {
       this.popoverToggleBound as EventListener,
     );
     document.removeEventListener("keydown", this.escapeBound);
+    syncBodyOverlayClass();
   }
 
   private withSuppressedNativeSync(action: () => void): void {
@@ -239,6 +289,7 @@ export class Overlay {
     }
 
     this.isOpen = false;
+    syncBodyOverlayClass();
   }
 
   private onNativeDialogClose(): void {
@@ -255,6 +306,7 @@ export class Overlay {
         stateManager.setSkState(this.overlay, "open");
         setAria(this.overlay, "hidden", "false");
         this.isOpen = true;
+        syncBodyOverlayClass();
       }
       return;
     }
@@ -406,15 +458,13 @@ export class Overlay {
       this.hasPopoverApi() &&
       typeof popoverTarget.hidePopover === "function"
     ) {
-      let open = true;
+      // Always attempt native close to avoid stale selector state issues.
       try {
-        if (typeof popoverTarget.matches === "function") {
-          open = popoverTarget.matches(":popover-open");
-        }
+        popoverTarget.hidePopover();
       } catch {
-        open = true;
+        // Ignore invalid-state errors and continue with attribute sync.
       }
-      if (open) popoverTarget.hidePopover();
+      this.overlay.setAttribute("data-sk-popover-open", "false");
       return;
     }
 

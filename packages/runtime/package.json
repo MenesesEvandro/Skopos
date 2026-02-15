@@ -12,7 +12,7 @@
     "./toast": "./dist/components/toast.js"
   },
   "scripts": {
-    "build": "tsc",
+    "build": "tsc && node scripts/build-bundles.mjs",
     "dev": "tsc --watch",
     "test": "npx vitest run",
     "test:watch": "npx vitest --watch",
@@ -32,6 +32,7 @@
   "devDependencies": {
     "@menesesevandro/skopos": "workspace:*",
     "@vitest/coverage-v8": "^4.0.18",
+    "esbuild": "^0.27.3",
     "jsdom": "^28.0.0",
     "typescript": "^5.0.0",
     "vitest": "^4.0.18"

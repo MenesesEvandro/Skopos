@@ -137,15 +137,7 @@ export class CssGenerator {
         const { rootBlock, mediaDarkBlock, manualDarkBlock, manualLightBlock } =
             this.generateThemeBlocks(prefix, lightThemeVars, darkThemeVars, coreVars);
         const { templates, sharedBase } = this.loadAllTemplates();
-        const generatedUtilities = {
-            generatedSpacing: '',
-            generatedTypography: '',
-            generatedElevation: '',
-            generatedColors: this.utilityEngine.generateColorUtilities(),
-            generatedResponsive: '',
-            generatedZIndex: '',
-            physicsExtras,
-        };
+        const generatedUtilities = this.generateAllUtilities(physicsExtras);
         const componentsCss = '';
 
         // Generate multi-theme CSS if configured
@@ -196,7 +188,10 @@ export class CssGenerator {
             themeUtilities,
             templates.resetCss,
             templates.principlesCss,
+            generatedUtilities.generatedResponsive,
+            generatedUtilities.generatedZIndex,
             generatedUtilities.generatedColors,
+            ...generatedUtilities.physicsExtras,
             pluginCss,
         ].join('\n');
     }
@@ -300,6 +295,7 @@ export class CssGenerator {
             this.templateProcessor.loadTemplate('principles/layout.css'),
             this.templateProcessor.loadTemplate('principles/motion.css'),
             this.templateProcessor.loadTemplate('principles/atmosphere.css'),
+            this.templateProcessor.loadTemplate('principles/components.css'),
         ].join('\n');
 
         return {

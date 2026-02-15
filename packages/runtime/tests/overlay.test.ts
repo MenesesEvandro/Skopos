@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach } from "vitest";
+import { describe, it, expect, beforeEach, vi } from "vitest";
 import { Overlay } from "../src/components/overlay";
 import { scrollLock } from "../src/utils/scroll-lock";
 
@@ -30,6 +30,7 @@ describe("Overlay", () => {
 
   beforeEach(() => {
     document.body.innerHTML = "";
+    document.body.className = "";
     document.body.style.overflow = "";
     document.body.style.position = "";
     scrollLock.reset();
@@ -183,6 +184,56 @@ describe("Overlay", () => {
       overlay.close();
       expect(document.body.style.overflow).not.toBe("hidden");
     });
+
+    it("should toggle sk-overlay-open class for modal overlays", () => {
+      const dialog = document.createElement("dialog");
+      dialog.id = "class-sync-dialog";
+      document.body.appendChild(dialog);
+
+      const overlay = new Overlay(dialog, { type: "modal" });
+      expect(document.body.classList.contains("sk-overlay-open")).toBe(false);
+
+      overlay.open();
+      expect(document.body.classList.contains("sk-overlay-open")).toBe(true);
+
+      overlay.close();
+      expect(document.body.classList.contains("sk-overlay-open")).toBe(false);
+    });
+
+    it("should keep sk-overlay-open while another modal overlay is still open", () => {
+      const firstDialog = document.createElement("dialog");
+      firstDialog.id = "first-modal";
+      document.body.appendChild(firstDialog);
+
+      const secondDialog = document.createElement("dialog");
+      secondDialog.id = "second-modal";
+      document.body.appendChild(secondDialog);
+
+      const firstOverlay = new Overlay(firstDialog, { type: "modal" });
+      const secondOverlay = new Overlay(secondDialog, { type: "modal" });
+
+      firstOverlay.open();
+      secondOverlay.open();
+      expect(document.body.classList.contains("sk-overlay-open")).toBe(true);
+
+      firstOverlay.close();
+      expect(document.body.classList.contains("sk-overlay-open")).toBe(true);
+
+      secondOverlay.close();
+      expect(document.body.classList.contains("sk-overlay-open")).toBe(false);
+    });
+
+    it("should not toggle sk-overlay-open class for popovers", () => {
+      const popover = document.createElement("section");
+      popover.id = "popover-no-blur";
+      popover.setAttribute("popover", "");
+      document.body.appendChild(popover);
+
+      const overlay = new Overlay(popover, { type: "modal" });
+      overlay.open();
+
+      expect(document.body.classList.contains("sk-overlay-open")).toBe(false);
+    });
   });
 
   describe("destroy", () => {
@@ -247,6 +298,7 @@ describe("Overlay", () => {
       expect(dialog.getAttribute("data-sk-state")).toBeNull();
       expect(dialog.getAttribute("aria-hidden")).toBe("true");
       expect(overlay.opened).toBe(false);
+      expect(document.body.classList.contains("sk-overlay-open")).toBe(false);
     });
 
     it("should close popover even when opened by native toggle flow", () => {
@@ -265,6 +317,68 @@ describe("Overlay", () => {
       expect(popover.getAttribute("data-sk-popover-open")).toBe("false");
       expect(popover.getAttribute("aria-hidden")).toBe("true");
       expect(overlay.opened).toBe(false);
+    });
+
+    it("should still attempt to close popover when state detection is stale", () => {
+      const popover = document.createElement("section") as HTMLElement & {
+        hidePopover?: () => void;
+        showPopover?: () => void;
+        matches?: (selector: string) => boolean;
+      };
+      popover.id = "stale-popover";
+      popover.setAttribute("popover", "");
+      popover.setAttribute("aria-hidden", "false");
+      document.body.appendChild(popover);
+
+      const hideSpy = vi.fn();
+      popover.showPopover = vi.fn();
+      popover.hidePopover = hideSpy;
+      popover.matches = () => {
+        throw new Error("unsupported selector");
+      };
+
+      const overlay = new Overlay(popover, { type: "drawer" });
+      overlay.close();
+
+      expect(hideSpy).toHaveBeenCalledTimes(1);
+      expect(popover.getAttribute("aria-hidden")).toBe("true");
+    });
+
+    it("should attempt native hidePopover even when :popover-open reports false", () => {
+      const popover = document.createElement("section") as HTMLElement & {
+        hidePopover?: () => void;
+        showPopover?: () => void;
+        matches?: (selector: string) => boolean;
+      };
+      popover.id = "popover-matches-false";
+      popover.setAttribute("popover", "");
+      popover.setAttribute("data-sk-popover-open", "true");
+      document.body.appendChild(popover);
+
+      const hideSpy = vi.fn();
+      popover.showPopover = vi.fn();
+      popover.hidePopover = hideSpy;
+      popover.matches = () => false;
+
+      const overlay = new Overlay(popover, { type: "drawer" });
+      overlay.close();
+
+      expect(hideSpy).toHaveBeenCalledTimes(1);
+      expect(popover.getAttribute("data-sk-popover-open")).toBe("false");
+    });
+
+    it("should detect an already-open modal dialog on initialization", () => {
+      const dialog = document.createElement("dialog");
+      dialog.id = "open-at-start";
+      dialog.setAttribute("open", "");
+      document.body.appendChild(dialog);
+
+      const overlay = new Overlay(dialog, { type: "modal" });
+      expect(overlay.opened).toBe(true);
+      expect(document.body.classList.contains("sk-overlay-open")).toBe(true);
+
+      overlay.close();
+      expect(document.body.classList.contains("sk-overlay-open")).toBe(false);
     });
   });
 });

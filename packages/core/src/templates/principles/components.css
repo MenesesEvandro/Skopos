@@ -1,0 +1,242 @@
+@layer components {
+  :root {
+    --{{s-}}overlay-backdrop-strength: 52%;
+    --{{s-}}overlay-backdrop-saturation: 0.82;
+    --{{s-}}overlay-backdrop-color-solid: rgb(8 12 24 / 0.58);
+    --{{s-}}overlay-backdrop-color: color-mix(in srgb, var(--{{s-}}content-main) var(--{{s-}}overlay-backdrop-strength), transparent);
+    --{{s-}}overlay-backdrop-blur: max(14px, calc(var(--{{s-}}glass-blur, 12px) * 1.5));
+    --{{s-}}overlay-backdrop-z-index: 70;
+    --{{s-}}overlay-backdrop-duration: var(--{{s-}}duration-fast, 0.2s);
+    --{{s-}}toast-inline-size: min(22rem, calc(100vi - (var(--{{s-}}base-unit, 0.25rem) * 6)));
+    --{{s-}}toast-gap: calc(var(--{{s-}}base-unit, 0.25rem) * 2.5);
+    --{{s-}}toast-inset: calc(var(--{{s-}}base-unit, 0.25rem) * 3);
+    --{{s-}}toast-padding: calc(var(--{{s-}}base-unit, 0.25rem) * 3.6);
+    --{{s-}}toast-close-size: calc(var(--{{s-}}base-unit, 0.25rem) * 6);
+  }
+
+  :where(body)::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: var(--{{s-}}overlay-backdrop-z-index);
+    opacity: 0;
+    pointer-events: none;
+    background: var(--{{s-}}overlay-backdrop-color-solid);
+    background: var(--{{s-}}overlay-backdrop-color);
+    backdrop-filter:
+      blur(var(--{{s-}}overlay-backdrop-blur))
+      saturate(var(--{{s-}}overlay-backdrop-saturation));
+    -webkit-backdrop-filter:
+      blur(var(--{{s-}}overlay-backdrop-blur))
+      saturate(var(--{{s-}}overlay-backdrop-saturation));
+    transition: opacity var(--{{s-}}overlay-backdrop-duration) ease;
+  }
+
+  :where(body.sk-overlay-open)::before {
+    opacity: 1;
+  }
+
+  :where(dialog[data-sk-overlay='dialog'][data-sk-overlay-type='modal'])::backdrop {
+    background: var(--{{s-}}overlay-backdrop-color-solid);
+    background: var(--{{s-}}overlay-backdrop-color);
+    backdrop-filter:
+      blur(var(--{{s-}}overlay-backdrop-blur))
+      saturate(var(--{{s-}}overlay-backdrop-saturation));
+    -webkit-backdrop-filter:
+      blur(var(--{{s-}}overlay-backdrop-blur))
+      saturate(var(--{{s-}}overlay-backdrop-saturation));
+  }
+
+  :where(.toast-container, .{{s-}}toast-container) {
+    position: fixed;
+    z-index: 80;
+    display: grid;
+    gap: var(--{{s-}}toast-gap);
+    pointer-events: none;
+    inline-size: var(--{{s-}}toast-inline-size);
+  }
+
+  :where(.toast-top-right, .{{s-}}toast-top-right) {
+    inset-inline-end: var(--{{s-}}toast-inset);
+    inset-block-start: var(--{{s-}}toast-inset);
+  }
+
+  :where(.toast-top-left, .{{s-}}toast-top-left) {
+    inset-inline-start: var(--{{s-}}toast-inset);
+    inset-block-start: var(--{{s-}}toast-inset);
+  }
+
+  :where(.toast-bottom-right, .{{s-}}toast-bottom-right) {
+    inset-inline-end: var(--{{s-}}toast-inset);
+    inset-block-end: var(--{{s-}}toast-inset);
+  }
+
+  :where(.toast-bottom-left, .{{s-}}toast-bottom-left) {
+    inset-inline-start: var(--{{s-}}toast-inset);
+    inset-block-end: var(--{{s-}}toast-inset);
+  }
+
+  :where(.toast-top-center, .{{s-}}toast-top-center) {
+    inset-inline: 0;
+    inset-block-start: var(--{{s-}}toast-inset);
+    margin-inline: auto;
+  }
+
+  :where(.toast-bottom-center, .{{s-}}toast-bottom-center) {
+    inset-inline: 0;
+    inset-block-end: var(--{{s-}}toast-inset);
+    margin-inline: auto;
+  }
+
+  :where(.toast, .{{s-}}toast) {
+    pointer-events: auto;
+    position: relative;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: start;
+    gap: calc(var(--{{s-}}base-unit, 0.25rem) * 2.8);
+    padding: var(--{{s-}}toast-padding);
+    padding-inline-end: calc(var(--{{s-}}toast-padding) + var(--{{s-}}toast-close-size));
+    border: 1px solid var(--{{s-}}stroke-strong);
+    border-radius: var(--{{s-}}radius);
+    background: var(--{{s-}}surface-elevated);
+    color: var(--{{s-}}content-main);
+    box-shadow: var(--{{s-}}elevation-3);
+    overflow: clip;
+    opacity: 0;
+    translate: 0 calc(var(--{{s-}}base-unit, 0.25rem) * -1.5);
+    transition:
+      opacity var(--{{s-}}duration-fast, 0.2s) ease,
+      translate var(--{{s-}}duration-fast, 0.2s) var(--{{s-}}ease-spring);
+  }
+
+  :where(.toast, .{{s-}}toast):not(:has(:where(.toast-icon, .{{s-}}toast-icon))) {
+    grid-template-columns: 1fr;
+  }
+
+  :where(.toast, .{{s-}}toast)[data-sk-state='open'] {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  :where(.toast-success, .{{s-}}toast-success) {
+    border-color: var(--{{s-}}success);
+    background: color-mix(in srgb, var(--{{s-}}surface-elevated), var(--{{s-}}success) 10%);
+  }
+
+  :where(.toast-error, .{{s-}}toast-error) {
+    border-color: var(--{{s-}}danger);
+    background: color-mix(in srgb, var(--{{s-}}surface-elevated), var(--{{s-}}danger) 10%);
+  }
+
+  :where(.toast-warning, .{{s-}}toast-warning) {
+    border-color: var(--{{s-}}warning);
+    background: color-mix(in srgb, var(--{{s-}}surface-elevated), var(--{{s-}}warning) 10%);
+  }
+
+  :where(.toast-info, .{{s-}}toast-info) {
+    border-color: var(--{{s-}}info);
+    background: color-mix(in srgb, var(--{{s-}}surface-elevated), var(--{{s-}}info) 10%);
+  }
+
+  :where(.toast-icon, .{{s-}}toast-icon) {
+    inline-size: calc(var(--{{s-}}base-unit, 0.25rem) * 5.5);
+    block-size: calc(var(--{{s-}}base-unit, 0.25rem) * 5.5);
+    display: grid;
+    place-items: center;
+    border-radius: 999px;
+    background: color-mix(in srgb, currentColor, transparent 88%);
+    font-size: 0.9rem;
+    line-height: 1;
+    align-self: start;
+  }
+
+  :where(.toast-body, .{{s-}}toast-body) {
+    display: grid;
+    gap: calc(var(--{{s-}}base-unit, 0.25rem) * 1.1);
+    min-inline-size: 0;
+  }
+
+  :where(.toast-title, .{{s-}}toast-title) {
+    font-size: 0.94rem;
+    line-height: 1.2;
+  }
+
+  :where(.toast-message, .{{s-}}toast-message) {
+    font-size: 0.85rem;
+    color: var(--{{s-}}content-muted);
+    line-height: 1.35;
+  }
+
+  :where(.toast-footer, .{{s-}}toast-footer) {
+    margin-block-start: calc(var(--{{s-}}base-unit, 0.25rem) * 1.8);
+    padding-block-start: calc(var(--{{s-}}base-unit, 0.25rem) * 1.8);
+    border-block-start: 1px solid color-mix(in srgb, var(--{{s-}}stroke-dim), transparent 35%);
+    display: flex;
+    gap: calc(var(--{{s-}}base-unit, 0.25rem) * 2);
+    align-items: center;
+  }
+
+  :where(.toast-footer-start, .{{s-}}toast-footer-start) {
+    justify-content: flex-start;
+  }
+
+  :where(.toast-footer-end, .{{s-}}toast-footer-end) {
+    justify-content: flex-end;
+  }
+
+  :where(.toast-action, .{{s-}}toast-action) {
+    font: inherit;
+    font-size: 0.84rem;
+    line-height: 1.25;
+    color: var(--{{s-}}brand);
+    background: none;
+    border: 0;
+    padding: 0;
+    margin: 0;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    cursor: pointer;
+  }
+
+  :where(.toast-action, .{{s-}}toast-action):where(:hover, :focus-visible) {
+    color: color-mix(in srgb, var(--{{s-}}brand), var(--{{s-}}content-main) 35%);
+  }
+
+  :where(.toast-action-button, .{{s-}}toast-action-button) {
+    border: 1px solid var(--{{s-}}stroke-dim);
+    border-radius: calc(var(--{{s-}}radius) * 0.75);
+    background: var(--{{s-}}surface);
+    color: var(--{{s-}}content-main);
+    padding: calc(var(--{{s-}}base-unit, 0.25rem) * 0.8) calc(var(--{{s-}}base-unit, 0.25rem) * 2);
+    text-decoration: none;
+  }
+
+  :where(.toast-action-link, .{{s-}}toast-action-link) {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  :where(.toast-close, .{{s-}}toast-close) {
+    position: absolute;
+    inset-inline-end: calc(var(--{{s-}}base-unit, 0.25rem) * 1.6);
+    inset-block-start: calc(var(--{{s-}}base-unit, 0.25rem) * 1.6);
+    inline-size: var(--{{s-}}toast-close-size);
+    block-size: var(--{{s-}}toast-close-size);
+    padding: 0;
+    display: grid;
+    place-items: center;
+    font-size: 1.25rem;
+    line-height: 1;
+    border: 0;
+    border-radius: calc(var(--{{s-}}radius) * 0.6);
+    background: transparent;
+    color: color-mix(in srgb, var(--{{s-}}content-main), transparent 35%);
+    box-shadow: none;
+  }
+
+  :where(.toast-close, .{{s-}}toast-close):where(:hover, :focus-visible) {
+    color: var(--{{s-}}content-main);
+    background: color-mix(in srgb, var(--{{s-}}surface), var(--{{s-}}canvas) 30%);
+  }
+}
