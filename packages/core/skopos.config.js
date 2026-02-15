@@ -9,7 +9,7 @@ export default {
      * It runs only in `build --prod`.
      */
     content: [
-        './docs/**/*.html',
+        './docs/**/*.{html,js}',
     ],
 
     /**
@@ -268,7 +268,7 @@ export default {
                 info: '#0288d1',
                 neutral: 'auto',
             },
-            extend: true,
+            extend: false,
         }
     },
 
