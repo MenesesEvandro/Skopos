@@ -258,18 +258,6 @@ export default {
             },
             extend: true,
         },
-        'sky': {
-            seeds: {
-                brand: '#2e7d32',
-                secondary: '#8bc34a',
-                success: '#4caf50',
-                warning: '#ffc107',
-                danger: '#d32f2f',
-                info: '#0288d1',
-                neutral: 'auto',
-            },
-            extend: false,
-        }
     },
 
     /**
