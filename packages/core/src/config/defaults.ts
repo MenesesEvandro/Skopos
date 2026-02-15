@@ -104,7 +104,17 @@ export default {
     },
 
     /**
-     * 8. OUTPUT (Build Config)
+     * 8. PRUNER (Production purge controls)
+     */
+    pruner: {
+        safelist: [],
+        safelistPatterns: [],
+        // true => infer regex from dynamic class snippets like "btn-" + type
+        keepDynamicPatterns: true,
+    },
+
+    /**
+     * 9. OUTPUT (Build Config)
      */
     output: {
         file: 'dist/skopos.css',

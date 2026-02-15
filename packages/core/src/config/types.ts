@@ -130,6 +130,11 @@ export interface SkoposConfig {
         };
         overrides?: Record<string, { light: string; dark: string }>; // Manual overrides for specific intents
     };
+    pruner?: {
+        safelist?: string[]; // Always keep these classes
+        safelistPatterns?: Array<string | RegExp>; // Keep classes matching these patterns
+        keepDynamicPatterns?: boolean | Array<string | RegExp>; // Keep inferred dynamic patterns or explicit pattern list
+    };
     output: {
         file: string;
         readable: boolean;

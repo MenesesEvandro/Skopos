@@ -9,6 +9,12 @@ import { CssGenerator } from './core/generator.js';
 import { SkoposConfig } from './config/types.js';
 import { componentsRegistry } from './config/registry.js';
 import { DEFAULT_CONFIG } from './config/defaults.js';
+import {
+    collectCssClassNames,
+    parseSafelistPatterns,
+    resolveContentFiles,
+    scanContentForClassUsage,
+} from './core/pruner.js';
 
 const program = new Command();
 
@@ -513,6 +519,49 @@ const validateConfig = (config: SkoposConfig) => {
         }
     }
 
+    if (config.pruner) {
+        const { pruner } = config;
+        if (pruner.safelist !== undefined) {
+            if (!Array.isArray(pruner.safelist)) {
+                addIssue('pruner.safelist', 'Must be an array of class names.');
+            } else if (pruner.safelist.some((entry) => !isNonEmptyString(entry))) {
+                addIssue('pruner.safelist', 'All entries must be non-empty strings.');
+            }
+        }
+
+        if (pruner.safelistPatterns !== undefined) {
+            if (!Array.isArray(pruner.safelistPatterns)) {
+                addIssue(
+                    'pruner.safelistPatterns',
+                    'Must be an array of regex patterns (string or RegExp).',
+                );
+            } else if (
+                pruner.safelistPatterns.some(
+                    (entry) => !(entry instanceof RegExp) && !isNonEmptyString(entry),
+                )
+            ) {
+                addIssue(
+                    'pruner.safelistPatterns',
+                    'Each pattern must be a non-empty string or RegExp.',
+                );
+            }
+        }
+
+        if (pruner.keepDynamicPatterns !== undefined) {
+            const value = pruner.keepDynamicPatterns;
+            const isPatternArray =
+                Array.isArray(value) &&
+                value.every((entry) => entry instanceof RegExp || isNonEmptyString(entry));
+
+            if (!isBoolean(value) && !isPatternArray) {
+                addIssue(
+                    'pruner.keepDynamicPatterns',
+                    'Must be a boolean or an array of regex patterns (string or RegExp).',
+                );
+            }
+        }
+    }
+
     if (issues.length > 0) {
         const lines = issues.map((issue) => `- ${issue.path}: ${issue.message}`).join('\n');
         throw new Error(`Invalid skopos.config.js:\n${lines}`);
@@ -543,6 +592,7 @@ const pruneCssIfNeeded = async (
     css: string,
     config: SkoposConfig,
     isProd: boolean,
+    configDir: string,
 ): Promise<string> => {
     if (!isProd) {
         logGray(`⚠️  Dev Mode: Generating full CSS bundle (use --prod to prune)`);
@@ -556,16 +606,97 @@ const pruneCssIfNeeded = async (
     logGray(`✂️  Production mode detected. Pruning unused CSS...`);
 
     try {
-        const { PurgeCSS } = await import('purgecss');
-        const purgeResult = await new PurgeCSS().purge({
-            content: config.content,
-            css: [{ raw: css }],
-            safelist: ['html', 'body', /^sk-/, /^bg-/, /^text-/, /^border-/], // Safer safelist for intent classes
-        });
+        const contentFiles = resolveContentFiles(config.content, configDir);
 
-        if (purgeResult[0]) {
+        if (contentFiles.length === 0) {
+            logWarning('⚠️  No files matched `content` globs. Skipping pruning.');
+            return css;
+        }
+
+        const scan = scanContentForClassUsage(contentFiles, config.pruner);
+        const manualPatternSafelist = parseSafelistPatterns(config.pruner?.safelistPatterns);
+        const explicitDynamicPatterns = Array.isArray(config.pruner?.keepDynamicPatterns)
+            ? parseSafelistPatterns(config.pruner.keepDynamicPatterns)
+            : [];
+        const inferredDynamicPatterns =
+            config.pruner?.keepDynamicPatterns === true ? scan.dynamicPatterns : [];
+
+        const safelistBase: Array<string | RegExp> = [
+            'html',
+            'body',
+            /^sk-/,
+            /^bg-/,
+            /^text-/,
+            /^border-/,
+            ...Array.from(scan.classes),
+            ...(config.pruner?.safelist || []),
+            ...manualPatternSafelist,
+            ...explicitDynamicPatterns,
+            ...inferredDynamicPatterns,
+        ];
+
+        const dedupeSafelist = (entries: Array<string | RegExp>): Array<string | RegExp> => {
+            const seen = new Set<string>();
+            const out: Array<string | RegExp> = [];
+            entries.forEach((entry) => {
+                const key =
+                    typeof entry === 'string'
+                        ? `s:${entry}`
+                        : `r:${entry.source}/${entry.flags || ''}`;
+                if (seen.has(key)) return;
+                seen.add(key);
+                out.push(entry);
+            });
+            return out;
+        };
+
+        const safelist = dedupeSafelist(safelistBase);
+        const contentPayload = contentFiles.map((file) => ({
+            raw: fs.readFileSync(file, 'utf8'),
+            extension: path.extname(file).replace(/^\./, '') || 'txt',
+        }));
+
+        logGray(
+            `🔎 Pruner scan: ${scan.filesScanned} file(s), ${scan.classes.size} class token(s), ${inferredDynamicPatterns.length + explicitDynamicPatterns.length} dynamic pattern(s).`,
+        );
+
+        const { PurgeCSS } = await import('purgecss');
+        const runPurge = async (currentSafelist: Array<string | RegExp>) => {
+            const result = await new PurgeCSS().purge({
+                content: contentPayload,
+                css: [{ raw: css }],
+                safelist: currentSafelist,
+            });
+            return result[0]?.css || '';
+        };
+
+        let prunedCss = await runPurge(safelist);
+
+        // Verification pass: ensure classes found in scanned content and existing in source CSS survive pruning.
+        const sourceCssClasses = collectCssClassNames(css);
+        let prunedCssClasses = collectCssClassNames(prunedCss);
+        const missingClasses = Array.from(scan.classes).filter(
+            (className) => sourceCssClasses.has(className) && !prunedCssClasses.has(className),
+        );
+
+        if (missingClasses.length > 0) {
+            logWarning(
+                `⚠️  Pruner verification found ${missingClasses.length} missing class(es); re-running with strict safelist.`,
+            );
+            prunedCss = await runPurge(dedupeSafelist([...safelist, ...missingClasses]));
+            prunedCssClasses = collectCssClassNames(prunedCss);
+            const unresolved = missingClasses.filter(
+                (className) => !prunedCssClasses.has(className),
+            );
+            if (unresolved.length > 0) {
+                logWarning(
+                    `⚠️  ${unresolved.length} class(es) still unresolved after strict pass (possibly dynamic or not generated).`,
+                );
+            }
+        }
+
+        if (prunedCss) {
             const originalSize = (Buffer.byteLength(css, 'utf8') / 1024).toFixed(2);
-            const prunedCss = purgeResult[0].css;
             const newSize = (Buffer.byteLength(prunedCss, 'utf8') / 1024).toFixed(2);
             logGreen(`✂️  Pruned: ${originalSize}KB -> ${newSize}KB`);
             return prunedCss;
@@ -824,7 +955,7 @@ async function runBuild(configPath: string, isProd: boolean = false): Promise<bo
         let css = result.css;
         const manifest = result.manifest;
 
-        css = await pruneCssIfNeeded(css, config, isProd);
+        css = await pruneCssIfNeeded(css, config, isProd, path.dirname(configPath));
 
         const { baseOutputPath, outputDir, baseFileName } = resolveOutputPaths(config);
         prepareOutputDir(outputDir);

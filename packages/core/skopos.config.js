@@ -6,7 +6,7 @@ export default {
     /**
      * 0. CONTENT (Files to scan for class usage)
      * Only files in this array will be scanned for class usage.
-     * It runs only if there's a --purge flag.
+     * It runs only in `build --prod`.
      */
     content: [
         './docs/**/*.html',
@@ -203,7 +203,23 @@ export default {
     },
 
     /**
-     * 10. OUTPUT
+     * 10. PRUNER (Production purge controls)
+     * Used only in --prod mode.
+     */
+    pruner: {
+        // Always keep these class names
+        safelist: [],
+
+        // Keep classes matching these patterns (string or /regex/)
+        safelistPatterns: [],
+
+        // true: infer patterns from dynamic snippets like "btn-" + type
+        // array: explicit dynamic patterns (string or /regex/)
+        keepDynamicPatterns: true,
+    },
+
+    /**
+     * 11. OUTPUT
      */
     output: {
         file: 'dist/skopos.css',
@@ -214,7 +230,7 @@ export default {
     },
 
     /**
-     * 11. MULTIPLE THEMES (Optional)
+     * 12. MULTIPLE THEMES (Optional)
      * Define additional themes beyond the default theme
      */
     themes: {
@@ -242,10 +258,22 @@ export default {
             },
             extend: true,
         },
+        'sky': {
+            seeds: {
+                brand: '#2e7d32',
+                secondary: '#8bc34a',
+                success: '#4caf50',
+                warning: '#ffc107',
+                danger: '#d32f2f',
+                info: '#0288d1',
+                neutral: 'auto',
+            },
+            extend: true,
+        }
     },
 
     /**
-     * 12. PLUGIN SYSTEM (Optional)
+     * 13. PLUGIN SYSTEM (Optional)
      * Extend SKOPOS with custom engines and templates
      */
     // plugins: {
