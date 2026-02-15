@@ -9,6 +9,8 @@
     --{{s-}}role-elevation-hover: var(--{{s-}}elevation-2);
     --{{s-}}role-elevation-press: var(--{{s-}}elevation-0);
     --{{s-}}role-hover-shift: calc(var(--{{s-}}base-unit, 0.25rem) * -0.5);
+    --{{s-}}role-surface-inline-padding: calc(var(--{{s-}}base-unit, 0.25rem) * 3);
+    --{{s-}}role-surface-block-padding: calc(var(--{{s-}}base-unit, 0.25rem) * 2.5);
   }
 
   :where(.{{s-}}btn, [data-sk-role="btn"]) {
@@ -104,6 +106,8 @@
     border-radius: var(--{{s-}}intent-radius);
     color: var(--{{s-}}intent-fg-color, var(--{{s-}}content-main));
     box-shadow: var(--{{s-}}role-elevation-rest);
+    padding-inline: var(--{{s-}}role-surface-inline-padding);
+    padding-block: var(--{{s-}}role-surface-block-padding);
   }
 
   :where(.{{s-}}layer, [data-sk-role="layer"]) {
@@ -112,6 +116,8 @@
     border: 1px solid var(--{{s-}}intent-border-color, var(--{{s-}}stroke-strong));
     border-radius: var(--{{s-}}intent-radius);
     box-shadow: var(--{{s-}}elevation-4);
+    padding-inline: var(--{{s-}}role-surface-inline-padding);
+    padding-block: var(--{{s-}}role-surface-block-padding);
   }
 
   :where(.{{s-}}feedback, [data-sk-role="feedback"]) {
