@@ -11,6 +11,7 @@ export interface ScanSummary {
     classes: Set<string>;
     dynamicPatterns: RegExp[];
     filesScanned: number;
+    classOrigins: Map<string, Set<string>>;
 }
 
 const REGEX_ESCAPE = /[.*+?^${}()|[\]\\]/g;
@@ -393,7 +394,7 @@ function collectFromRegexCapture(
     content: string,
     re: RegExp,
     constMap: Map<string, string[]>,
-    classes: Set<string>,
+    addToken: (token: string, index: number) => void,
     dynamicPatterns: RegExp[],
     collectDynamicPatterns: boolean,
 ): void {
@@ -404,7 +405,7 @@ function collectFromRegexCapture(
             .filter((value): value is string => typeof value === 'string');
         const expression = captures.length > 0 ? captures[captures.length - 1] : '';
         const parsed = extractTokensFromExpression(expression, constMap, collectDynamicPatterns);
-        parsed.tokens.forEach((token) => classes.add(token));
+        parsed.tokens.forEach((token) => addToken(token, match?.index ?? 0));
         dynamicPatterns.push(...parsed.dynamicPatterns);
         match = re.exec(content);
     }
@@ -414,7 +415,7 @@ function collectFromMethodArgs(
     content: string,
     re: RegExp,
     constMap: Map<string, string[]>,
-    classes: Set<string>,
+    addToken: (token: string, index: number) => void,
     dynamicPatterns: RegExp[],
     collectDynamicPatterns: boolean,
     argIndex: number | null = null,
@@ -432,7 +433,7 @@ function collectFromMethodArgs(
 
         toParse.forEach((arg) => {
             const parsed = extractTokensFromExpression(arg, constMap, collectDynamicPatterns);
-            parsed.tokens.forEach((token) => classes.add(token));
+            parsed.tokens.forEach((token) => addToken(token, match?.index ?? 0));
             dynamicPatterns.push(...parsed.dynamicPatterns);
         });
 
@@ -454,27 +455,84 @@ function dedupeRegex(input: RegExp[]): RegExp[] {
     return out;
 }
 
+function createLineResolver(content: string): (index: number) => number {
+    const lineStarts = [0];
+    for (let i = 0; i < content.length; i += 1) {
+        if (content.charCodeAt(i) === 10) {
+            lineStarts.push(i + 1);
+        }
+    }
+
+    return (index: number): number => {
+        if (!Number.isFinite(index) || index <= 0) return 1;
+        if (index >= content.length) return lineStarts.length;
+
+        let low = 0;
+        let high = lineStarts.length - 1;
+        while (low <= high) {
+            const mid = (low + high) >> 1;
+            if (lineStarts[mid] <= index) {
+                low = mid + 1;
+            } else {
+                high = mid - 1;
+            }
+        }
+        return high + 1;
+    };
+}
+
+function addClassToken(
+    token: string,
+    index: number,
+    classes: Set<string>,
+    classOrigins: Map<string, Set<string>>,
+    sourceLabel: string | undefined,
+    resolveLine: (offset: number) => number,
+): void {
+    classes.add(token);
+    if (!sourceLabel) return;
+
+    const line = resolveLine(index);
+    const origin = `${sourceLabel}:${line}`;
+    const existing = classOrigins.get(token);
+    if (existing) {
+        existing.add(origin);
+        return;
+    }
+    classOrigins.set(token, new Set([origin]));
+}
+
 function scanContentString(
     content: string,
     options: PrunerOptions | undefined,
-): { classes: Set<string>; dynamicPatterns: RegExp[] } {
+    sourceLabel?: string,
+): { classes: Set<string>; dynamicPatterns: RegExp[]; classOrigins: Map<string, Set<string>> } {
     const classes = new Set<string>();
     const dynamicPatterns: RegExp[] = [];
+    const classOrigins = new Map<string, Set<string>>();
     const constMap = collectConstMap(content);
     const collectDynamic = Boolean(options?.keepDynamicPatterns);
+    const resolveLine = createLineResolver(content);
+    const addToken = (token: string, index: number) => {
+        addClassToken(token, index, classes, classOrigins, sourceLabel, resolveLine);
+    };
 
     // Static class attributes across HTML/JSX/Vue/Angular templates.
     const staticClassRe = /(?:^|[\s<])class\s*=\s*["']([^"']+)["']/g;
     let staticClassMatch = staticClassRe.exec(content);
     while (staticClassMatch) {
-        tokenizeClassList(staticClassMatch[1]).forEach((token) => classes.add(token));
+        const index = staticClassMatch.index;
+        const value = staticClassMatch[1];
+        tokenizeClassList(value).forEach((token) => addToken(token, index));
         staticClassMatch = staticClassRe.exec(content);
     }
 
     const reactClassRe = /\bclassName\s*=\s*["']([^"']+)["']/g;
     let reactClassMatch = reactClassRe.exec(content);
     while (reactClassMatch) {
-        tokenizeClassList(reactClassMatch[1]).forEach((token) => classes.add(token));
+        const index = reactClassMatch.index;
+        const value = reactClassMatch[1];
+        tokenizeClassList(value).forEach((token) => addToken(token, index));
         reactClassMatch = reactClassRe.exec(content);
     }
 
@@ -482,7 +540,7 @@ function scanContentString(
     const svelteClassRe = /\bclass:([a-zA-Z0-9_-]+)/g;
     let svelteClassDirective = svelteClassRe.exec(content);
     while (svelteClassDirective) {
-        classes.add(svelteClassDirective[1]);
+        addToken(svelteClassDirective[1], svelteClassDirective.index);
         svelteClassDirective = svelteClassRe.exec(content);
     }
 
@@ -490,7 +548,7 @@ function scanContentString(
     const ngClassShortcutRe = /\[class\.([a-zA-Z0-9_-]+)\]\s*=\s*["'][^"']*["']/g;
     let ngClassShortcut = ngClassShortcutRe.exec(content);
     while (ngClassShortcut) {
-        classes.add(ngClassShortcut[1]);
+        addToken(ngClassShortcut[1], ngClassShortcut.index);
         ngClassShortcut = ngClassShortcutRe.exec(content);
     }
 
@@ -498,7 +556,7 @@ function scanContentString(
         content,
         /\bclassName\s*=\s*\{([^}]*)\}/g,
         constMap,
-        classes,
+        addToken,
         dynamicPatterns,
         collectDynamic,
     );
@@ -506,7 +564,7 @@ function scanContentString(
         content,
         /:class\s*=\s*(["'])([\s\S]*?)\1/g,
         constMap,
-        classes,
+        addToken,
         dynamicPatterns,
         collectDynamic,
     );
@@ -514,7 +572,7 @@ function scanContentString(
         content,
         /\[ngClass\]\s*=\s*(["'])([\s\S]*?)\1/g,
         constMap,
-        classes,
+        addToken,
         dynamicPatterns,
         collectDynamic,
     );
@@ -522,7 +580,7 @@ function scanContentString(
         content,
         /\bclass\s*=\s*\{([^}]*)\}/g,
         constMap,
-        classes,
+        addToken,
         dynamicPatterns,
         collectDynamic,
     );
@@ -530,7 +588,7 @@ function scanContentString(
         content,
         /\.setAttribute\s*\(\s*['"]class['"]\s*,\s*([^)]+)\)/g,
         constMap,
-        classes,
+        addToken,
         dynamicPatterns,
         collectDynamic,
     );
@@ -538,7 +596,7 @@ function scanContentString(
         content,
         /\.className\s*=\s*([^\n;]+)/g,
         constMap,
-        classes,
+        addToken,
         dynamicPatterns,
         collectDynamic,
     );
@@ -547,7 +605,7 @@ function scanContentString(
         content,
         /\bclassList\.(?:add|remove|toggle|contains)\s*\(([^)]*)\)/g,
         constMap,
-        classes,
+        addToken,
         dynamicPatterns,
         collectDynamic,
     );
@@ -555,7 +613,7 @@ function scanContentString(
         content,
         /\b(?:addClass|removeClass|toggleClass|hasClass)\s*\(([^)]*)\)/g,
         constMap,
-        classes,
+        addToken,
         dynamicPatterns,
         collectDynamic,
     );
@@ -563,7 +621,7 @@ function scanContentString(
         content,
         /\brenderer\.(?:addClass|removeClass)\s*\(([^)]*)\)/g,
         constMap,
-        classes,
+        addToken,
         dynamicPatterns,
         collectDynamic,
         1,
@@ -572,12 +630,12 @@ function scanContentString(
         content,
         /\b(?:clsx|classnames)\s*\(([^)]*)\)/g,
         constMap,
-        classes,
+        addToken,
         dynamicPatterns,
         collectDynamic,
     );
 
-    return { classes, dynamicPatterns: dedupeRegex(dynamicPatterns) };
+    return { classes, dynamicPatterns: dedupeRegex(dynamicPatterns), classOrigins };
 }
 
 /**
@@ -586,6 +644,7 @@ function scanContentString(
 export function scanContentForClassUsage(files: string[], options?: PrunerOptions): ScanSummary {
     const classes = new Set<string>();
     const dynamicPatterns: RegExp[] = [];
+    const classOrigins = new Map<string, Set<string>>();
 
     files.forEach((file) => {
         let content = '';
@@ -595,9 +654,18 @@ export function scanContentForClassUsage(files: string[], options?: PrunerOption
             return;
         }
 
-        const scan = scanContentString(content, options);
+        const sourceLabel = normalizeSlashes(path.relative(process.cwd(), file));
+        const scan = scanContentString(content, options, sourceLabel || normalizeSlashes(file));
         scan.classes.forEach((token) => classes.add(token));
         dynamicPatterns.push(...scan.dynamicPatterns);
+        scan.classOrigins.forEach((origins, className) => {
+            const existing = classOrigins.get(className);
+            if (!existing) {
+                classOrigins.set(className, new Set(origins));
+                return;
+            }
+            origins.forEach((origin) => existing.add(origin));
+        });
     });
 
     if (Array.isArray(options?.safelist)) {
@@ -614,6 +682,7 @@ export function scanContentForClassUsage(files: string[], options?: PrunerOption
         classes,
         dynamicPatterns: dedupeRegex(dynamicPatterns),
         filesScanned: files.length,
+        classOrigins,
     };
 }
 

@@ -14,6 +14,7 @@ import {
     parseSafelistPatterns,
     resolveContentFiles,
     scanContentForClassUsage,
+    type ScanSummary,
 } from './core/pruner.js';
 
 const program = new Command();
@@ -586,34 +587,55 @@ const generateCss = async (config: SkoposConfig): Promise<{ css: string; manifes
  * @param css - Generated CSS.
  * @param config - Skopos config.
  * @param isProd - Whether production mode is enabled.
- * @returns Final CSS after optional pruning.
+ * @param configDir - Directory containing skopos.config.js.
+ * @param analyze - Whether analysis metadata should be collected.
+ * @returns Final CSS plus scan metadata.
  */
 const pruneCssIfNeeded = async (
     css: string,
     config: SkoposConfig,
     isProd: boolean,
     configDir: string,
-): Promise<string> => {
-    if (!isProd) {
-        logGray(`⚠️  Dev Mode: Generating full CSS bundle (use --prod to prune)`);
-        return css;
-    }
-
+    analyze: boolean = false,
+): Promise<{ css: string; scan: ScanSummary | null }> => {
     if (!config.content || config.content.length === 0) {
-        return css;
+        if (analyze) {
+            logWarning(
+                '⚠️  Analyze requested, but `content` globs are empty. Report will be empty.',
+            );
+        }
+        if (!isProd) {
+            logGray(`⚠️  Dev Mode: Generating full CSS bundle (use --prod to prune)`);
+        }
+        return { css, scan: null };
     }
 
-    logGray(`✂️  Production mode detected. Pruning unused CSS...`);
+    let scan: ScanSummary | null = null;
+    let contentFiles: string[] = [];
 
     try {
-        const contentFiles = resolveContentFiles(config.content, configDir);
-
+        contentFiles = resolveContentFiles(config.content, configDir);
         if (contentFiles.length === 0) {
             logWarning('⚠️  No files matched `content` globs. Skipping pruning.');
-            return css;
+            if (!isProd) {
+                logGray(`⚠️  Dev Mode: Generating full CSS bundle (use --prod to prune)`);
+            }
+            return { css, scan: null };
         }
 
-        const scan = scanContentForClassUsage(contentFiles, config.pruner);
+        if (isProd || analyze) {
+            scan = scanContentForClassUsage(contentFiles, config.pruner);
+        }
+
+        if (!isProd) {
+            logGray(`⚠️  Dev Mode: Generating full CSS bundle (use --prod to prune)`);
+            return { css, scan };
+        }
+
+        logGray(`✂️  Production mode detected. Pruning unused CSS...`);
+        if (!scan) {
+            scan = scanContentForClassUsage(contentFiles, config.pruner);
+        }
         const manualPatternSafelist = parseSafelistPatterns(config.pruner?.safelistPatterns);
         const explicitDynamicPatterns = Array.isArray(config.pruner?.keepDynamicPatterns)
             ? parseSafelistPatterns(config.pruner.keepDynamicPatterns)
@@ -699,14 +721,14 @@ const pruneCssIfNeeded = async (
             const originalSize = (Buffer.byteLength(css, 'utf8') / 1024).toFixed(2);
             const newSize = (Buffer.byteLength(prunedCss, 'utf8') / 1024).toFixed(2);
             logGreen(`✂️  Pruned: ${originalSize}KB -> ${newSize}KB`);
-            return prunedCss;
+            return { css: prunedCss, scan };
         }
     } catch (e) {
-        logWarning('⚠️  PurgeCSS failed, skipping pruning.');
+        logWarning('⚠️  Pruner pipeline failed, using unpruned CSS.');
         console.warn(e);
     }
 
-    return css;
+    return { css, scan };
 };
 
 /**
@@ -720,6 +742,38 @@ const resolveOutputPaths = (config: SkoposConfig): BuildPaths => {
     const outputDir = path.dirname(baseOutputPath);
     const baseFileName = path.basename(baseOutputPath, path.extname(baseOutputPath));
     return { baseOutputPath, outputDir, baseFileName };
+};
+
+const buildAnalyzeReport = (scan: ScanSummary | null): Record<string, string[]> => {
+    if (!scan) return {};
+
+    const report: Record<string, string[]> = {};
+    Array.from(scan.classes)
+        .sort((a, b) => a.localeCompare(b))
+        .forEach((className) => {
+            const origins = scan.classOrigins.get(className);
+            report[className] = origins
+                ? Array.from(origins).sort((a, b) => a.localeCompare(b))
+                : [];
+        });
+
+    return report;
+};
+
+const writeAnalyzeReport = (
+    outputDir: string,
+    report: Record<string, string[]>,
+    requestedPath?: string,
+): string => {
+    const filePath = requestedPath
+        ? path.resolve(process.cwd(), requestedPath)
+        : path.resolve(outputDir, 'skopos.analyze.json');
+    createDirectory(path.dirname(filePath));
+
+    const payload = JSON.stringify(report, null, 2);
+    writeFile(filePath, payload);
+    logSuccess(path.relative(process.cwd(), filePath), payload);
+    return filePath;
 };
 
 /**
@@ -942,9 +996,16 @@ const saveRuntimeManifest = (outputDir: string, manifest: any) => {
  *
  * @param configPath - Path to the config file.
  * @param isProd - Whether production mode is enabled.
+ * @param analyze - Whether to emit `class -> file:line` analysis JSON.
+ * @param analyzeFile - Optional output path for analysis JSON.
  * @returns True when the build succeeds.
  */
-async function runBuild(configPath: string, isProd: boolean = false): Promise<boolean> {
+async function runBuild(
+    configPath: string,
+    isProd: boolean = false,
+    analyze: boolean = false,
+    analyzeFile?: string,
+): Promise<boolean> {
     if (!ensureConfigExists(configPath)) return false;
 
     try {
@@ -955,7 +1016,14 @@ async function runBuild(configPath: string, isProd: boolean = false): Promise<bo
         let css = result.css;
         const manifest = result.manifest;
 
-        css = await pruneCssIfNeeded(css, config, isProd, path.dirname(configPath));
+        const pruneResult = await pruneCssIfNeeded(
+            css,
+            config,
+            isProd,
+            path.dirname(configPath),
+            analyze,
+        );
+        css = pruneResult.css;
 
         const { baseOutputPath, outputDir, baseFileName } = resolveOutputPaths(config);
         prepareOutputDir(outputDir);
@@ -998,6 +1066,15 @@ async function runBuild(configPath: string, isProd: boolean = false): Promise<bo
             const hashFileName = `${baseFileName}.${hash}.css`;
             generatedFiles.push(hashFileName);
             writeHashedOutput(hashCss, outputDir, baseFileName);
+        }
+
+        if (analyze) {
+            const report = buildAnalyzeReport(pruneResult.scan);
+            const analysisPath = writeAnalyzeReport(outputDir, report, analyzeFile);
+            const analysisDir = path.dirname(analysisPath);
+            if (analysisDir === outputDir) {
+                generatedFiles.push(path.basename(analysisPath));
+            }
         }
 
         // Save runtime manifest
@@ -1043,9 +1120,19 @@ program
     .description('Build the static CSS bundle based on skopos.config.js')
     .option('-c, --config <path>', 'Path to config file', 'skopos.config.js')
     .option('--prod', 'Enable production optimizations (purge & minify)')
+    .option('--analyze', 'Generate pruner analysis JSON (class -> file:line[])')
+    .option(
+        '--analyze-file <path>',
+        'Custom output path for pruner analysis JSON (default: <output>/skopos.analyze.json)',
+    )
     .action(async (options) => {
         const configPath = path.resolve(process.cwd(), options.config);
-        const success = await runBuild(configPath, options.prod);
+        const success = await runBuild(
+            configPath,
+            options.prod,
+            options.analyze,
+            options.analyzeFile,
+        );
         if (!success) {
             process.exit(1);
         }
@@ -1059,6 +1146,11 @@ program
     .description('Watch for config and src changes and rebuild automatically')
     .option('-c, --config <path>', 'Path to config file', 'skopos.config.js')
     .option('--prod', 'Enable production optimizations (purge & minify)')
+    .option('--analyze', 'Generate pruner analysis JSON (class -> file:line[])')
+    .option(
+        '--analyze-file <path>',
+        'Custom output path for pruner analysis JSON (default: <output>/skopos.analyze.json)',
+    )
     .action(async (options) => {
         const configPath = path.resolve(process.cwd(), options.config);
         const srcPath = path.resolve(process.cwd(), 'src');
@@ -1071,10 +1163,13 @@ program
         logInfo(`👀 Watching for changes...`);
         logGray(`   - ${options.config}`);
         logGray(`   - src/**/*`);
+        if (options.analyze) {
+            logGray('   - pruner analysis: enabled');
+        }
         logGray('Press Ctrl+C to stop.\n');
 
         // Initial build
-        await runBuild(configPath);
+        await runBuild(configPath, options.prod, options.analyze, options.analyzeFile);
 
         // Debounce timer
         let debounceTimer: NodeJS.Timeout | null = null;
@@ -1089,7 +1184,7 @@ program
                 logInfo(`\n🔄 Change detected in ${source}, rebuilding...`);
 
                 try {
-                    await runBuild(configPath, options.prod);
+                    await runBuild(configPath, options.prod, options.analyze, options.analyzeFile);
                 } catch (error) {
                     logError('Build failed:');
                     console.error(error);
