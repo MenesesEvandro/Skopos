@@ -33,7 +33,8 @@ describe('CssGenerator', () => {
     let css = '';
 
     beforeAll(async () => {
-        css = await generator.generate();
+        const result = await generator.generate();
+        css = result.css;
     });
 
     it('should generate root variables block', () => {
@@ -68,7 +69,7 @@ describe('CssGenerator', () => {
 
     it('should generate color utilities from seeds', () => {
         expect(css).toContain('.vbg-brand');
-        expect(css).toContain('background-color: var(--vbrand)');
+        expect(css).toContain('background-color: var(--v-brand)');
     });
 
     it('should generate elevation utilities', () => {

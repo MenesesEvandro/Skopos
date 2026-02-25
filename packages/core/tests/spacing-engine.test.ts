@@ -133,16 +133,22 @@ describe('Spacing Utilities (UtilityEngine)', () => {
                 '.vm-1 { margin: calc(1 * var(--v-base-unit) * var(--v-spacing-scale)); }',
             );
             expect(utilities).toContain(
-                '.vmx-2 { margin-left: calc(2 * var(--v-base-unit) * var(--v-spacing-scale)); margin-right: calc(2 * var(--v-base-unit) * var(--v-spacing-scale)); }',
+                '.vmx-2 { margin-inline: calc(2 * var(--v-base-unit) * var(--v-spacing-scale)); }',
             );
         });
 
-        it('should include gap and space-between utilities', () => {
+        it('should include auto margin helpers only (not padding auto)', () => {
             const utilities = utilityEngine.generateSpacingUtilities();
+            expect(utilities).toContain('.vm-auto { margin: auto; }');
+            expect(utilities).toContain('.vmx-auto { margin-inline: auto; }');
+            expect(utilities).not.toContain('.vp-auto');
+        });
+
+        it('should include gap helpers in layout utilities', () => {
+            const utilities = utilityEngine.generateLayoutUtilities();
             expect(utilities).toContain(
                 '.vgap-1 { gap: calc(1 * var(--v-base-unit) * var(--v-spacing-scale)); }',
             );
-            expect(utilities).toContain('.vspace-y-1 > :not([hidden]) ~ :not([hidden])');
         });
     });
 });

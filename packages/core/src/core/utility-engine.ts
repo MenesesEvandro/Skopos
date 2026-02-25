@@ -74,14 +74,14 @@ export class UtilityEngine {
             classes.push(css);
         });
 
-        // Add 'auto' support
-        const cssAuto = this.templateProcessor.applyTokens(pattern, {
-            bp: bpString,
-            's-': prefix,
-            key: 'auto',
-            value: 'auto',
-        });
-        classes.push(cssAuto);
+        // Add auto only for margin utilities (padding:auto is invalid CSS)
+        classes.push(`.${bpString}${prefix}m-auto { margin: auto; }`);
+        classes.push(`.${bpString}${prefix}mx-auto { margin-inline: auto; }`);
+        classes.push(`.${bpString}${prefix}my-auto { margin-block: auto; }`);
+        classes.push(`.${bpString}${prefix}mt-auto { margin-top: auto; }`);
+        classes.push(`.${bpString}${prefix}mr-auto { margin-right: auto; }`);
+        classes.push(`.${bpString}${prefix}mb-auto { margin-bottom: auto; }`);
+        classes.push(`.${bpString}${prefix}ml-auto { margin-left: auto; }`);
 
         return classes.join('\n');
     }
