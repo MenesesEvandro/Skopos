@@ -5,18 +5,35 @@
   "type": "module",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md"
+  ],
   "exports": {
-    ".": "./dist/index.js",
-    "./data-table": "./dist/components/data-table.js",
-    "./overlay": "./dist/components/overlay.js",
-    "./toast": "./dist/components/toast.js"
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./data-table": {
+      "types": "./dist/components/data-table.d.ts",
+      "default": "./dist/components/data-table.js"
+    },
+    "./overlay": {
+      "types": "./dist/components/overlay.d.ts",
+      "default": "./dist/components/overlay.js"
+    },
+    "./toast": {
+      "types": "./dist/components/toast.d.ts",
+      "default": "./dist/components/toast.js"
+    }
   },
   "scripts": {
     "build": "tsc && node scripts/build-bundles.mjs",
     "dev": "tsc --watch",
     "test": "npx vitest run",
     "test:watch": "npx vitest --watch",
-    "test:coverage": "npx vitest run --coverage"
+    "test:coverage": "npx vitest run --coverage",
+    "prepublishOnly": "npm run build && npm run test"
   },
   "keywords": [
     "skopos",

@@ -5,7 +5,7 @@ import fs from 'fs';
 import crypto from 'crypto';
 import chalk from 'chalk';
 import CleanCSS from 'clean-css';
-import { CssGenerator } from './core/generator.js';
+import { CssGenerator, type GeneratedCssResult } from './core/generator.js';
 import { SkoposConfig } from './config/types.js';
 import { componentsRegistry } from './config/registry.js';
 import { DEFAULT_CONFIG } from './config/defaults.js';
@@ -575,7 +575,7 @@ const validateConfig = (config: SkoposConfig) => {
  * @param config - Skopos config.
  * @returns Object with CSS and Manifest.
  */
-const generateCss = async (config: SkoposConfig): Promise<{ css: string; manifest: any }> => {
+const generateCss = async (config: SkoposConfig): Promise<GeneratedCssResult> => {
     logGray(`Generating CSS...`);
     const generator = new CssGenerator(config);
     return generator.generate();
@@ -981,7 +981,7 @@ const stripCss = (css: string) =>
  * @param outputDir - Output directory.
  * @param manifest - Manifest object.
  */
-const saveRuntimeManifest = (outputDir: string, manifest: any) => {
+const saveRuntimeManifest = (outputDir: string, manifest: unknown) => {
     const manifestPath = path.join(outputDir, 'skopos.manifest.json');
     try {
         fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 2));

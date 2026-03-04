@@ -55,6 +55,11 @@ interface CollectedStyles {
     pluginCss: string;
 }
 
+export interface GeneratedCssResult {
+    css: string;
+    manifest: unknown;
+}
+
 export class CssGenerator {
     private config: SkoposConfig;
     private colorEngine: ColorEngine;
@@ -95,7 +100,7 @@ export class CssGenerator {
      *
      * @returns Object containing generated CSS string and manifest.
      */
-    public async generate(): Promise<{ css: string; manifest: any }> {
+    public async generate(): Promise<GeneratedCssResult> {
         try {
             logger.info('Starting CSS generation...');
 
@@ -501,9 +506,10 @@ export class CssGenerator {
     /**
      * Generate the runtime manifest.
      */
-    private async generateManifest(styles: CollectedStyles): Promise<any> {
+    private async generateManifest(_styles: CollectedStyles): Promise<unknown> {
         // Sanitize config - remove plugins and complex objects
-        const { plugins, ...safeConfig } = this.config;
+        const safeConfig = { ...this.config };
+        delete safeConfig.plugins;
 
         // Get Physics Constants
         const physicsConstants = this.physicsEngine.getConstants();

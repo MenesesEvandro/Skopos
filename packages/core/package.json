@@ -32,11 +32,13 @@
     "./config": {
       "types": "./lib/config/types.d.ts",
       "default": "./lib/config/types.js"
-    }
+    },
+    "./styles.min.css": "./styles/skopos.min.css"
   },
   "type": "module",
   "files": [
     "lib",
+    "styles",
     "skopos.config.js",
     "README.md",
     "PHILOSOPHY.md"
@@ -47,10 +49,12 @@
     "copy": "node scripts/copy-assets.js",
     "docs": "node scripts/generate-docs.js",
     "snippets": "node scripts/generate-snippets.js",
-    "build": "npm run clean && npm run compile && npm run copy && npm run snippets && npm link",
-    "dev": "npm run build && node lib/cli.js watch",
-    "generate": "npm run build && node lib/cli.js build",
-    "generate:prod": "npm run build && node lib/cli.js build --prod",
+    "sync:styles": "node scripts/sync-preset-style.js",
+    "build:core": "npm run clean && npm run compile && npm run copy && npm run snippets",
+    "build": "npm run build:core && npm link",
+    "dev": "npm run build:core && node lib/cli.js watch",
+    "generate": "npm run build:core && node lib/cli.js build && npm run sync:styles",
+    "generate:prod": "npm run build:core && node lib/cli.js build --prod",
     "init": "npm run build && node lib/cli.js init",
     "start": "node lib/cli.js",
     "test": "npx vitest run",
@@ -58,7 +62,8 @@
     "lint": "eslint 'src/**/*.ts' 'tests/**/*.ts'",
     "lint:fix": "eslint 'src/**/*.ts' 'tests/**/*.ts' --fix",
     "format": "prettier --write 'src/**/*.ts' 'tests/**/*.ts'",
-    "release": "standard-version"
+    "release": "standard-version",
+    "prepublishOnly": "npm run generate && npm run test"
   },
   "lint-staged": {
     "*.ts": [

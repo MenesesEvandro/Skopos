@@ -1,12 +1,42 @@
 {
   "name": "@menesesevandro/skopos-react",
   "version": "1.0.0",
-  "main": "index.js",
+  "description": "React bindings for Skopos runtime",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./runtime": {
+      "types": "./runtime.d.ts",
+      "default": "./runtime.js"
+    }
+  },
+  "files": [
+    "dist",
+    "runtime.js",
+    "runtime.d.ts"
+  ],
+  "sideEffects": false,
   "license": "MIT",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build": "tsc -p tsconfig.json",
+    "test": "echo \"No tests for react bindings\"",
+    "prepublishOnly": "npm run build"
   },
   "dependencies": {
-    "@menesesevandro/skopos": "workspace:*"
+    "@menesesevandro/skopos-runtime": "1.0.0"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "typescript": "^5.7.3"
   }
 }

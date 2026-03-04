@@ -1,0 +1,8 @@
+*
+!lib
+!lib/**
+!styles
+!styles/**
+!skopos.config.js
+!README.md
+!PHILOSOPHY.md

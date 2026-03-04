@@ -18,7 +18,7 @@ export interface SkopnosPlugin {
 /**
  * Hook function type
  */
-export type HookFunction = (config: SkoposConfig, context?: any) => void | Promise<void>;
+export type HookFunction = (config: SkoposConfig, context?: unknown) => void | Promise<void>;
 
 /**
  * Plugin Manager - Handles loading and execution of plugins
@@ -177,7 +177,7 @@ export class PluginManager {
     /**
      * Execute onManifestGenerated hooks
      */
-    public async executeOnManifestGenerated(manifest: any): Promise<void> {
+    public async executeOnManifestGenerated(manifest: unknown): Promise<void> {
         for (const hook of this.hooks.onManifestGenerated) {
             await hook(this.config, manifest);
         }
